@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="lesson.css">
 <link rel="stylesheet" href="nomad.css">
 <link rel="stylesheet" href="zhyr.css">
+<link rel="stylesheet" href="buiryq.css">
 <style>body.lite .bg .blob,body.lite .bg .bubbles,body.lite .bg .sheen,body.lite .bg .bird{display:none}body.lite .bg *{animation:none!important}#liteBtn.on{box-shadow:0 0 0 2px #ffd76a inset}</style>
 </head>
 <body>
@@ -63,11 +64,11 @@
 
 <!-- БАСТЫ БЕТ -->
 <section class="stage" id="st-home">
-  <div class="hero-globe hero-art zh-hero" id="heroArt" aria-label="Жыр парағы">
-    <div class="zh-scroll">
-      <div class="zh-img"></div>
-      <div class="zh-verse"><small>Жамбыл Жабаев · 1916</small>
-        <p>«Верныйдан» жандаралдар бұйрық қылды,</p><p>Құйрығы бұйрығының тіпті зілді.</p><p>«Отыз бір – он тоғызды алад» деген</p><p>Суық хабар халықты бұлқындырды.</p></div>
+  <div class="hero-globe hero-art zh-hero" id="heroArt" aria-label="Жарлық пен жыр">
+    <div class="by-scene">
+      <div class="by-decree"><h4>ЖАРЛЫҚ</h4><small>25 маусым · 1916</small><p>19 бен 43 жас аралығындағы ер азаматтар тыл жұмысына алынсын</p><div class="by-seal">ПАТША<br>ЖАРЛЫҒЫ</div></div>
+      <div class="by-verse"><small>Ақынның жауабы — жыр</small>
+        <p>«Верныйдан» жандаралдар бұйрық қылды,</p><p>Құйрығы бұйрығының тіпті зілді.</p><p>«Отыз бір – он тоғызды алад» деген,</p><p>Суық хабар халықты бұлқындырды.</p></div>
       <svg class="zh-dombra" viewBox="0 0 200 260" id="heroDombra" aria-hidden="true"></svg>
     </div>
   </div>
@@ -115,6 +116,16 @@
   <div class="hwq glass" id="hwBox"></div>
 </section>
 
+<!-- 2б. БЕЙНЕСАБАҚ -->
+<section class="stage" id="st-video">
+  <div class="stage-head"><h2>Бейнесабақ: «Зілді бұйрық» не туралы?</h2></div>
+  <div class="vid2">
+    <div class="vplayer glass"><video class="vreal" id="vReal" src="media/video.mp4" poster="media/video-poster.jpg" controls preload="metadata" playsinline><track kind="subtitles" src="media/video.vtt" srclang="kk" label="Қазақша"></video>
+      <div class="vctl"><button class="btn gold" id="vPlay">▶ Бейнені қосу (2:17, дауысты)</button></div></div>
+    <div class="vtasks" id="vTasks"></div>
+  </div>
+</section>
+
 <!-- 3. МӘНЕРЛЕП ОҚУ -->
 <section class="stage" id="st-read">
   <div class="stage-head"><h2>Мәнерлеп оқу және сөздік</h2></div>
@@ -135,29 +146,29 @@
   <div class="court glass" id="courtBox"></div>
 </section>
 
-<!-- 6. КӨКПАР -->
+<!-- 6. АЙТЫС -->
 <section class="stage" id="st-quiz">
-  <div class="stage-head"><h2>Бекіту: «Көкпар»</h2></div>
+  <div class="stage-head"><h2>Бекіту: «Айтыс»</h2></div>
   <div class="relay glass" id="relayBox"></div>
 </section>
 
 <!-- 7. НӘТИЖЕ -->
 <section class="stage" id="st-rating">
-  <div class="stage-head"><h2>Нәтиже: «Алтын асық»</h2></div>
+  <div class="stage-head"><h2>Нәтиже: «Жыр дүлдүлі»</h2></div>
   <div class="rating glass" id="ratingBox"></div>
 </section>
 
 <!-- 8. РЕФЛЕКСИЯ -->
 <section class="stage" id="st-reflect">
-  <div class="stage-head"><h2>Кері байланыс: «Киіз үй тігеміз»</h2></div>
+  <div class="stage-head"><h2>Кері байланыс: «Азаттық туын көтереміз»</h2></div>
   <div class="ref2">
     <div class="glass yb">
       <div class="yb-host" id="yurtBuild"></div>
       <div class="yb-bar"><div class="yb-fill" id="ybFill"></div><span id="ybTxt">0 / 20</span></div>
-      <div class="yb-step" id="ybStep">Кереге жайылуда…</div>
+      <div class="yb-step" id="ybStep">Бірінші болып басыңыз!</div>
     </div>
     <div class="glass pad">
-      <p class="lead2">Әр оқушы өз деңгейін таңдайды. Сынып болып киіз үйді бірге тігеміз: кереге → уық → шаңырақ → киіз.</p>
+      <p class="lead2">Өлеңдегі «ту» — азаттықтың символы. Әр оқушы өз деңгейін таңдайды: шәкірт → жыршы → жыр дүлдүлі. Әр жауап туды бір саты биіктетеді!</p>
       <div class="rlist" id="rlist"></div>
       <div class="note-in"><input id="noteIn" maxlength="90" placeholder="Бір сөйлеммен ойыңды жаз (міндетті емес)…"><button class="btn gold" id="noteBtn">Жіберу</button></div>
       <div class="notes" id="notes"></div>
@@ -173,7 +184,7 @@
 <button class="pick-fab" id="pickFab" title="Тақтаға кездейсоқ шақыру">🎲 Тақтаға шақыру</button>
 <button class="pick-fab marks-fab" id="marksFab" title="Оқушылар мен топтарды бағалау">📊 Бағалау</button>
 <div class="modal-x" id="pick" hidden><div class="pick-in glass"><button class="xbtn" id="pickClose">✕</button>
-  <h3>Шаңырақ кімді таңдайды?</h3><div class="wheel-wrap"><div class="wheel" id="wheel"></div><div class="wheel-ptr">▼</div></div>
+  <h3>Сөз кезегі кімде?</h3><div class="wheel-wrap"><div class="wheel" id="wheel"></div><div class="wheel-ptr">▼</div></div>
   <div class="pick-turn" id="pickTurn"></div><div class="pick-name" id="pickName">—</div><div class="row gap center"><button class="btn gold" id="pickSpin">🎲 Айналдыру</button></div></div></div>
 <div class="modal-x" id="names" hidden><div class="pick-in glass names-in"><button class="xbtn" id="namesClose">✕</button>
   <h3>📝 Сынып тізімі</h3>
@@ -199,10 +210,7 @@
 <div class="toast" id="toast"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
-<script src="vendor/three.min.js"></script>
 <script src="data.js"></script>
-<script src="yurt-art.js"></script>
-<script src="scene3d.js"></script>
 <script src="lesson.js"></script>
 </body>
 </html>

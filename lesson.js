@@ -269,6 +269,15 @@ $("#hwBox").addEventListener("click", e => { const b = e.target.closest("button"
   if (b.id === "hwDone") go("video"); });
 hwDraw();
 
+/* 2б. Бейнесабақ: дауысты, субтитрлі MP4 */
+(() => { const v = $("#vReal"); if (!v) return;
+  $("#vPlay").onclick = () => { try { if (v.paused) v.play(); else v.pause(); } catch (e) {} };
+  v.addEventListener("play", () => $("#vPlay").textContent = "⏸ Кідірту"); v.addEventListener("pause", () => $("#vPlay").textContent = "▶ Жалғастыру");
+  v.addEventListener("ended", () => { $("#vPlay").textContent = "↺ Қайта көру"; toast("🎬 Бейне аяқталды — сұрақтарға жауап берейік!"); confetti(60); });
+  addEventListener("hashchange", () => { if (location.hash !== "#video") v.pause(); });
+  $("#vTasks").innerHTML = `<h3 class="sub">👀 Көріп отырып жауап ізде</h3>` + DATA.viewQ.map(([g, q]) => `<div class="vt" style="--c:${GC[g]}"><b>${GN[g]} тобы</b><p>${q}</p></div>`).join("");
+})();
+
 /* 3. Мәнерлеп оқу: өлең үзінділері, сөздік, тізбекті оқу */
 (() => { const P = DATA.poem, GL = DATA.gloss; let cur2 = 0, who = null, done = {};
   const line = l => esc(l).replace(/\{([^}]+)\}/g, (_, w) => `<button class="gl" data-w="${esc(w)}">${esc(w)}</button>`);
@@ -327,7 +336,7 @@ if ($("#heroDombra")) $("#heroDombra").innerHTML = dombra(100, 128, 1.15);
     $("#courtBox").innerHTML = `<div class="ct-top"><div class="ct-road">${C.map((_, k) => `<button data-k="${k}" class="${k === i ? "on" : ""} ${ans[k] != null ? (ans[k] === C[k].a ? "ok" : "no") : ""}">${k + 1}</button>`).join("")}</div><button class="btn gold" id="ctPick">🎲 Тақтаға шақыру</button></div>
       <div class="ct-main"><div class="ct-judge"><span class="ct-ava">💎</span><b>${who ? esc(who.name) : "Сөз зергері"}</b><small>${who && who.g ? GN[who.g] + " тобы" : "тақтаға шақырыңыз"}</small></div>
       <div class="ct-case"><small>💎 ${i + 1}-жол</small><p class="ct-q">${c.q}</p><div class="ct-opts">${c.o.map((o, k) => `<button data-o="${k}" class="${a == null ? "" : k === c.a ? "ok" : k === a ? "bad" : "dim"}" ${a == null ? "" : "disabled"}><i>${"АӘБ"[k]}</i><span>${o}</span></button>`).join("")}</div>
-      ${a == null ? "" : `<div class="ct-e ${a === c.a ? "good" : ""}"><b>${a === c.a ? "✅ Дұрыс таптың!" : "❌ Тағы ойлан."}</b> ${c.e}</div><div class="row gap" style="justify-content:flex-end"><button class="btn primary" id="ctNext">${i < C.length - 1 ? "Келесі жол →" : "Көкпарға өту →"}</button></div>`}</div></div>`; }
+      ${a == null ? "" : `<div class="ct-e ${a === c.a ? "good" : ""}"><b>${a === c.a ? "✅ Дұрыс таптың!" : "❌ Тағы ойлан."}</b> ${c.e}</div><div class="row gap" style="justify-content:flex-end"><button class="btn primary" id="ctNext">${i < C.length - 1 ? "Келесі жол →" : "Айтысқа өту →"}</button></div>`}</div></div>`; }
   $("#courtBox").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     if (b.id === "ctPick") return openPick();
     if (b.dataset.k != null) { i = +b.dataset.k; who = null; draw(); return; }
@@ -336,7 +345,7 @@ if ($("#heroDombra")) $("#heroDombra").innerHTML = dombra(100, 128, 1.15);
   draw();
 })();
 
-/* 6. Бекіту: «Көкпар» — тест сұрақтары мен жіктеу карточкалары. Топтар кезекпен, әр топтан оқушы бір реттен; дұрыс жауап серкені тобыңның қазанына тартады */
+/* 6. Бекіту: «Айтыс» — тест сұрақтары мен жіктеу карточкалары. Топтар кезекпен, әр топтан оқушы бір реттен; дұрыс жауап серкені тобыңның қазанына тартады */
 (() => { const R = DATA.relay, box = $("#relayBox"); let st = null, tmr = null, left = 0, drag = null, shown = null, anim = null;
   const W = 640, H = 330, CN = [[88, 250], [320, 62], [552, 250]], CE = [320, 188];
   const deck = () => { const c = shuffle(R.facts).map(f => ({ t: "c", q: f[0], a: f[1] })), q = shuffle(DATA.quiz).map(x => ({ t: "q", q: x[0], o: x[1], a: String(x[2]) })), d = [];
@@ -354,42 +363,32 @@ if ($("#heroDombra")) $("#heroDombra").innerHTML = dombra(100, 128, 1.15);
   function newQ() { st.ans = null; st.hit = null; st.who = pickPlayer(gid()); left = R.sec; stopT();
     tmr = setInterval(() => { left--; const t = $("#sqT"); if (t) { t.textContent = left; t.parentElement.style.setProperty("--p", left / R.sec); } if (left <= 0) answer("⏰"); }, 1000); draw(); }
   function answer(b) { if (!st || st.ans !== null || st.over) return; stopT(); const c = card(), g = gid(); st.ans = b;
-    if (b === c.a) { st.sc[g]++; st.hit = g; confetti(40); toast(`🐎 «${GN[g]}» серкені өзіне тартты!`); if (st.who) addMark(st.who, "test"); }
+    if (b === c.a) { st.sc[g]++; st.hit = g; confetti(40); toast(`🎤 «${GN[g]}» ақыны жыр жолын қосты!`); if (st.who) addMark(st.who, "test"); }
     if ((st.turn + 1) % 3 === 0 && (atGoal() || (st.turn + 1) / 3 >= R.rounds)) st.over = true;
     draw(); }
   const places = () => [...G].sort((a, b) => st.sc[b.id] - st.sc[a.id]), rank = id => 1 + G.filter(x => st.sc[x.id] > st.sc[id]).length;
-  function arena() { const [sx, sy] = shown || target();
-    return `<div class="kp-arena"><svg viewBox="0 0 ${W} ${H}" id="kpSvg">
-      <defs><radialGradient id="kpDust"><stop offset="0" stop-color="#e9c98f" stop-opacity=".55"/><stop offset="1" stop-color="#e9c98f" stop-opacity="0"/></radialGradient>
-        <radialGradient id="kpSer" cx=".4" cy=".35"><stop offset="0" stop-color="#d9b27a"/><stop offset=".6" stop-color="#8a5a2b"/><stop offset="1" stop-color="#4a2c12"/></radialGradient></defs>
-      <ellipse cx="320" cy="180" rx="300" ry="138" class="kp-ring"/><polygon points="${CN.map(c => c.join(",")).join(" ")}" class="kp-tri"/>
-      <circle cx="${CE[0]}" cy="${CE[1]}" r="16" class="kp-mid"/>
-      ${G.map((g, k) => { const [cx, cy] = CN[k], win = st && st.over && st.ans === null && rank(g.id) === 1 && G.some(x => rank(x.id) > 1);
-        return `<g class="kp-goal${win ? " win" : ""}${st && !st.over && gid() === g.id ? " act" : ""}" style="--c:${g.color}"><circle cx="${cx}" cy="${cy}" r="40" class="kz"/><circle cx="${cx}" cy="${cy}" r="30" class="kz2"/>
-          <text x="${cx}" y="${cy + 6}" class="kp-sc">${st ? st.sc[g.id] : 0}</text><text x="${cx}" y="${cy + (k === 1 ? -48 : 64)}" class="kp-nm">${g.name}</text></g>`; }).join("")}
-      <g id="kpRopes">${G.map((g, k) => `<line class="kp-rope" style="--c:${g.color}" data-k="${k}"/>`).join("")}</g>
-      <g id="kpRiders">${G.map((g, k) => `<g class="kp-rider${st && st.hit === g.id ? " jerk" : ""}" data-k="${k}" style="--c:${g.color}"><ellipse rx="26" ry="6" cy="26" fill="rgba(0,0,0,.35)"/><image href="icons/1f40e.webp" x="-30" y="-34" width="60" height="60" ${CN[k][0] > CE[0] ? 'transform="scale(-1,1)"' : ""}/><circle r="7" cy="-30" fill="var(--c)" stroke="#fff1b8" stroke-width="2"/></g>`).join("")}</g>
-      <g id="kpSerke" transform="translate(${sx},${sy})"><circle r="46" fill="url(#kpDust)" class="kp-dust"/><ellipse rx="22" ry="14" fill="url(#kpSer)" stroke="#2a1608" stroke-width="2"/><path d="M-14 -6q6 -6 12 0M2 -8q6 -6 12 0M-8 6q6 4 14 0" stroke="#f3dcae" stroke-width="2" fill="none"/></g>
-    </svg></div>`; }
-  function place(x, y) { const s = $("#kpSerke"); if (!s) return; s.setAttribute("transform", `translate(${x},${y})`);
-    box.querySelectorAll(".kp-rider").forEach(r => { const k = +r.dataset.k, dx = CN[k][0] - x, dy = CN[k][1] - y, d = Math.hypot(dx, dy) || 1, rx = x + dx / d * Math.min(78, d * .62), ry = y + dy / d * Math.min(78, d * .62);
-      r.setAttribute("transform", `translate(${rx},${ry})`); const l = box.querySelector(`.kp-rope[data-k="${k}"]`); l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", rx); l.setAttribute("y2", ry - 22); }); }
-  function move() { const to = target(), from = shown || to; cancelAnimationFrame(anim); const t0 = performance.now(), D = 1100;
-    const step = now => { const p = Math.min(1, (now - t0) / D), e = 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2); const x = from[0] + (to[0] - from[0]) * e, y = from[1] + (to[1] - from[1]) * e; shown = [x, y]; place(x, y); if (p < 1) anim = requestAnimationFrame(step); };
-    anim = requestAnimationFrame(step); }
+  /* айтыс сахнасы: үш топтың домбырасы, әр дұрыс жауап — бір жыр жолы */
+  function arena() { const sc = st ? st.sc : { uly: 0, orta: 0, kishi: 0 }, mx = Math.max(R.reach + 2, ...G.map(g => sc[g.id]));
+    return `<div class="ay-stage"><div class="ay-sky"></div><div class="ay-light"></div><div class="ay-title">АЙТЫС</div>
+      <div class="ay-row">${G.map(g => { const act = st && !st.over && gid() === g.id, hit = st && st.hit === g.id, n = sc[g.id];
+        return `<div class="ay-akyn${act ? " act" : ""}${hit ? " hit" : ""}" style="--c:${g.color}">
+          <div class="ay-notes">${Array.from({ length: mx }, (_, k) => `<i class="${k < n ? "on" : ""}" style="--k:${k}"></i>`).join("")}</div>
+          <svg viewBox="-100 -260 200 480" class="ay-dmb"><g transform="rotate(-14)">${dombra(0, 0, 1).replace(/^<g transform="[^"]*">/, "<g>")}</g></svg>
+          <b>${g.name}</b><span>${n} жыр жолы</span></div>`; }).join("")}</div></div>`; }
+  function place() {} function move() {}
   function draw() {
-    if (!st) { box.innerHTML = `<div class="sq">${arena()}<div class="sq-start"><h3>🐎 Бекіту: «Көкпар»</h3><p>Ортада серке тұр, үш топ оны үш жаққа тартады! Топтар кезекпен шығады: <b>${G.map(g => g.name).join(" → ")}</b>, әр топтан оқушы бір реттен. Карточкада не тест сұрағы, не өлең жолы шығады: жолды дұрыс топқа (<b>қайталау, бейнелі сөз, автордың үні</b>) апар, сұраққа дұрыс жауапты таңда. ${R.sec} секунд! Әр дұрыс жауап серкені тобыңның қазанына тартады. Серке қазанға жетсе немесе ${R.rounds} айналым біткенде кім көп тартса, сол жеңеді.</p><button class="btn gold big" id="sqGo">▶ Көкпарды бастау</button></div></div>`; place(...target()); return; }
+    if (!st) { box.innerHTML = `<div class="sq">${arena()}<div class="sq-start"><h3>🎤 Бекіту: «Айтыс»</h3><p>Үш топтың ақыны сахнаға шығады! Айтыстағыдай кезекпен жауап береді: <b>${G.map(g => g.name).join(" → ")}</b>, әр топтан оқушы бір реттен. Карточкада не тест сұрағы, не өлең жолы шығады: жолды дұрыс топқа (<b>қайталау, бейнелі сөз, автордың үні</b>) апар, сұраққа дұрыс жауапты таңда. ${R.sec} секунд! Әр дұрыс жауап тобыңның домбырасына бір жыр жолын қосады. ${R.rounds} айналымнан кейін кім көп жыр жолын жинаса, қазылар алқасы соны жеңімпаз деп таниды.</p><button class="btn gold big" id="sqGo">▶ Айтысты бастау</button></div></div>`; place(...target()); return; }
     const c = card(), g = gid(); let low;
-    if (st.over && st.ans === null) { const pl = places(); const top = pl.filter(x => rank(x.id) === 1); low = `<div class="sq-win"><h3>${top.length === 3 ? "🤝 Тең түсті! Серке ортада қалды" : `🏆 Серкені ${top.map(x => `«${x.name}»`).join(" мен ")} ${top.length > 1 ? "топтары" : "тобы"} алды!`}</h3><ol>${pl.map(x => `<li style="--c:${x.color}"><b>${rank(x.id)}-орын · ${x.name}</b><span>${st.sc[x.id]} дұрыс жауап · +${4 - rank(x.id)} ⭐</span></li>`).join("")}</ol>
+    if (st.over && st.ans === null) { const pl = places(); const top = pl.filter(x => rank(x.id) === 1); low = `<div class="sq-win"><h3>${top.length === 3 ? "🤝 Тең түсті! Серке ортада қалды" : `🏆 Айтыста ${top.map(x => `«${x.name}»`).join(" мен ")} ${top.length > 1 ? "топтары" : "тобы"} жеңді!`}</h3><ol>${pl.map(x => `<li style="--c:${x.color}"><b>${rank(x.id)}-орын · ${x.name}</b><span>${st.sc[x.id]} жыр жолы · +${4 - rank(x.id)} ⭐</span></li>`).join("")}</ol>
       <div>${st.paid ? `<span class="muted">Жұлдыздар қосылды ✓</span>` : `<button class="btn gold" id="sqPay">⭐ Жұлдыздарды топтарға қосу</button>`} <button class="btn glass" id="sqAgain">↺ Қайта бастау</button></div></div>`; }
     else { const ok = st.ans === c.a, right = c.t === "c" ? `${BN[c.a][1]} ${BN[c.a][2]}` : c.o[+c.a];
       const bins = c.t === "c" ? R.bins.map(b => [b[0], `<span>${b[1]}</span><b>${b[2]}</b><small>${b[3]}</small>`, b[0]]) : c.o.map((o, j) => [String(j), `<i>${"ABCD"[j]}</i><b>${o}</b>`, "opt"]);
       low = `<div class="sq-play"><div class="sq-who" style="--c:${GC[g]}"><span>Кезек: <b>«${GN[g]}»</b></span><span class="sq-name">🎤 ${st.who ? esc(st.who) : `<em class="muted">топқа бөліңіз</em>`}</span>
           <span class="sq-timer" style="--p:${st.ans === null ? left / R.sec : 0}"><i id="sqT">${st.ans === null ? left : "—"}</i></span>
-          <small>${Math.floor(st.turn / 3) + 1}-айналым / ${R.rounds}</small><button class="btn glass sm" id="sqEnd" title="Сайысты аяқтау">🏁</button></div>
+          <small>${Math.floor(st.turn / 3) + 1}-айналым / ${R.rounds}</small><button class="btn glass sm" id="sqEnd" title="Айтысты аяқтау">🏁</button></div>
         <div class="sq-mid"><div class="sq-card${st.ans === null ? "" : ok ? " good" : " bad"}" id="sqCard"><small>${c.t === "c" ? "🧩 Бұл жол қай топқа жатады?" : "⚡ Тест сұрағы"}</small><p>${c.q}</p>${st.ans === null ? `<em>☝ сүйреп апар немесе жауапты бас</em>` : ""}</div></div>
         <div class="sq-bins n${bins.length}">${bins.map(b => `<button class="sq-bin ${b[2]}${st.ans === null ? "" : b[0] === c.a ? " ok" : b[0] === st.ans ? " bad" : " dim"}" data-b="${b[0]}" ${st.ans === null ? "" : "disabled"}>${b[1]}</button>`).join("")}</div>
-        ${st.ans === null ? "" : `<div class="sq-fb ${ok ? "good" : ""}"><b>${ok ? `✅ Дұрыс! Серке «${GN[g]}» қазанына жылжыды.` : st.ans === "⏰" ? "⏰ Уақыт бітті." : "❌ Қате."}</b> ${ok ? "" : `Дұрыс жауап: <b>${right}</b>.`}<button class="btn primary" id="sqNext">${st.over ? "Нәтиже 🏁" : "Келесі топ →"}</button></div>`}</div>`; }
+        ${st.ans === null ? "" : `<div class="sq-fb ${ok ? "good" : ""}"><b>${ok ? `✅ Дұрыс! «${GN[g]}» тобының домбырасына жыр жолы қосылды.` : st.ans === "⏰" ? "⏰ Уақыт бітті." : "❌ Қате."}</b> ${ok ? "" : `Дұрыс жауап: <b>${right}</b>.`}<button class="btn primary" id="sqNext">${st.over ? "Нәтиже 🏁" : "Келесі топ →"}</button></div>`}</div>`; }
     box.innerHTML = `<div class="sq">${arena()}${low}</div>`; const [x, y] = shown || target(); place(x, y); move(); }
   /* сүйреп апару: тінтуір, саусақ, интерактивті тақта */
   box.addEventListener("pointerdown", e => { const c = e.target.closest("#sqCard"); if (!c || !st || st.ans !== null) return; e.preventDefault();
@@ -412,16 +411,23 @@ if ($("#heroDombra")) $("#heroDombra").innerHTML = dombra(100, 128, 1.15);
 
 /* 7. Рефлексия: «Киіз үй тігеміз» */
 let rc = store.get("ref", { shan: 0, uyq: 0, kere: 0 }), notes = store.get("notes", []), clsN = NAMES.length || store.get("clsN", 20), yb = null;
-const RL = [["kere", "Кереге", "Автор бейнесін дәлелмен аша аламын (К1)", "#1f9aa8"], ["uyq", "Уық", "Көркемдегіш құралдарды таба аламын (К2)", "#1d4fa3"], ["shan", "Шаңырақ", "Құралдың қызметін түсіндіре аламын (К3)", "#d4a017"]];
+const RL = [["kere", "Шәкірт", "Автор бейнесін дәлелмен аша аламын (К1)", "#1f9aa8"], ["uyq", "Жыршы", "Көркемдегіш құралдарды таба аламын (К2)", "#1d4fa3"], ["shan", "Жыр дүлдүлі", "Құралдың қызметін түсіндіре аламын (К3)", "#b8301e"]];
 $("#clsN").value = clsN;
-function stepTxt(p) { return p >= 1 ? "🎉 Киіз үй тігілді! Шаңырағымыз биік болсын!" : p >= .8 ? "Киіз жабылып жатыр…" : p >= .65 ? "Шаңырақ көтерілуде…" : p >= .3 ? "Уықтар шаншылуда…" : p > 0 ? "Кереге жайылуда…" : "Бірінші болып басыңыз!"; }
+function stepTxt(p) { return p >= 1 ? "🎉 Азаттық туы желбіреді! Ақынның үні — біздің үніміз!" : p >= .7 ? "Ту биіктеп барады…" : p >= .35 ? "Ту көтерілуде…" : p > 0 ? "Ту көтеріле бастады…" : "Бірінші болып басыңыз!"; }
 function drawRef(bump) { store.set("ref", rc); store.set("notes", notes); store.set("clsN", clsN);
   $("#rlist").innerHTML = RL.map(r => `<button data-r="${r[0]}" style="background:${r[3]}"><span><b>${r[1]}</b><small>${r[2]}</small></span><em>${rc[r[0]]}</em></button>`).join("");
   const tot = rc.shan + rc.uyq + rc.kere, p = Math.min(1, tot / clsN);
   $("#ybFill").style.width = p * 100 + "%"; $("#ybTxt").textContent = `${tot} / ${clsN}`; $("#ybStep").textContent = stepTxt(p);
   $("#notes").innerHTML = notes.slice(-8).reverse().map(n => `<span>💬 ${n.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))}</span>`).join("");
-  if (yb) yb.set(p); if (bump && p >= 1 && !drawRef.fired) { drawRef.fired = 1; confetti(160); toast("🎉 Киіз үй тігілді!"); } }
-try { yb = makeYurtBuild($("#yurtBuild"), { isActive: () => $("#st-reflect").classList.contains("active") }); } catch (e) { console.warn(e); }
+  if (yb) yb.set(p); if (bump && p >= 1 && !drawRef.fired) { drawRef.fired = 1; confetti(160); toast("🎉 Азаттық туы желбіреді!"); } }
+/* «Азаттық туы»: әр оқушының жауабы туды бір саты көтереді (өлеңдегі «ту» — азаттық символы) */
+yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 420" class="tu-svg" aria-hidden="true"><defs><linearGradient id="tuSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2560"/><stop offset=".6" stop-color="#4b4a8f"/><stop offset="1" stop-color="#d9825a"/></linearGradient></defs>
+  <rect width="400" height="420" fill="url(#tuSky)"/><path d="M0 330 L70 270 L130 300 L200 240 L260 290 L330 250 L400 290 L400 420 L0 420Z" fill="#3a3f7a"/><path d="M0 360 C120 340 260 370 400 350 L400 420 L0 420Z" fill="#c98d3e"/>
+  <rect x="196" y="40" width="8" height="340" rx="3" fill="#c9955a"/><circle cx="200" cy="36" r="8" fill="#f2c14e"/>
+  <g id="tuFlag"><path id="tuCloth" d="M204 0 C250 -10 290 20 340 6 L340 80 C290 94 250 64 204 74Z" fill="#b8301e"/><text x="270" y="46" text-anchor="middle" font-family="PT Serif,serif" font-weight="700" font-size="16" fill="#fff3d6">АЗАТТЫҚ</text></g></svg>`;
+  let p = 0, t0 = performance.now(); const fl = h.querySelector("#tuFlag"), cl = h.querySelector("#tuCloth");
+  const tick = now => { const w = Math.sin((now - t0) / 300) * 8; cl.setAttribute("d", `M204 0 C250 ${-10 + w} 290 ${20 - w} 340 6 L340 80 C290 ${94 - w} 250 ${64 + w} 204 74Z`); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  return { set(v) { p = v; fl.style.transition = "transform 1s cubic-bezier(.3,1.2,.5,1)"; fl.setAttribute("transform", `translate(0 ${300 - 260 * p})`); } }; })();
 $("#rlist").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; rc[b.dataset.r]++; confetti(18); drawRef(true); });
 $("#noteBtn").onclick = () => { const v = $("#noteIn").value.trim(); if (!v) return; notes.push(v); $("#noteIn").value = ""; drawRef(); };
 $("#noteIn").addEventListener("keydown", e => { if (e.key === "Enter") $("#noteBtn").click(); });
@@ -455,7 +461,7 @@ drawMarks();
 (() => { const box = $("#ratingBox"); if (!box) return; let all = false, shown = false;
   const ASYQ = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="aqG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#a8781f"/></linearGradient>
     <symbol id="aq" viewBox="0 0 24 18"><path d="M3.5 9C3.5 3.6 8 2.6 10 5.2Q12 7 14 5.2C16 2.6 20.5 3.6 20.5 9S16 15.4 14 12.8Q12 11 10 12.8C8 15.4 3.5 14.4 3.5 9Z"/><ellipse cx="12" cy="9" rx="1.8" ry="1.3" class="h"/></symbol></defs></svg>`;
-  const medal = t => t >= 9 ? ["gold", "Алтын асық"] : t >= 7 ? ["silver", "Күміс асық"] : t >= 5 ? ["bronze", "Қола асық"] : ["", ""];
+  const medal = t => t >= 9 ? ["gold", "Жыр дүлдүлі"] : t >= 7 ? ["silver", "Жыршы"] : t >= 5 ? ["bronze", "Шәкірт"] : ["", ""];
   function draw() { const L = roster(), rows = L.map(n => ({ n, t: tot(n), g: groupOf(n) })).sort((a, b) => b.t - a.t || a.n.localeCompare(b.n, "kk")),
       rk = t => 1 + rows.filter(r => r.t > t).length, list = all ? rows : rows.slice(0, 10), maxS = Math.max(1, ...G.map(g => score[g.id]));
     const avg = id => { const ns = GRP ? GRP[id] : []; return ns.length ? ns.reduce((s, n) => s + tot(n), 0) / ns.length : 0; }, grank = id => 1 + G.filter(x => score[x.id] > score[id]).length;
@@ -463,7 +469,7 @@ drawMarks();
       return `<div class="rt-pole${r === 1 && score[g.id] ? " top" : ""}" style="--c:${g.color};--h:${shown ? h : 0}"><div class="rt-mast"><div class="rt-flag"><b>${g.name}</b><span>⭐ ${score[g.id]}</span><em>орташа ${avg(g.id).toFixed(1)}/10</em></div></div><div class="rt-base">${r}-орын</div></div>`; }).join("");
     box.innerHTML = `${ASYQ}<div class="rt">
       <div class="rt-left"><h3>🚩 Топтардың туы</h3><p class="muted">Ту топтың жинаған жұлдызына қарай көтеріледі</p><div class="rt-poles">${flags}</div></div>
-      <div class="rt-right"><div class="rt-head"><h3>Алтын асық: жеке нәтиже <small>(10 балл = 10 асық)</small></h3>
+      <div class="rt-right"><div class="rt-head"><h3>Жыр дүлдүлі: жеке нәтиже <small>(10 балл = 10 асық)</small></h3>
         <div class="rt-btns"><button class="btn gold" id="rtShow">🥁 ${shown ? "Қайта жариялау" : "Нәтижені жариялау"}</button><button class="btn glass" id="rtAll">${all ? "Үздік 10" : "Барлығы (" + rows.length + ")"}</button></div></div>
         ${rows.length ? `<ol class="rt-list${shown ? " on" : ""}">${list.map((r, i) => { const k = rk(r.t), m = medal(r.t);
           return `<li class="rt-row r${Math.min(k, 4)} ${m[0]}" style="--d:${(list.length - i) * 110}ms;--c:${r.g ? GC[r.g] : "#9a3a1e"}"><span class="rt-rk">${k <= 3 && r.t ? ["🥇", "🥈", "🥉"][k - 1] : k}</span>
