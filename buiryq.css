@@ -280,3 +280,13 @@ body.on-home .mz{display:none}
 .cf-chips button:active{transform:translateY(2px);box-shadow:none}
 .cf-sum{margin-top:10px;font-size:13px}.cf-sum span{display:inline-block;margin-right:14px;font-weight:700;color:#1f5fa8}
 .cf-sum ol{margin:6px 0 0;padding-left:18px;max-height:120px;overflow:auto}
+.cf-qr{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;background:linear-gradient(180deg,#eef5ff,#dbe8f7);box-shadow:inset 0 0 0 1.5px #b8cde6;margin-bottom:10px}
+.cf-qr img{width:96px;height:96px;border-radius:10px;background:#fff;padding:4px;box-shadow:0 4px 12px rgba(8,22,44,.25)}
+.cf-qr div{display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.cf-qr b{font:800 14px var(--display,Montserrat);color:#0b2545}
+.cf-qr em{font-style:normal;font-weight:800;color:#8a9bb3;font-size:12px}.cf-qr em.on{color:#18a058}
+.cf-qr .btn{align-self:flex-start;padding:6px 12px;font-size:12px}
+.qr-big{position:relative;max-width:520px;margin:6vh auto;padding:26px;text-align:center;border-radius:24px}
+.qr-big img{width:min(380px,70vw);height:auto;border-radius:16px;background:#fff;padding:10px}
+.qr-big h3{margin:0 0 14px;font:800 22px var(--display,Montserrat);color:#0b2545}
+.qr-big p{font-weight:700;color:#1f5fa8}

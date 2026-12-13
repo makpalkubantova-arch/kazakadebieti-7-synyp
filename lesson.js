@@ -501,8 +501,23 @@ yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 40
     if (b.dataset.rf) { $$(".rf-tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".rf-pane").forEach(p => p.hidden = p.dataset.pane !== b.dataset.rf); } });
   $("#cfStar").onclick = () => { const v = $("#cfIn").value.trim(); if (v) { addS(v); $("#cfIn").value = ""; } };
   $("#cfDove").onclick = () => { const v = $("#cfIn").value.trim(); if (v) { addW(v); $("#cfIn").value = ""; } };
-  $("#cfRes").onclick = () => { CF = { s: [], w: [] }; paint(); };
+  $("#cfRes").onclick = () => { CF = { s: [], w: [] }; store.set("cfClr", Math.floor(Date.now() / 1000)); seen = []; store.set("cfSeen", seen); paint(); };
   paint();
+  /* телефоннан келген пікірлер (ntfy.sh арқылы, аты-жөнсіз) */
+  const TOPIC = "zhambyl7a-835a97a34c"; let seen = store.get("cfSeen", []), first = true;
+  $("#cfQrBig").onclick = () => { $("#qrBig").hidden = false; }; $("#qrBigX").onclick = () => { $("#qrBig").hidden = true; };
+  $("#qrBig").addEventListener("click", e => { if (e.target.id === "qrBig") $("#qrBig").hidden = true; });
+  function live() { try {
+    const clr = store.get("cfClr", 0), since = Math.max(clr + 1, Math.floor(Date.now() / 1000) - 12 * 3600);
+    const es = new EventSource(`https://ntfy.sh/${TOPIC}/sse?since=${since}`);
+    es.onopen = () => { $("#cfLive").textContent = "● Тікелей қосылған"; $("#cfLive").classList.add("on"); };
+    es.onerror = () => { $("#cfLive").textContent = "○ Байланыс қайта қосылуда…"; $("#cfLive").classList.remove("on"); };
+    es.onmessage = ev => { let d; try { d = JSON.parse(ev.data); } catch (e) { return; } if (d.event !== "message" || seen.includes(d.id)) return;
+      if (d.time <= store.get("cfClr", 0)) return; let m; try { m = JSON.parse(d.message); } catch (e) { return; }
+      const t = String(m.t || "").trim().slice(0, 80); if (!t) return; seen.push(d.id); store.set("cfSeen", seen.slice(-300));
+      if (m.k === "w") addW(t); else addS(t); };
+  } catch (e) { $("#cfLive").textContent = "○ Желі жоқ — пікірді тақтадан басыңыз"; } }
+  live();
 })();
 $("#rlist").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; rc[b.dataset.r]++; confetti(18); drawRef(true); });
 $("#noteBtn").onclick = () => { const v = $("#noteIn").value.trim(); if (!v) return; notes.push(v); $("#noteIn").value = ""; drawRef(); };

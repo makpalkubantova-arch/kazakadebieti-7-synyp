@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Әріптестер пікірі · Жамбыл «Зілді бұйрық» · 7 «А»</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:-apple-system,"Segoe UI",Roboto,Montserrat,sans-serif;color:#0b2545;background:#0b2545 url(media/ai/hill.jpg) center top/cover fixed}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 40px}
+.card{background:rgba(255,255,255,.94);border-radius:22px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,200,61,.6);margin-bottom:14px}
+.top{color:#fff;text-align:center;padding:10px 6px 16px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.top small{display:inline-block;background:linear-gradient(180deg,#fff4c9,#ffc83d);color:#3b2a00;font-weight:800;padding:5px 12px;border-radius:99px;font-size:12px;text-shadow:none}
+.top h1{font-family:Georgia,"PT Serif",serif;font-size:26px;margin:10px 0 4px}
+.top p{margin:0;font-size:14px;opacity:.95}
+h2{font-size:16px;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:0;border-radius:99px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(180deg,#fff4c9,#ffc83d);color:#3b2a00;box-shadow:0 3px 0 #c8920c}
+.chips.w button{background:linear-gradient(180deg,#fff,#dbe8f7);color:#0b2545;box-shadow:0 3px 0 #9fb8d6}
+.chips button.sent{opacity:.45}
+textarea{width:100%;min-height:74px;border-radius:14px;border:2px solid #b8cde6;padding:10px;font:inherit;font-size:15px;resize:vertical}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
+.bs{background:linear-gradient(180deg,#ffd75a,#f2ac00);color:#3b2a00;box-shadow:0 4px 0 #b98200}
+.bw{background:linear-gradient(180deg,#1f8fe0,#0b4f96);color:#fff;box-shadow:0 4px 0 #082f5a}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:#0b2545;color:#ffc83d;font-weight:800;padding:12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .35s;max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.fly{position:fixed;font-size:46px;pointer-events:none;transition:transform 1.2s cubic-bezier(.3,1,.4,1),opacity 1.2s}
+.note{font-size:12px;color:#4a6a92;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><small>Қазақ әдебиеті · 7 «А» · ашық сабақ</small>
+    <h1>«Екі жұлдыз, бір тілек»</h1>
+    <p>Құрметті әріптес! Пікіріңіз тақтадағы азаттық туының аспанына <b>жұлдыз</b> не <b>көгершін</b> болып қонады.</p></div>
+  <div class="card"><h2>⭐ Жұлдыз — сабақта не ұнады?</h2><div class="chips" id="s"></div></div>
+  <div class="card"><h2>🕊 Тілек — нені жетілдіруге болады?</h2><div class="chips w" id="w"></div></div>
+  <div class="card"><h2>✍️ Өз пікіріңіз</h2>
+    <textarea id="t" maxlength="80" placeholder="Қысқаша жазыңыз (80 таңбаға дейін)…"></textarea>
+    <div class="row"><button class="bs" id="bs">⭐ Жұлдыз жіберу</button><button class="bw" id="bw">🕊 Тілек жіберу</button></div>
+    <p class="note">Пікір аты-жөнсіз жіберіледі.</p></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const TOPIC = "zhambyl7a-835a97a34c";
+const PR = ["Тақырып толық ашылды", "Әдістер оқулыққа сай", "Оқушылар белсенді", "Топтық жұмыс жақсы ұйымдасты", "Цифрлық ресурстар тиімді", "Кері байланыс шығармашылық", "Уақыт тиімді бөлінді", "Автор бейнесі терең талданды"];
+const WI = ["Саралауды күшейту", "Жұптық жұмыс қосу", "Әлсіз оқушыға көбірек сөз беру", "Уақытты қатаң бақылау", "Мәнерлеп оқуға көбірек уақыт"];
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+$("#s").innerHTML = PR.map(t => `<button data-k="s">${esc(t)}</button>`).join("");
+$("#w").innerHTML = WI.map(t => `<button data-k="w">${esc(t)}</button>`).join("");
+let tt;
+function toast(m) { const e = $("#toast"); e.textContent = m; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2600); }
+function fly(k, from) { const r = from.getBoundingClientRect(), f = document.createElement("div"); f.className = "fly"; f.textContent = k === "s" ? "⭐" : "🕊";
+  f.style.left = r.left + r.width / 2 - 23 + "px"; f.style.top = r.top - 10 + "px"; document.body.appendChild(f);
+  requestAnimationFrame(() => { f.style.transform = `translate(${(Math.random() - .5) * 120}px,${-r.top - 80}px) scale(.5)`; f.style.opacity = "0"; });
+  setTimeout(() => f.remove(), 1300); }
+async function send(k, t, el) {
+  t = String(t).trim().slice(0, 80); if (!t) { toast("Алдымен пікір жазыңыз ✍️"); return; }
+  try {
+    const r = await fetch("https://ntfy.sh/" + TOPIC, { method: "POST", body: JSON.stringify({ k, t }) });
+    if (!r.ok) throw 0;
+    fly(k, el); if (el.dataset.k) el.classList.add("sent");
+    toast(k === "s" ? "⭐ Жұлдызыңыз тақтадағы аспанға қонды! Рахмет!" : "🕊 Тілегіңіз көгершін болып ұшты! Рахмет!");
+  } catch (e) { toast("Интернет байланысын тексеріңіз да, қайта басыңыз"); }
+}
+document.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) send(b.dataset.k, b.textContent, b); });
+$("#bs").onclick = e => { send("s", $("#t").value, e.currentTarget); $("#t").value = ""; };
+$("#bw").onclick = e => { send("w", $("#t").value, e.currentTarget); $("#t").value = ""; };
+</script>
+</body>
+</html>
