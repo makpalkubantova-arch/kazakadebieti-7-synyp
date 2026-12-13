@@ -230,3 +230,17 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(8,22,44,.88) 0%,rg
 body.on-home .mz{display:none}
 @media (max-width:900px){.mz{width:150px;top:auto;bottom:90px}}
 .mz{width:176px}.gchip .pz{width:30px;height:30px}.pst small .pz,.pv small .pz{width:38px;height:38px;vertical-align:-.9em}
+/* Үй тапсырмасы: сурет + «Сыр сандық» кілт сөздері */
+.hw-vis{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-top:16px;flex:1;min-height:0}
+.hw-img{position:relative;border-radius:18px;background:center/cover no-repeat;min-height:260px;box-shadow:0 14px 30px rgba(8,22,44,.35),inset 0 0 0 3px rgba(255,200,61,.6);overflow:hidden;animation:hwKb 18s ease-in-out infinite alternate}
+@keyframes hwKb{from{background-size:105%}to{background-size:118%}}
+.hw-img span{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:99px;background:rgba(8,22,44,.78);color:#ffc83d;font:800 13px var(--display,Montserrat)}
+.hw-keys{display:flex;flex-direction:column;gap:10px}
+.hw-keys small{font:800 13px var(--display,Montserrat);color:#1f5fa8;letter-spacing:.03em}
+.hw-key{position:relative;flex:1;min-height:62px;border:0;border-radius:16px;cursor:pointer;perspective:600px;background:linear-gradient(160deg,#1f8fe0,#0b2545);color:#fff;box-shadow:0 6px 0 #071a33,0 10px 20px rgba(8,22,44,.35),inset 0 1px 0 rgba(255,255,255,.35);font:800 18px var(--display,Montserrat);transition:transform .5s}
+.hw-key i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:26px;color:#ffc83d;transition:opacity .3s}
+.hw-key i::before{content:"🗝 "}
+.hw-key b{opacity:0;transition:opacity .3s .2s;padding:0 14px;display:block}
+.hw-key.op{transform:rotateX(360deg);background:linear-gradient(160deg,#fff7dc,#ffc83d);color:#0b2545}
+.hw-key.op i{opacity:0}.hw-key.op b{opacity:1}
+.hw-key:hover{filter:brightness(1.1)}

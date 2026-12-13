@@ -286,20 +286,21 @@ window.addEventListener("picked", e => { if (cur === ST.findIndex(s => s.id === 
 function hwDraw() {
   const Q = DATA.hwQ, i = HW.i, q = Q[i], r = HW.res[i];
   $("#hwRoad").innerHTML = Q.map((_, k) => { const x = HW.res[k]; return `<button data-k="${k}" class="${k === i ? "on" : ""} ${x ? (x.ok ? "ok" : "no") : ""}">${x ? (x.ok ? "✓" : "✗") : k + 1}</button>`; }).join("");
-  $("#hwBox").innerHTML = `<div><div class="n">${i + 1}-СҰРАҚ · ${Q.length}-ТЕН</div><div class="q">${q.q}</div>${HW.show || r ? `<div class="ans">${q.a}</div>` : ""}</div>
-    <div class="who"><button class="btn gold" id="hwPick">🎲 Тақтаға шақыру</button>${HW.name && !r ? `<div class="hwname">${esc(HW.name)}</div>` : ""}${r ? `<small>Жауап берген</small><b style="color:${GC[r.g]}">${r.n ? esc(r.n) + " · " : ""}${GN[r.g]}</b>` : `<small>Қай топ жауап берді?</small><div class="hwgp">${G.map(g => `<button data-g="${g.id}" class="${HW.who === g.id ? "on" : ""}" style="background:${g.color}">${g.name}</button>`).join("")}</div>`}
+  $("#hwBox").innerHTML = `<div><div class="n">${i + 1}-СҰРАҚ · ${Q.length}-ТЕН</div><div class="q">${q.q}</div>${HW.show || r ? `<div class="ans">${q.a}</div>` : `<div class="hw-vis"><div class="hw-img" style="background-image:url(media/ai/${q.img || "hero"}.jpg)"><span>🔍 Суретке қара — жауаптың ізі осында</span></div><div class="hw-keys"><small>🗝 Сыр сандық: кілт сөзді аш</small>${(q.keys || []).map((k, j) => `<button class="hw-key${(HW.open || []).includes(j) ? " op" : ""}" data-key="${j}"><i>${j + 1}</i><b>${k}</b></button>`).join("")}</div></div>`}</div>
+    <div class="who"><button class="btn gold" id="hwPick">🎲 Тақтаға шақыру</button>${HW.name && !r ? `<div class="hwname">${esc(HW.name)}</div>` : ""}${r ? `<small>Жауап берген</small><b style="color:${GC[r.g]}">${r.n ? esc(r.n) + " · " : ""}${GN[r.g]}</b>` : `<small>Қай топ жауап берді?</small><div class="hwgp">${G.map(g => `<button data-g="${g.id}" class="${HW.who === g.id ? "on" : ""}" style="background:${g.color}">${PZ(g.id)}${g.name}</button>`).join("")}</div>`}
     ${HW.show || r ? "" : `<button class="btn glass" id="hwShow">👁 Жауапты көрсету</button>`}
     ${r ? `<div class="hwres">${r.ok ? "✅ Дұрыс! Тобына ⭐" : "❌ Толықтыру керек"}</div>` : `<div class="mk"><button class="btn gold" id="hwOk">✅ Дұрыс</button><button class="btn glass" id="hwNo">❌ Қате</button></div>`}
     ${i < Q.length - 1 ? `<button class="btn glass" id="hwNext">Келесі сұрақ →</button>` : `<button class="btn primary" id="hwDone">🎬 Бейнеге өту →</button>`}</div>`;
   store.set("hw", HW);
 }
-$("#hwRoad").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; HW.i = +b.dataset.k; HW.who = null; HW.show = !!HW.res[HW.i]; hwDraw(); });
+$("#hwRoad").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; HW.i = +b.dataset.k; HW.who = null; HW.open = []; HW.show = !!HW.res[HW.i]; hwDraw(); });
 $("#hwBox").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.key != null) { HW.open = HW.open || []; const j = +b.dataset.key; if (!HW.open.includes(j)) HW.open.push(j); b.classList.add("op"); store.set("hw", HW); return; }
   if (b.dataset.g) { HW.who = b.dataset.g; hwDraw(); return; }
   if (b.id === "hwShow") { HW.show = true; hwDraw(); }
   if (b.id === "hwOk" || b.id === "hwNo") { const ok = b.id === "hwOk", g = HW.who || G[HW.i % 3].id; HW.res[HW.i] = { g, ok, n: HW.name || "" }; if (ok && HW.name) addMark(HW.name, "hw"); HW.who = null; HW.name = null; HW.show = true; if (ok) { score[g]++; drawScore(); window.__addHook && window.__addHook(g, 1); confetti(60); } hwDraw(); }
   if (b.id === "hwPick") { openPick(); return; }
-  if (b.id === "hwNext") { HW.i++; HW.who = null; HW.name = null; HW.show = !!HW.res[HW.i]; hwDraw(); }
+  if (b.id === "hwNext") { HW.i++; HW.open = []; HW.who = null; HW.name = null; HW.show = !!HW.res[HW.i]; hwDraw(); }
   if (b.id === "hwDone") go("video"); });
 hwDraw();
 
