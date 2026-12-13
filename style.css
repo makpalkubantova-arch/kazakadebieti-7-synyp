@@ -567,7 +567,7 @@ body.has-side #stages{margin-left:calc(var(--side) + 76px)}
 body.has-side .pager{left:calc(var(--side) + 84px)}
 .si.on{box-shadow:0 8px 22px -12px rgba(0,120,170,.6),inset 0 0 0 2px rgba(254,197,12,.6)}
 .side h4::before{background:var(--c)}
-.kicker{color:#9A6A00;background:linear-gradient(90deg,#fff8dc,#fff);border-color:rgba(254,197,12,.6)}
+.kicker{color:#574c43;background:linear-gradient(90deg,#fff8dc,#fff);border-color:rgba(254,197,12,.6)}
 .stage-head h2{position:relative;padding-bottom:12px}
 .stage-head h2::after{content:"";position:absolute;left:0;bottom:0;width:120px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--flag))}
 .glass{border-color:rgba(255,255,255,.95)}
@@ -811,7 +811,7 @@ body.teach .t-only{display:inline-flex!important}
 /* passport bolder */
 .passport{background:radial-gradient(circle at 90% 10%,rgba(254,197,12,.35),transparent 40%),repeating-linear-gradient(45deg,rgba(0,175,202,.06) 0 10px,transparent 10px 20px),linear-gradient(135deg,#ffffff,#e3f7fc);border:3px solid #FEC50C;box-shadow:0 30px 60px -28px rgba(0,60,100,.7)}
 .btn.st{font-size:18px;padding:16px 22px;border:0;box-shadow:0 6px 0 #c7dfe9;background:#fff}
-.btn.st-em{background:linear-gradient(180deg,#ff7a55,#e2552f);color:#fff;box-shadow:0 6px 0 #a83a1d}
+.btn.st-em{background:linear-gradient(180deg,#ff7a55,#e2552f);color:#fff;box-shadow:0 6px 0 #6f6156}
 .btn.st-re{background:linear-gradient(180deg,#2ad39a,#12a86f);color:#fff;box-shadow:0 6px 0 #0b7a50}
 .btn.st-in{background:linear-gradient(180deg,#22c3dd,#0089B5);color:#fff;box-shadow:0 6px 0 #006a8c}
 
@@ -1080,7 +1080,7 @@ body.student .join-chip{display:none}
 .meds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .med{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:2px solid #F5B700;border-radius:16px;padding:8px 12px}
 .med i{font-style:normal;font-size:32px;line-height:1}
-.med small{display:block;font:800 12px var(--display);color:#92400E;text-transform:uppercase;letter-spacing:.04em}
+.med small{display:block;font:800 12px var(--display);color:#5a4f46;text-transform:uppercase;letter-spacing:.04em}
 .med b{display:block;font:900 19px/1.1 var(--display);color:#0B2545}.med span{font-size:13px;color:#475569}
 .spk-row,.spknow,#st-time .stu{grid-column:1/-1;width:100%;flex:1 1 100%;box-sizing:border-box}
 #st-prompt article:has(#grpRubric){display:none!important}
