@@ -474,7 +474,7 @@ yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 40
    <text x="216" y="54" text-anchor="middle" font-family="PT Serif,serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1.5">АЗАТТЫҚ</text></g></svg>`;
   let p = 0, t0 = performance.now(); const fl = h.querySelector("#tuFlag"), cl = h.querySelector("#tuCloth"), cg = h.querySelector("#tuClothG");
   const tick = now => { const w = Math.sin((now - t0) / 300) * 6; const d = `M164 0 C200 ${-8 + w} 230 ${14 - w} 268 4 L268 64 C230 ${74 - w} 200 ${52 + w} 164 60Z`; cl.setAttribute("d", d); cg.setAttribute("d", d); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-  return { set(v) { p = v; fl.style.transition = "transform 1s cubic-bezier(.3,1.2,.5,1)"; fl.setAttribute("transform", `translate(0 ${236 - 192 * p})`); } }; })();
+  return { set(v) { p = v; fl.style.transition = "transform 1s cubic-bezier(.3,1.2,.5,1)"; fl.setAttribute("transform", `translate(0 ${236 - 166 * p})`); } }; })();
 
 /* ── Әріптестердің кері байланысы: «Екі жұлдыз, бір тілек» — ту аспанына жұлдыз бен көгершін ── */
 (function () {
