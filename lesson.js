@@ -72,6 +72,7 @@ $("#sideToggle").onclick = () => document.body.classList.toggle("side-open");
 $("#sideScrim").onclick = () => document.body.classList.remove("side-open");
 
 /* кезең басы: әдіс, түрі, мұғалім сөзі, «Сен не істейсің?» */
+const SIMG = {card:["puzzle","Үш топ — бір мозаика"],hw:["decree","1916 · Жарлық"],video:["riders","Жетісу, 1916"],read:["book","Жыр — ақынның үні"],new:["hero","Ақын — халықтың үні"],court:["ring","Сөз зергері"],quiz:["aitys","Айтыс — сөз сайысы"],rating:["trophy","Жыр дүлдүлі"],reflect:["flag","Азаттық туы"]};
 ST.forEach(s => {
   const m = DATA.meta[s.id], sec = $("#st-" + s.id); if (!sec) return; const hd = sec.querySelector(".stage-head"); if (!hd) return;
   hd.insertAdjacentHTML("beforeend", `<div class="big-badge" aria-hidden="true">${icon(s.ico, "ico3d big")}</div>`);
@@ -80,7 +81,7 @@ ST.forEach(s => {
   h2.insertAdjacentHTML("beforebegin", `<div class="meta"><span>🧭 Әдіс: <b>${m.method}</b></span><span>👥 Түрі: <b>${m.type}</b></span>${m.crit !== "—" ? `<span>📒 ${m.crit}</span>` : ""}${m.book ? `<span>📖 ${m.book}</span>` : ""}<span>⏱ ${dur(s)} мин · ${s.t[0]}–${s.t[1]}′</span></div>`);
   h2.innerHTML = `<span class="ph2">${PN[s.phase]}:</span> ${h2.textContent}`;
   h2.insertAdjacentHTML("afterend", `<p class="say">🗣️ ${m.say}</p>`);
-  hd.insertAdjacentHTML("afterend", `<div class="stu"><div class="q">📌 Тапсырма:</div>${m.stu.map((x, i) => `${i ? '<span class="ar">→</span>' : ""}<div class="step"><i>${i + 1}</i>${x}</div>`).join("")}${m.pts ? `<div class="pts">⭐ ${m.pts}</div>` : ""}</div>`);
+  hd.insertAdjacentHTML("afterend", `<div class="stu"><div class="q">📌 Тапсырма:</div>${m.stu.map((x, i) => `${i ? '<span class="ar">→</span>' : ""}<div class="step"><i>${i + 1}</i>${x}</div>`).join("")}${(SIMG[s.id] ? `<div class="stu-img" style="background-image:url(media/ai/${SIMG[s.id][0]}.jpg)"><span>${SIMG[s.id][1]}</span></div>` : "")}${m.pts ? `<div class="pts">⭐ ${m.pts}</div>` : ""}</div>`);
 });
 
 /* бір экран = бір кезең (GitHub-тағы ашық сабақтардағыдай): қадамдар сол жақта, тапсырма ортада, ұзын кезеңдер қойындыларға бөлінеді */
@@ -341,6 +342,7 @@ hwDraw();
     <div><h4>📋 Бағалау критерийі (5 ⭐)</h4><ol>${P.crit.map(c => `<li>${c}</li>`).join("")}</ol></div>
     <div><h4>🎤 Қорғау кезегі</h4><div id="pstOrder" class="pst-order"><em>Кезекті шаңырақ анықтайды</em></div><button class="btn gold" id="pstGo">🎲 Кезекті анықтау</button>
       <div class="pst-pts">${G.map(g => `<div><span style="color:${GC[g.id]}">${PZ(g.id)}${g.name}</span>${[1, 2, 3, 4, 5].map(n => `<button class="btn addg" style="background:${g.color}" data-add="${g.id}" data-n="1" title="+1">★</button>`).join("")}</div>`).join("")}</div></div></div>`;
+  $("#posterBox").insertAdjacentHTML("beforeend", `<div class="ai-strip pz-strip" style="background-image:linear-gradient(90deg,rgba(8,22,44,.85),rgba(8,22,44,.1) 65%),url(media/ai/puzzle.jpg)"><span>🧩 Үш топтың жұмысы — бір мозаика: бәрі қосылғанда өлеңнің толық бейнесі ашылады</span></div>`);
   $("#pstGo").onclick = () => { const o = shuffle(G); $("#pstOrder").innerHTML = o.map((g, i) => `<span style="background:${g.color};animation-delay:${i * 200}ms">${i + 1}. ${g.name}</span>`).join(""); confetti(40); };
   /* автор бейнесі: қырын бассаң — дәлел жолы мен түсініктеме */
   const A = DATA.author; let ai = -1;
@@ -506,7 +508,7 @@ drawMarks();
       <div class="rt-left"><h3>🚩 Топтардың туы</h3><p class="muted">Ту топтың жинаған жұлдызына қарай көтеріледі</p><div class="rt-poles">${flags}</div></div>
       <div class="rt-right"><div class="rt-head"><h3>Жыр дүлдүлі: жеке нәтиже <small>(10 балл = 10 асық)</small></h3>
         <div class="rt-btns"><button class="btn gold" id="rtShow">🥁 ${shown ? "Қайта жариялау" : "Нәтижені жариялау"}</button><button class="btn glass" id="rtAll">${all ? "Үздік 10" : "Барлығы (" + rows.length + ")"}</button></div></div>
-        ${rows.length ? `<ol class="rt-list${shown ? " on" : ""}">${list.map((r, i) => { const k = rk(r.t), m = medal(r.t);
+        ${!shown ? `<div class="rt-wait"><div class="rt-wait-img"></div><div class="rt-wait-t"><b>🥁 Барабан соғылады…</b><span>Кім «Жыр дүлдүлі» атанады? «Нәтижені жариялау» батырмасын басыңыз!</span></div></div>` : ""}${rows.length ? `<ol class="rt-list${shown ? " on" : ""}"${shown ? "" : " hidden"}>${list.map((r, i) => { const k = rk(r.t), m = medal(r.t);
           return `<li class="rt-row r${Math.min(k, 4)} ${m[0]}" style="--d:${(list.length - i) * 110}ms;--c:${r.g ? GC[r.g] : "#2e568a"}"><span class="rt-rk">${k <= 3 && r.t ? ["🥇", "🥈", "🥉"][k - 1] : k}</span>
             <span class="rt-nm"><b>${esc(r.n)}</b><small>${r.g ? GN[r.g] : ""}${m[1] ? " · " + m[1] : ""}</small></span>
             <span class="rt-aq">${Array.from({ length: 10 }, (_, j) => `<svg class="${j < r.t ? "on" : ""}" style="--j:${j}"><use href="#aq"/></svg>`).join("")}</span><b class="rt-t">${r.t}</b></li>`; }).join("")}</ol>`

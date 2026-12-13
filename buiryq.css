@@ -244,3 +244,20 @@ body.on-home .mz{display:none}
 .hw-key.op{transform:rotateX(360deg);background:linear-gradient(160deg,#fff7dc,#ffc83d);color:#0b2545}
 .hw-key.op i{opacity:0}.hw-key.op b{opacity:1}
 .hw-key:hover{filter:brightness(1.1)}
+/* Бос орындарға Gemini суреттері */
+.stu-img{flex:1 1 auto;min-height:90px;margin:8px 0;border-radius:14px;background:center/cover no-repeat;position:relative;box-shadow:inset 0 0 0 2px rgba(255,200,61,.55),0 8px 18px rgba(8,22,44,.3);overflow:hidden}
+.stu-img span{position:absolute;left:8px;right:8px;bottom:8px;padding:4px 8px;border-radius:10px;background:rgba(8,22,44,.78);color:#ffc83d;font:800 11px var(--display,Montserrat);text-align:center}
+.ai-strip{position:relative;flex:1 1 auto;min-height:110px;margin-top:14px;border-radius:16px;background:center 55%/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(255,200,61,.5),0 10px 22px rgba(8,22,44,.3);overflow:hidden;animation:hwKb 20s ease-in-out infinite alternate}
+.ai-strip.tall{min-height:150px}
+.ai-strip span{position:absolute;left:12px;bottom:10px;padding:6px 12px;border-radius:99px;background:rgba(8,22,44,.8);color:#fff;font:800 13px var(--display,Montserrat)}
+.rt-wait{display:flex;flex-direction:column;gap:12px;align-items:stretch;margin-top:14px;flex:1}
+.rt-wait-img{flex:1;min-height:200px;border-radius:18px;background:url(media/ai/trophy.jpg) center/cover;box-shadow:inset 0 0 0 3px rgba(255,200,61,.6),0 14px 30px rgba(8,22,44,.35);animation:rtPulse 2.4s ease-in-out infinite}
+@keyframes rtPulse{50%{filter:brightness(1.15) saturate(1.15)}}
+.rt-wait-t{text-align:center}.rt-wait-t b{display:block;font:800 22px var(--display,Montserrat);color:#0b2545}.rt-wait-t span{color:#1f5fa8;font-weight:700}
+.yb-host{background:linear-gradient(180deg,rgba(31,95,168,.25),rgba(31,95,168,.55)),url(media/ai/flag.jpg) center/cover!important}
+#vTasks::after{content:"📜 Жарлық ауылға жетті…";display:flex;align-items:flex-end;min-height:150px;margin-top:12px;padding:10px;border-radius:16px;background:linear-gradient(180deg,transparent 55%,rgba(8,22,44,.8)),url(media/ai/aul.jpg) center/cover;box-shadow:inset 0 0 0 2px rgba(255,200,61,.5),0 10px 22px rgba(8,22,44,.3);color:#ffc83d;font:800 13px var(--display,Montserrat)}
+#st-card .glass.pad{display:flex;flex-direction:column}
+#st-card .prov{flex:none}
+#st-card .ai-strip{flex:none;height:150px;min-height:0}
+#prov .shan-up{display:none!important}
+.pz-strip{flex:none;height:120px;min-height:0;background-position:center 45%!important}
