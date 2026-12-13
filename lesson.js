@@ -274,7 +274,7 @@ hwDraw();
   const line = l => esc(l).replace(/\{([^}]+)\}/g, (_, w) => `<button class="gl" data-w="${esc(w)}">${esc(w)}</button>`);
   window.addEventListener("picked", e => { if (cur === ST.findIndex(s => s.id === "read")) { who = e.detail; draw(); } });
   function draw() {
-    $("#poemBox").innerHTML = `<div class="pm-head"><b>Жамбыл Жабаев · «Зілді бұйрық»</b><small>Үзінділер · толық мәтін оқулықта</small></div>
+    $("#poemBox").innerHTML = `<div class="pm-head"><b>Жамбыл Жабаев · «Зілді бұйрық»</b><small>(«Июнь жарлығы») · оқулық бойынша · 25 шумақ</small></div>
       <div class="pm-grid">${P.map((st, k) => `<div class="pm-st${k === cur2 ? " on" : ""}${done[k] ? " done" : ""}" data-s="${k}"><i>${k + 1}</i>${st.map(l => `<p>${line(l)}</p>`).join("")}${done[k] ? `<span class="pm-who">🎤 ${esc(done[k])}</span>` : ""}</div>`).join("")}</div>`;
     $("#readSide").innerHTML = `<h3 class="sub">🎤 Тізбекті оқу</h3><p class="muted">Шумақты таңдап, оқушыны шақырыңыз. Ол мәнерлеп оқып, бір сөзді сөздіктен түсіндіреді.</p>
       <div class="rd-now"><small>${cur2 + 1}-шумақ</small><b>${who ? esc(who.name) : "—"}</b>${who && who.g ? `<em style="color:${GC[who.g]}">${GN[who.g]}</em>` : ""}</div>
