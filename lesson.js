@@ -458,13 +458,52 @@ function drawRef(bump) { store.set("ref", rc); store.set("notes", notes); store.
   $("#notes").innerHTML = notes.slice(-8).reverse().map(n => `<span>💬 ${n.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))}</span>`).join("");
   if (yb) yb.set(p); if (bump && p >= 1 && !drawRef.fired) { drawRef.fired = 1; confetti(160); toast("🎉 Азаттық туы желбіреді!"); } }
 /* «Азаттық туы»: әр оқушының жауабы туды бір саты көтереді (өлеңдегі «ту» — азаттық символы) */
-yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 420" class="tu-svg" aria-hidden="true"><defs><linearGradient id="tuSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5fa8"/><stop offset=".6" stop-color="#6aa6dc"/><stop offset="1" stop-color="#bfd3e7"/></linearGradient></defs>
-  <rect width="400" height="420" fill="url(#tuSky)"/><path d="M0 330 L70 270 L130 300 L200 240 L260 290 L330 250 L400 290 L400 420 L0 420Z" fill="#16345c"/><path d="M0 360 C120 340 260 370 400 350 L400 420 L0 420Z" fill="#ffc531"/>
-  <rect x="196" y="40" width="8" height="340" rx="3" fill="#738fb0"/><circle cx="200" cy="36" r="8" fill="#ffce52"/>
-  <g id="tuFlag"><path id="tuCloth" d="M204 0 C250 -10 290 20 340 6 L340 80 C290 94 250 64 204 74Z" fill="#2e99e5"/><text x="270" y="46" text-anchor="middle" font-family="PT Serif,serif" font-weight="700" font-size="16" fill="#ecf2f8">АЗАТТЫҚ</text></g></svg>`;
-  let p = 0, t0 = performance.now(); const fl = h.querySelector("#tuFlag"), cl = h.querySelector("#tuCloth");
-  const tick = now => { const w = Math.sin((now - t0) / 300) * 8; cl.setAttribute("d", `M204 0 C250 ${-10 + w} 290 ${20 - w} 340 6 L340 80 C290 ${94 - w} 250 ${64 + w} 204 74Z`); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
-  return { set(v) { p = v; fl.style.transition = "transform 1s cubic-bezier(.3,1.2,.5,1)"; fl.setAttribute("transform", `translate(0 ${300 - 260 * p})`); } }; })();
+yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" class="tu-svg" aria-hidden="true"><defs>
+  <linearGradient id="tuPole" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".45" stop-color="#ffe08a"/><stop offset=".6" stop-color="#ffc83d"/><stop offset="1" stop-color="#9a7414"/></linearGradient>
+  <linearGradient id="tuCl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset=".5" stop-color="#1f8fe0"/><stop offset="1" stop-color="#0d5ea8"/></linearGradient>
+  <linearGradient id="tuGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="tuSt"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient></defs>
+  <image href="media/ai/hill.jpg" x="0" y="0" width="400" height="400"/>
+  <g id="tuStars"></g><g id="tuWish"></g>
+  <ellipse cx="160" cy="300" rx="18" ry="5" fill="rgba(0,0,0,.35)"/>
+  <rect x="157" y="44" width="7" height="257" rx="3" fill="url(#tuPole)"/><circle cx="160.5" cy="40" r="7.5" fill="url(#tuPole)" stroke="#fff3c4" stroke-width="1"/>
+  <g id="tuFlag"><path id="tuCloth" d="M164 0 C200 -8 230 14 268 4 L268 64 C230 74 200 52 164 60Z" fill="url(#tuCl)" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+   <path id="tuClothG" d="M164 0 C200 -8 230 14 268 4 L268 64 C230 74 200 52 164 60Z" fill="url(#tuGl)"/>
+   <g transform="translate(216 22)"><circle r="9" fill="#ffc83d"/><g stroke="#ffc83d" stroke-width="1.6">${Array.from({length:12},(_,k)=>`<line x1="0" y1="-11" x2="0" y2="-14" transform="rotate(${k*30})"/>`).join("")}</g></g>
+   <path d="M170 6 v48" stroke="#ffc83d" stroke-width="2.4" stroke-dasharray="3 3"/>
+   <text x="216" y="54" text-anchor="middle" font-family="PT Serif,serif" font-weight="700" font-size="11" fill="#fff" letter-spacing="1.5">АЗАТТЫҚ</text></g></svg>`;
+  let p = 0, t0 = performance.now(); const fl = h.querySelector("#tuFlag"), cl = h.querySelector("#tuCloth"), cg = h.querySelector("#tuClothG");
+  const tick = now => { const w = Math.sin((now - t0) / 300) * 6; const d = `M164 0 C200 ${-8 + w} 230 ${14 - w} 268 4 L268 64 C230 ${74 - w} 200 ${52 + w} 164 60Z`; cl.setAttribute("d", d); cg.setAttribute("d", d); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  return { set(v) { p = v; fl.style.transition = "transform 1s cubic-bezier(.3,1.2,.5,1)"; fl.setAttribute("transform", `translate(0 ${236 - 192 * p})`); } }; })();
+
+/* ── Әріптестердің кері байланысы: «Екі жұлдыз, бір тілек» — ту аспанына жұлдыз бен көгершін ── */
+(function () {
+  const PR = ["Тақырып толық ашылды", "Әдістер оқулыққа сай", "Оқушылар белсенді", "Топтық жұмыс жақсы ұйымдасты", "Цифрлық ресурстар тиімді", "Кері байланыс шығармашылық", "Уақыт тиімді бөлінді", "Автор бейнесі терең талданды"];
+  const WI = ["Саралауды күшейту", "Жұптық жұмыс қосу", "Әлсіз оқушыға көбірек сөз беру", "Уақытты қатаң бақылау", "Мәнерлеп оқуға көбірек уақыт"];
+  let CF = store.get("colfb", { s: [], w: [] }); const host = $("#yurtBuild"), gS = host.querySelector("#tuStars"), gW = host.querySelector("#tuWish");
+  const rnd = (seed) => { let x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); };
+  const spot = (i, kind) => { for (let k = 0; k < 40; k++) { const r1 = rnd(i * 7 + k * 13 + (kind ? 500 : 0)), r2 = rnd(i * 11 + k * 17 + (kind ? 900 : 0)); const x = 40 + r1 * 320, y = (kind ? 150 : 72) + r2 * (kind ? 80 : 120);
+      if (!(x > 145 && x < 290 && y < 300)) return [x, y]; } return [30 + i * 20 % 340, 30]; };
+  const short = t => t.length > 26 ? t.slice(0, 25) + "…" : t;
+  function paint(newKind) {
+    gS.innerHTML = CF.s.map((t, i) => { const [x, y] = spot(i, 0), nw = newKind === "s" && i === CF.s.length - 1;
+      return `<g class="cf-star${nw ? " nw" : ""}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--d:${(i % 5) * .4}s"><circle r="13" fill="url(#tuSt)"/><path d="M0 -8 L2.3 -2.5 8 -2.5 3.4 1 5 7 0 3.6 -5 7 -3.4 1 -8 -2.5 -2.3 -2.5Z" fill="#fff6c8" stroke="#ffc83d" stroke-width=".8"/><text y="20" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" stroke="rgba(8,22,44,.75)" stroke-width="2" paint-order="stroke" font-family="Montserrat,sans-serif">${esc(short(t))}</text></g>`; }).join("");
+    gW.innerHTML = CF.w.map((t, i) => { const [x, y] = spot(i, 1), nw = newKind === "w" && i === CF.w.length - 1;
+      return `<g class="cf-dove${nw ? " nw" : ""}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--d:${(i % 4) * .6}s"><text font-size="16" text-anchor="middle" y="4">🕊</text><text y="17" text-anchor="middle" font-size="7" font-weight="700" fill="#0b2545" stroke="rgba(255,255,255,.9)" stroke-width="2.2" paint-order="stroke" font-family="Montserrat,sans-serif">${esc(short(t))}</text></g>`; }).join("");
+    $("#cfSum").innerHTML = `<span>⭐ Жұлдыз: <b>${CF.s.length}</b></span><span>🕊 Тілек: <b>${CF.w.length}</b></span>` + (CF.s.length + CF.w.length ? `<ol>${[...CF.s.map(t => "⭐ " + esc(t)), ...CF.w.map(t => "🕊 " + esc(t))].map(x => `<li>${x}</li>`).join("")}</ol>` : "");
+    store.set("colfb", CF); }
+  $("#cfStars").innerHTML = PR.map(t => `<button data-cs="${esc(t)}">⭐ ${t}</button>`).join("");
+  $("#cfWish").innerHTML = WI.map(t => `<button data-cw="${esc(t)}">🕊 ${t}</button>`).join("");
+  const addS = t => { CF.s.push(t); paint("s"); confetti(25); toast("⭐ Аспанға жаңа жұлдыз қонды!"); };
+  const addW = t => { CF.w.push(t); paint("w"); toast("🕊 Тілек көгершін болып ұшты!"); };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-cs],[data-cw],[data-rf]"); if (!b) return;
+    if (b.dataset.cs) addS(b.dataset.cs); if (b.dataset.cw) addW(b.dataset.cw);
+    if (b.dataset.rf) { $$(".rf-tabs button").forEach(x => x.classList.toggle("on", x === b)); $$(".rf-pane").forEach(p => p.hidden = p.dataset.pane !== b.dataset.rf); } });
+  $("#cfStar").onclick = () => { const v = $("#cfIn").value.trim(); if (v) { addS(v); $("#cfIn").value = ""; } };
+  $("#cfDove").onclick = () => { const v = $("#cfIn").value.trim(); if (v) { addW(v); $("#cfIn").value = ""; } };
+  $("#cfRes").onclick = () => { CF = { s: [], w: [] }; paint(); };
+  paint();
+})();
 $("#rlist").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; rc[b.dataset.r]++; confetti(18); drawRef(true); });
 $("#noteBtn").onclick = () => { const v = $("#noteIn").value.trim(); if (!v) return; notes.push(v); $("#noteIn").value = ""; drawRef(); };
 $("#noteIn").addEventListener("keydown", e => { if (e.key === "Enter") $("#noteBtn").click(); });
