@@ -422,8 +422,8 @@ function drawRef(bump) { store.set("ref", rc); store.set("notes", notes); store.
   $("#notes").innerHTML = notes.slice(-8).reverse().map(n => `<span>💬 ${n.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))}</span>`).join("");
   if (yb) yb.set(p); if (bump && p >= 1 && !drawRef.fired) { drawRef.fired = 1; confetti(160); toast("🎉 Азаттық туы желбіреді!"); } }
 /* «Азаттық туы»: әр оқушының жауабы туды бір саты көтереді (өлеңдегі «ту» — азаттық символы) */
-yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 420" class="tu-svg" aria-hidden="true"><defs><linearGradient id="tuSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2560"/><stop offset=".6" stop-color="#4b4a8f"/><stop offset="1" stop-color="#d9825a"/></linearGradient></defs>
-  <rect width="400" height="420" fill="url(#tuSky)"/><path d="M0 330 L70 270 L130 300 L200 240 L260 290 L330 250 L400 290 L400 420 L0 420Z" fill="#3a3f7a"/><path d="M0 360 C120 340 260 370 400 350 L400 420 L0 420Z" fill="#c98d3e"/>
+yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 420" class="tu-svg" aria-hidden="true"><defs><linearGradient id="tuSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5fa8"/><stop offset=".6" stop-color="#6aa6dc"/><stop offset="1" stop-color="#f6d9a0"/></linearGradient></defs>
+  <rect width="400" height="420" fill="url(#tuSky)"/><path d="M0 330 L70 270 L130 300 L200 240 L260 290 L330 250 L400 290 L400 420 L0 420Z" fill="#4a3428"/><path d="M0 360 C120 340 260 370 400 350 L400 420 L0 420Z" fill="#c98d3e"/>
   <rect x="196" y="40" width="8" height="340" rx="3" fill="#c9955a"/><circle cx="200" cy="36" r="8" fill="#f2c14e"/>
   <g id="tuFlag"><path id="tuCloth" d="M204 0 C250 -10 290 20 340 6 L340 80 C290 94 250 64 204 74Z" fill="#b8301e"/><text x="270" y="46" text-anchor="middle" font-family="PT Serif,serif" font-weight="700" font-size="16" fill="#fff3d6">АЗАТТЫҚ</text></g></svg>`;
   let p = 0, t0 = performance.now(); const fl = h.querySelector("#tuFlag"), cl = h.querySelector("#tuCloth");
