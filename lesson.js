@@ -11,6 +11,7 @@ const ST = DATA.stages, PC = DATA.phaseColors, PN = DATA.phases, G = DATA.groups
 const GC = Object.fromEntries(G.map(g => [g.id, g.color])), GN = Object.fromEntries(G.map(g => [g.id, g.name])), ZN = { uly: "Ұлы жүз", orta: "Орта жүз", kishi: "Кіші жүз" };
 const dur = s => s.t[1] - s.t[0];
 const IC = { "🏁": "1f3c1", "🛖": "1f6d6", "📝": "1f4dd", "🌏": "1f30f", "🪜": "1fa9c", "🧩": "1f9e9", "⚡": "26a1", "💬": "1f4ac", "👑": "1f451", "🦌": "1f98c", "🐎": "1f40e", "⛓️": "26d3-fe0f", "🧬": "1f9ec", "⬜": "2b1c", "⚖️": "2696-fe0f", "🤝": "1f91d", "🕊": "1f54a-fe0f", "📍": "1f4cd", "🌳": "1f333", "✨": "2728", "🏆": "1f3c6", "📋": "1f4cb", "📖": "1f4d6", "🎓": "1f393", "✈️": "2708-fe0f", "🗺": "1f5fa-fe0f", "🌍": "1f30d" };
+Object.assign(IC, {"🎼": "../icons3d/dombra", "📜": "../icons3d/scroll", "🎬": "../icons3d/film", "📖": "../icons3d/book", "🧩": "../icons3d/quill", "💎": "../icons3d/ring", "🎤": "../icons3d/aitys", "🏆": "../icons3d/trophy", "🛖": "../icons3d/flag", "🏁": "../icons3d/seal"});
 const icon = (e, c = "ico3d") => IC[e] ? `<img class="${c}" src="icons/${IC[e]}.webp" alt="" draggable="false">` : e;
 let cur = 0;
 
@@ -242,7 +243,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#pick")
 
 /* 1. Шаңырақ */
 const prov = store.get("prov", []);
-function drawProv() { $("#prov").innerHTML = DATA.prov.map(([g, t, f], i) => prov.includes(i) ? `<div class="pv open" style="--c:${GC[g]}"><small>${GN[g]} тобы</small><b>«${t}»</b><em class="pv-f">💭 ${f}</em></div>` : `<button class="pv" data-i="${i}" style="--c:${GC[g]}"><small>${GN[g]} тобы</small><b>🔒 Карточканы ашу</b></button>`).join("") + `<div class="shan-up${prov.length >= 3 ? " up" : ""}" style="--k:${prov.length / 3}"><svg viewBox="0 0 340 340" aria-hidden="true">${SH_DEFS}${shanCore(20, 86, 140)}</svg><b>${prov.length >= 3 ? "🎼 Үш жол — бір жыр! Ақынның үнін бірге тыңдайық." : `Жыр жиналуда: ${prov.length} / 3`}</b></div>`; }
+function drawProv() { $("#prov").innerHTML = DATA.prov.map(([g, t, f], i) => prov.includes(i) ? `<div class="pv open" style="--c:${GC[g]}"><small>${GN[g]} тобы</small><b>«${t.replace(/ \/ /g, "<br>")}»</b><em class="pv-f">— ${f}</em></div>` : `<button class="pv" data-i="${i}" style="--c:${GC[g]}"><small>${GN[g]} тобы</small><b>🔒 Карточканы ашу</b></button>`).join("") + `<div class="shan-up${prov.length >= 3 ? " up" : ""}" style="--k:${prov.length / 3}"><svg viewBox="0 0 340 340" aria-hidden="true">${SH_DEFS}${shanCore(20, 86, 140)}</svg><b>${prov.length >= 3 ? "🎼 Үш жол — бір жыр! Ақынның үнін бірге тыңдайық." : `Жыр жиналуда: ${prov.length} / 3`}</b></div>`; }
 $("#prov").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prov.push(+b.dataset.i); store.set("prov", prov); drawProv(); if (prov.length === 3) { confetti(160); toast("🎼 Үш жол — бір жыр!"); } else confetti(40); });
 drawProv();
 
@@ -373,7 +374,7 @@ if ($("#heroDombra")) $("#heroDombra").innerHTML = dombra(100, 128, 1.15);
       <div class="ay-row">${G.map(g => { const act = st && !st.over && gid() === g.id, hit = st && st.hit === g.id, n = sc[g.id];
         return `<div class="ay-akyn${act ? " act" : ""}${hit ? " hit" : ""}" style="--c:${g.color}">
           <div class="ay-notes">${Array.from({ length: mx }, (_, k) => `<i class="${k < n ? "on" : ""}" style="--k:${k}"></i>`).join("")}</div>
-          <svg viewBox="-100 -260 200 480" class="ay-dmb"><g transform="rotate(-14)">${dombra(0, 0, 1).replace(/^<g transform="[^"]*">/, "<g>")}</g></svg>
+          <svg viewBox="-60 -115 120 215" class="ay-dmb"><g transform="rotate(-14)">${dombra(0, 0, 1).replace(/^<g transform="[^"]*">/, "<g>")}</g></svg>
           <b>${g.name}</b><span>${n} жыр жолы</span></div>`; }).join("")}</div></div>`; }
   function place() {} function move() {}
   function draw() {
