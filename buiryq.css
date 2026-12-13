@@ -201,3 +201,32 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(8,22,44,.88) 0%,rg
 .by-decree small{font-size:clamp(9px,.7vw,12px)!important}
 .by-decree p{font-size:clamp(10px,.98vw,16px)!important;line-height:1.25!important}
 #heroArt::before,#heroArt::after,#heroArt .zh-img{display:none!important}#heroArt{overflow:visible!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* ── Топ белгісі: 3D пазл бөлігі ── */
+.pz{width:1.55em;height:1.55em;vertical-align:-.42em;margin-right:.35em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));flex:none;transition:transform .3s}
+.gchip .pz{width:26px;height:26px}
+.gchip:hover .pz,.pst:hover .pz,.pv:hover .pz{transform:rotate(-12deg) scale(1.12)}
+.pst small .pz,.pv small .pz{width:30px;height:30px;vertical-align:-.7em}
+.ay-akyn b .pz{width:28px;height:28px}
+.btn.addg .pz{width:20px;height:20px;vertical-align:-.3em}
+.gcol b .pz{width:24px;height:24px}
+
+/* ── Азаттық мозаикасы ── */
+.mz{position:fixed;right:18px;top:78px;z-index:40;width:210px;padding:10px 10px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(14,40,78,.92),rgba(8,22,44,.94));box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,200,61,.55),inset 0 1px 0 rgba(255,255,255,.25);cursor:zoom-in;transition:width .4s,transform .4s;color:#fff}
+.mz.big{width:min(640px,70vw);cursor:zoom-out;right:50%;transform:translateX(50%)}
+.mz-h{display:flex;justify-content:space-between;align-items:center;font:800 12px var(--display,Montserrat);margin-bottom:8px;letter-spacing:.02em}
+.mz-h span{color:#ffc83d}
+.mz.big .mz-h{font-size:18px}
+.mz-g{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;aspect-ratio:1456/830;border-radius:10px;overflow:hidden;background:#0b2545}
+.mz-g i{position:relative;background:url(media/ai/flag.jpg) calc(var(--x)*20%) calc(var(--y)*33.333%)/600% 400%;filter:grayscale(1) brightness(.32) blur(1px);transition:filter .8s,box-shadow .4s;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.mz-g i.on{filter:none;box-shadow:inset 0 0 0 2px var(--c)}
+.mz-g i.pop{animation:mzPop .7s}
+@keyframes mzPop{0%{transform:scale(1.6);z-index:2;box-shadow:0 0 30px 8px #ffc83d}100%{transform:scale(1)}}
+.mz-done{display:none;text-align:center;font:800 13px var(--display,Montserrat);color:#ffc83d;margin-top:8px}
+.mz.done .mz-done{display:block}
+.mz.done .mz-g i{box-shadow:none}
+.mz-fly{position:fixed;z-index:9999;width:60px;height:60px;pointer-events:none;transition:transform 1s cubic-bezier(.5,-.3,.3,1.2),opacity 1s}
+.mz-fly .pz{width:60px;height:60px;margin:0}
+body.on-home .mz{display:none}
+@media (max-width:900px){.mz{width:150px;top:auto;bottom:90px}}
+.mz{width:176px}.gchip .pz{width:30px;height:30px}.pst small .pz,.pv small .pz{width:38px;height:38px;vertical-align:-.9em}
