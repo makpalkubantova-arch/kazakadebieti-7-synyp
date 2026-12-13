@@ -176,7 +176,7 @@ h3.sub{font-family:var(--serif)!important;color:var(--g2)!important}
 .bg::after{background:linear-gradient(180deg,rgba(40,10,5,.35) 0%,rgba(40,10,5,.55) 55%,rgba(30,8,4,.82) 100%),radial-gradient(ellipse at 50% 20%,transparent 30%,rgba(20,5,2,.55) 100%)!important}
 body.on-home .bg::after{background:linear-gradient(90deg,rgba(40,10,5,.78) 0%,rgba(40,10,5,.35) 50%,rgba(40,10,5,.15) 100%),linear-gradient(180deg,transparent 60%,rgba(30,8,4,.6) 100%)!important}
 /* Басты бетте — далада тұрған киіз үй (Gemini) */
-body.on-home .bg{background-image:url("media/dala-kiiz-ui.jpg")!important;background-position:center 40%!important;animation:kb 40s ease-in-out infinite alternate}
+body.on-home .bg{background-image:url("media/zhetysu.jpg")!important;background-position:center 40%!important;animation:kb 40s ease-in-out infinite alternate}
 @keyframes kb{from{background-size:110% auto}to{background-size:122% auto}}
 @media (max-aspect-ratio:16/9){@keyframes kb{from{background-size:auto 110%}to{background-size:auto 122%}}}
 /* Gemini:кейіпкерлер сахнасы */

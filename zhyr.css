@@ -17,7 +17,7 @@
 body{color:var(--ink)}
 /* фон: күндізгі орда */
 .nomad-bg{display:none!important}
-.bg,body.on-home .bg{background:#f3d7a8 url("media/dala-kiiz-ui.jpg") center 40%/cover no-repeat!important;animation:none!important}
+.bg,body.on-home .bg{background:#f3d7a8 url("media/zhetysu.jpg") center 60%/cover no-repeat!important;animation:none!important}
 .bg::after,body.on-home .bg::after{background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,250,240,.28) 60%,rgba(255,246,230,.55) 100%)!important}
 body.on-home .bg::after{background:linear-gradient(90deg,rgba(255,250,240,.82) 0%,rgba(255,250,240,.45) 45%,rgba(255,255,255,0) 70%)!important}
 
@@ -120,7 +120,7 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(251,243,224,.9) 0%
 /* басты беттегі жыр парағы */
 .zh-hero{background:linear-gradient(180deg,#fbf0d4,#f3dcae)!important;box-shadow:inset 0 0 0 2px #fff6dc,inset 0 0 0 8px #27347a,inset 0 0 0 10px #e0a526,0 30px 70px -24px rgba(20,28,72,.55)!important;cursor:default!important}
 .zh-scroll{position:absolute;inset:10px;border-radius:24px;overflow:hidden;background:#fbf0d4}
-.zh-img{position:absolute;inset:0 0 38% 0;background:url(media/dala-kiiz-ui.jpg) center 35%/cover;animation:zhKb 28s ease-in-out infinite alternate}
+.zh-img{position:absolute;inset:0 0 38% 0;background:url(media/zhetysu.svg) 18% 75%/cover;animation:zhKb 28s ease-in-out infinite alternate}
 .zh-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,240,212,0) 55%,#fbf0d4 100%)}
 @keyframes zhKb{to{transform:scale(1.08) translateX(-2%)}}
 .zh-verse{position:absolute;left:8%;right:30%;bottom:7%;font:italic 400 clamp(17px,1.45vw,26px)/1.5 var(--serif);color:#1f1a33}
@@ -177,7 +177,7 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(251,243,224,.9) 0%
 .dv-ex q{display:block;padding:8px 12px;border-radius:10px;background:#fff;border-left:5px solid #e0661f;font:italic 400 19px/1.4 var(--serif);color:#1f1a33}
 .dv-fn{font-size:16.5px;margin:0}.dv-fn b{color:#b8430f}
 /* сөз зергері */
-#courtBox{background:linear-gradient(180deg,rgba(20,28,72,.15),rgba(20,28,72,0) 25%,rgba(20,28,72,.15) 55%,rgba(20,28,72,.88) 75%),url(media/dala-kiiz-ui.jpg) center 35%/cover no-repeat!important}
+#courtBox{background:linear-gradient(180deg,rgba(20,28,72,.15),rgba(20,28,72,0) 25%,rgba(20,28,72,.15) 55%,rgba(20,28,72,.88) 75%),url(media/zhetysu.jpg) center 70%/cover no-repeat!important}
 .ct-ava{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fbf0d4;border:3px solid #e0a526;font-size:44px}
 @media (max-width:1100px){.rd2,.au,.dv{grid-template-columns:1fr}.pm-grid{grid-template-columns:repeat(2,1fr)}}
 #courtBox .ct-opts button,#courtBox .ct-opts button span{color:#fff6dc!important}
