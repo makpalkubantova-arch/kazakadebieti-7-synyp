@@ -20,7 +20,7 @@ let toastT;
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400); }
 const cv = $("#confetti"), cx = cv.getContext("2d"); let parts = [], run = false;
 function confetti(n = 140) {
-  cv.width = innerWidth; cv.height = innerHeight; const cols = ["#1e8cf0", "#0fb5a3", "#ffc23d", "#f78c14", "#12a86f", "#e23a24"];
+  cv.width = innerWidth; cv.height = innerHeight; const cols = ["#1e8cf0", "#0fb5a3", "#ffce52", "#f78c14", "#12a86f", "#53abea"];
   for (let i = 0; i < n; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .35, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, s: 6 + Math.random() * 8, c: cols[i % 6], r: Math.random() * 6, vr: (Math.random() - .5) * .4, life: 120 + Math.random() * 60 });
   if (!run) { run = true; requestAnimationFrame(tick); }
 }
@@ -30,7 +30,7 @@ function tick() { cx.clearRect(0, 0, cv.width, cv.height); parts = parts.filter(
 
 /* фон: көпіршіктер, күн, қыран */
 (() => { const b = $(".bubbles"); for (let i = 0; i < 18; i++) { const s = 10 + Math.random() * 34; const e = document.createElement("span"); e.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${14 + Math.random() * 18}s;animation-delay:${-Math.random() * 30}s`; b.append(e); } })();
-$("#bgSun").innerHTML = `<defs><radialGradient id="sgS"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#FEC50C"/><stop offset="1" stop-color="#E0A400"/></radialGradient></defs><g class="rays">${Array.from({ length: 32 }, (_, i) => `<path d="M-5 -50 L0 ${i % 2 ? -88 : -104} L5 -50Z" fill="#FEC50C" transform="rotate(${i * 360 / 32})"/>`).join("")}</g><circle r="44" fill="url(#sgS)"/>`;
+$("#bgSun").innerHTML = `<defs><radialGradient id="sgS"><stop offset="0" stop-color="#d1dfed"/><stop offset=".6" stop-color="#ffc534"/><stop offset="1" stop-color="#ffba0a"/></radialGradient></defs><g class="rays">${Array.from({ length: 32 }, (_, i) => `<path d="M-5 -50 L0 ${i % 2 ? -88 : -104} L5 -50Z" fill="#ffc534" transform="rotate(${i * 360 / 32})"/>`).join("")}</g><circle r="44" fill="url(#sgS)"/>`;
 $("#eaglePath").setAttribute("d", "M200 70 C185 60 170 52 150 50 C120 46 90 40 60 26 C40 17 20 12 0 14 C30 22 55 34 75 46 C95 58 120 66 150 70 C165 72 178 76 186 82 L192 100 L200 116 L208 100 L214 82 C222 76 235 72 250 70 C280 66 305 58 325 46 C345 34 370 22 400 14 C380 12 360 17 340 26 C310 40 280 46 250 50 C230 52 215 60 200 70Z M200 52 a10 10 0 1 1 0.1 0Z");
 
 /* фон: киіз үйдің іші — алтын шаңырақ, уықтар, кереге, жарық */
@@ -41,20 +41,20 @@ $("#eaglePath").setAttribute("d", "M200 70 C185 60 170 52 150 50 C120 46 90 40 6
   for (let x = -260; x < W + 260; x += 86) k += `<line x1="${x}" y1="640" x2="${x + 260}" y2="${H}"/><line x1="${x + 260}" y1="640" x2="${x}" y2="${H}"/>`;
   const kul = Array.from({ length: 6 }, (_, i) => `<path d="M${X - 150} ${Y + 90} Q${X} ${Y + 300 - i * 20} ${X + 150} ${Y + 90}" transform="rotate(${i * 30 - 75} ${X} ${Y + 90})"/>`).join("");
   $(".bg").insertAdjacentHTML("afterbegin", `<svg class="nomad-bg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin slice"><defs>
-    <radialGradient id="nbS" cx="50%" cy="0%" r="95%"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".18" stop-color="#e8482f"/><stop offset=".45" stop-color="#a3101d"/><stop offset=".75" stop-color="#7a0a14"/><stop offset="1" stop-color="#52060e"/></radialGradient>
-    <linearGradient id="nbU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset=".5" stop-color="#c9772f"/><stop offset="1" stop-color="#473e37"/></linearGradient>
-    <linearGradient id="nbR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c0" stop-opacity=".45"/><stop offset="1" stop-color="#fff1c0" stop-opacity="0"/></linearGradient>
-    <linearGradient id="nbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#61554b"/></linearGradient>
-    <linearGradient id="nbK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3121f"/><stop offset="1" stop-color="#6e0812"/></linearGradient></defs>
+    <radialGradient id="nbS" cx="50%" cy="0%" r="95%"><stop offset="0" stop-color="#c5d7e9"/><stop offset=".18" stop-color="#53abea"/><stop offset=".45" stop-color="#1a88d6"/><stop offset=".75" stop-color="#156dac"/><stop offset="1" stop-color="#52060e"/></radialGradient>
+    <linearGradient id="nbU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5cce3"/><stop offset=".5" stop-color="#3e74ba"/><stop offset="1" stop-color="#183a66"/></linearGradient>
+    <linearGradient id="nbR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dce7f2" stop-opacity=".45"/><stop offset="1" stop-color="#dce7f2" stop-opacity="0"/></linearGradient>
+    <linearGradient id="nbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9f3"/><stop offset=".45" stop-color="#ffce52"/><stop offset="1" stop-color="#2b5081"/></linearGradient>
+    <linearGradient id="nbK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f91e3"/><stop offset="1" stop-color="#14659f"/></linearGradient></defs>
     <rect width="${W}" height="${H}" fill="url(#nbS)"/>
     <g fill="url(#nbR)" opacity=".55">${rays}</g>
     <g fill="none" stroke="url(#nbU)" stroke-width="15" stroke-linecap="round" opacity=".75">${u}</g>
-    <g fill="none" stroke="#fff0c2" stroke-width="2.5" opacity=".35">${u}</g>
+    <g fill="none" stroke="#dee8f2" stroke-width="2.5" opacity=".35">${u}</g>
     <rect y="640" width="${W}" height="${H - 640}" fill="url(#nbK)"/>
-    <g stroke="#e0a54e" stroke-width="9" opacity=".55">${k}</g>
-    <rect y="628" width="${W}" height="22" fill="#c0392b"/><rect y="633" width="${W}" height="12" fill="url(#nbG)" opacity=".9"/>
-    <g><circle cx="${X}" cy="${Y + 90}" r="160" fill="none" stroke="url(#nbG)" stroke-width="26"/><circle cx="${X}" cy="${Y + 90}" r="132" fill="#fff6d8" opacity=".55"/>
-    <g fill="none" stroke="url(#nbG)" stroke-width="10">${kul}</g><circle cx="${X}" cy="${Y + 90}" r="172" fill="none" stroke="#4e443c" stroke-width="5"/></g></svg>`); })();
+    <g stroke="#ffce52" stroke-width="9" opacity=".55">${k}</g>
+    <rect y="628" width="${W}" height="22" fill="#41a2e7"/><rect y="633" width="${W}" height="12" fill="url(#nbG)" opacity=".9"/>
+    <g><circle cx="${X}" cy="${Y + 90}" r="160" fill="none" stroke="url(#nbG)" stroke-width="26"/><circle cx="${X}" cy="${Y + 90}" r="132" fill="#eef3f8" opacity=".55"/>
+    <g fill="none" stroke="url(#nbG)" stroke-width="10">${kul}</g><circle cx="${X}" cy="${Y + 90}" r="172" fill="none" stroke="#1a3f70" stroke-width="5"/></g></svg>`); })();
 
 /* бүйір мәзір, фазалар */
 document.body.classList.add("has-side");
@@ -109,7 +109,7 @@ function go(id, push = true) {
   $$(".ph").forEach(x => { const p = +x.dataset.p, it = ST.filter(y => y.phase === p), idx = it.findIndex(y => y.id === s.id);
     x.classList.toggle("on", p === s.phase); x.querySelector(".fill").style.transform = `scaleX(${p < s.phase ? 1 : p === s.phase ? (idx + 1) / it.length : 0})`; });
   $("#pgLabel").textContent = `${i + 1}/${ST.length} · ${s.label}`;
-  document.body.classList.toggle("on-home", s.id === "home");
+  document.body.classList.toggle("on-home", s.id === "home"); document.body.dataset.st = s.id;
   if (push) history.replaceState(null, "", "#" + s.id);
   scrollTo(0, 0); $$(".stage-main").forEach(m => m.scrollTop = 0); timerFor(s);
 }
@@ -205,24 +205,24 @@ $("#namesClose").onclick = () => $("#names").hidden = true;
 drawGroups();
 /* шаңырақ дөңгелегі */
 let lastPick = null, wRot = 0;
-function drawWheelOld() { const L = roster(), n = L.length, cols = ["#c0392b", "#d4a017", "#1f9aa8", "#685b50"];
+function drawWheelOld() { const L = roster(), n = L.length, cols = ["#41a2e7", "#ffbd15", "#1f9aa8", "#2e568a"];
   const seg = L.map((nm, i) => { const a0 = i / n * 360, a1 = (i + 1) / n * 360, r = 150, p = a => [170 + r * Math.sin(a * Math.PI / 180), 170 - r * Math.cos(a * Math.PI / 180)], [x0, y0] = p(a0), [x1, y1] = p(a1), am = (a0 + a1) / 2;
-    return `<path d="M170 170 L${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}Z" fill="${cols[i % 4]}" stroke="#fff1b8" stroke-width="1.5" opacity="${called.includes(nm) ? .45 : 1}"/><text transform="rotate(${am} 170 170)" x="170" y="${n > 24 ? 40 : 46}" text-anchor="middle" font-size="${n > 24 ? 10 : 12}" font-weight="800" fill="#fff">${esc(nm.length > 12 ? nm.slice(0, 11) + "…" : nm)}</text>`; }).join("");
-  const uq = Array.from({ length: 16 }, (_, i) => `<line x1="170" y1="170" x2="${170 + 40 * Math.cos(i * Math.PI / 8)}" y2="${170 + 40 * Math.sin(i * Math.PI / 8)}" stroke="#4e443c" stroke-width="3"/>`).join("");
-  $("#wheel").innerHTML = `<svg viewBox="0 0 340 340" style="transform:rotate(${wRot}deg)"><circle cx="170" cy="170" r="160" fill="#3a0f08" stroke="url(#P_gold)" stroke-width="10"/>${seg}<circle cx="170" cy="170" r="44" fill="#f2c14e" stroke="#4e443c" stroke-width="6"/>${uq}<circle cx="170" cy="170" r="14" fill="#4e443c"/></svg>`; }
-const SH_DEFS = `<defs><radialGradient id="shSky" cx=".5" cy=".5" r=".5" fx=".38" fy=".34"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#cfeeff"/><stop offset=".7" stop-color="#7cc3ef"/><stop offset="1" stop-color="#3f86c4"/></radialGradient><linearGradient id="shWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d08a4a"/><stop offset=".5" stop-color="#6b5e53"/><stop offset="1" stop-color="#443b34"/></linearGradient><radialGradient id="shF" gradientUnits="userSpaceOnUse" cx="170" cy="170" r="162"><stop offset=".5" stop-color="#fbf1da"/><stop offset="1" stop-color="#e3cd9f"/></radialGradient><radialGradient id="shR" gradientUnits="userSpaceOnUse" cx="170" cy="170" r="162"><stop offset=".5" stop-color="#c2391f"/><stop offset="1" stop-color="#7e1a10"/></radialGradient><clipPath id="shClip"><circle cx="170" cy="170" r="70"/></clipPath></defs>`;
+    return `<path d="M170 170 L${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}Z" fill="${cols[i % 4]}" stroke="#d7e3f0" stroke-width="1.5" opacity="${called.includes(nm) ? .45 : 1}"/><text transform="rotate(${am} 170 170)" x="170" y="${n > 24 ? 40 : 46}" text-anchor="middle" font-size="${n > 24 ? 10 : 12}" font-weight="800" fill="#fff">${esc(nm.length > 12 ? nm.slice(0, 11) + "…" : nm)}</text>`; }).join("");
+  const uq = Array.from({ length: 16 }, (_, i) => `<line x1="170" y1="170" x2="${170 + 40 * Math.cos(i * Math.PI / 8)}" y2="${170 + 40 * Math.sin(i * Math.PI / 8)}" stroke="#1a3f70" stroke-width="3"/>`).join("");
+  $("#wheel").innerHTML = `<svg viewBox="0 0 340 340" style="transform:rotate(${wRot}deg)"><circle cx="170" cy="170" r="160" fill="#3a0f08" stroke="url(#P_gold)" stroke-width="10"/>${seg}<circle cx="170" cy="170" r="44" fill="#ffce52" stroke="#1a3f70" stroke-width="6"/>${uq}<circle cx="170" cy="170" r="14" fill="#1a3f70"/></svg>`; }
+const SH_DEFS = `<defs><radialGradient id="shSky" cx=".5" cy=".5" r=".5" fx=".38" fy=".34"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#cfeeff"/><stop offset=".7" stop-color="#7cc3ef"/><stop offset="1" stop-color="#3f86c4"/></radialGradient><linearGradient id="shWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d08a4a"/><stop offset=".5" stop-color="#30598e"/><stop offset="1" stop-color="#173761"/></linearGradient><radialGradient id="shF" gradientUnits="userSpaceOnUse" cx="170" cy="170" r="162"><stop offset=".5" stop-color="#ecf2f8"/><stop offset="1" stop-color="#b0c9e1"/></radialGradient><radialGradient id="shR" gradientUnits="userSpaceOnUse" cx="170" cy="170" r="162"><stop offset=".5" stop-color="#389ee6"/><stop offset="1" stop-color="#1673b5"/></radialGradient><clipPath id="shClip"><circle cx="170" cy="170" r="70"/></clipPath></defs>`;
 /* нағыз шаңырақ: аспан, күлдіреуіш, ағаш шеңбер, уықтар */
 function shanCore(n, R1, R2) { const C = 170, P = (r, a) => [C + r * Math.sin(a * Math.PI / 180), C - r * Math.cos(a * Math.PI / 180)];
   const uyq = Array.from({ length: n }, (_, i) => { const a = i / n * 360, [x0, y0] = P(R1 - 2, a), [x1, y1] = P(R2 + 2, a), [bx, by] = P(R1 + 12, a), [hx, hy] = P(R1 - 2, a);
-    return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#39312c" stroke-width="6" stroke-linecap="round"/><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#867568" stroke-width="2.4" stroke-linecap="round"/><circle cx="${bx}" cy="${by}" r="2.6" fill="#f2c14e"/><circle cx="${hx}" cy="${hy}" r="3" fill="#1a1714"/>`; }).join("");
-  const bar = (d) => `<path d="${d}" fill="none" stroke="#39312c" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#d6904c" stroke-width="3.2" stroke-linecap="round"/>`;
+    return `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#132e52" stroke-width="6" stroke-linecap="round"/><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#3c6fb2" stroke-width="2.4" stroke-linecap="round"/><circle cx="${bx}" cy="${by}" r="2.6" fill="#ffce52"/><circle cx="${hx}" cy="${hy}" r="3" fill="#091525"/>`; }).join("");
+  const bar = (d) => `<path d="${d}" fill="none" stroke="#132e52" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#d6904c" stroke-width="3.2" stroke-linecap="round"/>`;
   const kul = [-27, 0, 27].map(dx => bar(`M${C + dx} ${C - 74} Q${C + dx * 1.3} ${C} ${C + dx} ${C + 74}`) + bar(`M${C - 74} ${C + dx} Q${C} ${C + dx * 1.3} ${C + 74} ${C + dx}`)).join("");
-  return `${uyq}<circle cx="${C}" cy="${C}" r="70" fill="url(#shSky)"/><g clip-path="url(#shClip)">${kul}</g><circle cx="${C}" cy="${C}" r="77" fill="none" stroke="url(#shWood)" stroke-width="15"/><circle cx="${C}" cy="${C}" r="69.5" fill="none" stroke="#24201c" stroke-width="2"/><circle cx="${C}" cy="${C}" r="84.5" fill="none" stroke="#24201c" stroke-width="2"/><circle cx="${C}" cy="${C}" r="77" fill="none" stroke="#f2c14e" stroke-width="1.2" stroke-dasharray="3 9" opacity=".8"/>`; }
+  return `${uyq}<circle cx="${C}" cy="${C}" r="70" fill="url(#shSky)"/><g clip-path="url(#shClip)">${kul}</g><circle cx="${C}" cy="${C}" r="77" fill="none" stroke="url(#shWood)" stroke-width="15"/><circle cx="${C}" cy="${C}" r="69.5" fill="none" stroke="#0c1d34" stroke-width="2"/><circle cx="${C}" cy="${C}" r="84.5" fill="none" stroke="#0c1d34" stroke-width="2"/><circle cx="${C}" cy="${C}" r="77" fill="none" stroke="#ffce52" stroke-width="1.2" stroke-dasharray="3 9" opacity=".8"/>`; }
 function drawWheel() { const L = roster(), n = L.length, C = 170, R1 = 86, R2 = 158, P = (r, a) => [C + r * Math.sin(a * Math.PI / 180), C - r * Math.cos(a * Math.PI / 180)];
   const seg = L.map((nm, i) => { const a0 = i / n * 360, a1 = (i + 1) / n * 360, am = (a0 + a1) / 2, [x0, y0] = P(R2, a0), [x1, y1] = P(R2, a1), [x2, y2] = P(R1, a1), [x3, y3] = P(R1, a0), big = a1 - a0 > 180 ? 1 : 0, red = i % 2;
     const lab = nm.length > 14 ? nm.slice(0, 13) + "…" : nm, fs = Math.min(n > 28 ? 9.5 : n > 20 ? 11 : 13, 50 / (lab.length * .6), (2 * Math.PI * 118 / n) * .62);
-    return `<path d="M${x3} ${y3}L${x0} ${y0}A${R2} ${R2} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${R1} ${R1} 0 ${big} 0 ${x3} ${y3}Z" fill="url(#${red ? "shR" : "shF"})" opacity="${called.includes(nm) ? .38 : 1}"/><text transform="rotate(${am > 180 ? am + 90 : am - 90} ${C} ${C})" x="${am > 180 ? C - R1 - 14 : C + R1 + 14}" text-anchor="${am > 180 ? "end" : "start"}" y="${C + fs * .36}" font-size="${fs.toFixed(1)}" font-weight="800" fill="${red ? "#fff3d6" : "#2e2824"}" style="font-family:Montserrat,Inter,sans-serif">${esc(lab)}</text>`; }).join("");
-  $("#wheel").innerHTML = `<svg viewBox="0 0 340 340" style="transform:rotate(${wRot}deg)">${SH_DEFS}<circle cx="${C}" cy="${C}" r="169" fill="#3a0f08"/>${seg}${shanCore(n, R1, R2)}<circle cx="${C}" cy="${C}" r="${R2 + 5}" fill="none" stroke="#a3201c" stroke-width="9"/><circle cx="${C}" cy="${C}" r="${R2 + 5}" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="7 5"/><circle cx="${C}" cy="${C}" r="168" fill="none" stroke="#f2c14e" stroke-width="2.5"/></svg>`; }
+    return `<path d="M${x3} ${y3}L${x0} ${y0}A${R2} ${R2} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${R1} ${R1} 0 ${big} 0 ${x3} ${y3}Z" fill="url(#${red ? "shR" : "shF"})" opacity="${called.includes(nm) ? .38 : 1}"/><text transform="rotate(${am > 180 ? am + 90 : am - 90} ${C} ${C})" x="${am > 180 ? C - R1 - 14 : C + R1 + 14}" text-anchor="${am > 180 ? "end" : "start"}" y="${C + fs * .36}" font-size="${fs.toFixed(1)}" font-weight="800" fill="${red ? "#ecf2f8" : "#102642"}" style="font-family:Montserrat,Inter,sans-serif">${esc(lab)}</text>`; }).join("");
+  $("#wheel").innerHTML = `<svg viewBox="0 0 340 340" style="transform:rotate(${wRot}deg)">${SH_DEFS}<circle cx="${C}" cy="${C}" r="169" fill="#3a0f08"/>${seg}${shanCore(n, R1, R2)}<circle cx="${C}" cy="${C}" r="${R2 + 5}" fill="none" stroke="#1c8ee0" stroke-width="9"/><circle cx="${C}" cy="${C}" r="${R2 + 5}" fill="none" stroke="#ffce52" stroke-width="2" stroke-dasharray="7 5"/><circle cx="${C}" cy="${C}" r="168" fill="none" stroke="#ffce52" stroke-width="2.5"/></svg>`; }
 function openPick() { $("#pick").hidden = false; $("#pickName").textContent = "—"; drawWheel(); drawTurn(); }
 $("#pickFab").onclick = openPick; $("#pickClose").onclick = () => $("#pick").hidden = true;
 /* әділ кезек: топтар кезекпен (Бірлік → Ынтымақ → Береке), топ ішінде әр оқушы бір реттен шығады */
@@ -310,7 +310,7 @@ hwDraw();
   $("#pstGo").onclick = () => { const o = shuffle(G); $("#pstOrder").innerHTML = o.map((g, i) => `<span style="background:${g.color};animation-delay:${i * 200}ms">${i + 1}. ${g.name}</span>`).join(""); confetti(40); };
   /* автор бейнесі: қырын бассаң — дәлел жолы мен түсініктеме */
   const A = DATA.author; let ai = -1;
-  function drawA() { $("#authorBox").innerHTML = `<div class="au"><div class="au-left"><div class="au-port"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fbf0d4" stroke="#736458" stroke-width="4"/>${dombra(100, 104, .9)}</svg><b>Ақын</b><small>оқиғаның куәгері әрі жыршысы</small></div>
+  function drawA() { $("#authorBox").innerHTML = `<div class="au"><div class="au-left"><div class="au-port"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#e8eff6" stroke="#335f98" stroke-width="4"/>${dombra(100, 104, .9)}</svg><b>Ақын</b><small>оқиғаның куәгері әрі жыршысы</small></div>
       <p class="muted">Автордың қырын басыңыз — өлеңнен дәлел жолы шығады.</p></div>
       <div class="au-grid">${A.map((a, k) => `<button class="au-c${k === ai ? " on" : ""}" data-a="${k}"><b>${a[0]}</b>${k === ai ? `<q>${esc(a[1])}</q><p>${esc(a[2])}</p>` : `<em>👆 Дәлелін көру</em>`}</button>`).join("")}</div></div>`; }
   $("#authorBox").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; ai = +b.dataset.a === ai ? -1 : +b.dataset.a; drawA(); if (ai >= 0) confetti(16); });
@@ -323,10 +323,10 @@ hwDraw();
   drawD();
 })();
 /* домбыра (SVG) */
-function dombra(cx, cy, k = 1) { return `<g transform="translate(${cx} ${cy}) rotate(-38) scale(${k})"><path d="M0 -92 L5 -92 L5 10 L-5 10 L-5 -92Z" fill="#4f453d"/><path d="M-4 -100 h8 v10 h-8z" fill="#2e2824"/>
-  <path d="M0 4 C-30 4 -38 30 -36 52 C-34 78 -16 92 0 92 C16 92 34 78 36 52 C38 30 30 4 0 4Z" fill="#817163" stroke="#3a322c" stroke-width="3"/><path d="M0 14 C-22 14 -28 34 -26 52 C-24 72 -12 82 0 82 C12 82 24 72 26 52 C28 34 22 14 0 14Z" fill="#d08a4a" opacity=".5"/>
-  <circle cx="0" cy="40" r="7" fill="#24201c"/><path d="M-10 70 h20" stroke="#24201c" stroke-width="4"/>${[-56, -36, -16].map(y => `<path d="M-6 ${y} h12" stroke="#e8c27a" stroke-width="2"/>`).join("")}
-  <path d="M-1.6 -94 L-1.6 70 M1.6 -94 L1.6 70" stroke="#fff3d6" stroke-width="1" class="dmb-str"/></g>`; }
+function dombra(cx, cy, k = 1) { return `<g transform="translate(${cx} ${cy}) rotate(-38) scale(${k})"><path d="M0 -92 L5 -92 L5 10 L-5 10 L-5 -92Z" fill="#1b4071"/><path d="M-4 -100 h8 v10 h-8z" fill="#102642"/>
+  <path d="M0 4 C-30 4 -38 30 -36 52 C-34 78 -16 92 0 92 C16 92 34 78 36 52 C38 30 30 4 0 4Z" fill="#396aab" stroke="#132f53" stroke-width="3"/><path d="M0 14 C-22 14 -28 34 -26 52 C-24 72 -12 82 0 82 C12 82 24 72 26 52 C28 34 22 14 0 14Z" fill="#d08a4a" opacity=".5"/>
+  <circle cx="0" cy="40" r="7" fill="#0c1d34"/><path d="M-10 70 h20" stroke="#0c1d34" stroke-width="4"/>${[-56, -36, -16].map(y => `<path d="M-6 ${y} h12" stroke="#ffce52" stroke-width="2"/>`).join("")}
+  <path d="M-1.6 -94 L-1.6 70 M1.6 -94 L1.6 70" stroke="#ecf2f8" stroke-width="1" class="dmb-str"/></g>`; }
 window.dombra = dombra;
 if ($("#heroDombra")) $("#heroDombra").innerHTML = dombra(100, 128, 1.15);
 
@@ -412,7 +412,7 @@ if ($("#heroDombra")) $("#heroDombra").innerHTML = dombra(100, 128, 1.15);
 
 /* 7. Рефлексия: «Киіз үй тігеміз» */
 let rc = store.get("ref", { shan: 0, uyq: 0, kere: 0 }), notes = store.get("notes", []), clsN = NAMES.length || store.get("clsN", 20), yb = null;
-const RL = [["kere", "Шәкірт", "Автор бейнесін дәлелмен аша аламын (К1)", "#1f9aa8"], ["uyq", "Жыршы", "Көркемдегіш құралдарды таба аламын (К2)", "#1d4fa3"], ["shan", "Жыр дүлдүлі", "Құралдың қызметін түсіндіре аламын (К3)", "#b8301e"]];
+const RL = [["kere", "Шәкірт", "Автор бейнесін дәлелмен аша аламын (К1)", "#1f9aa8"], ["uyq", "Жыршы", "Көркемдегіш құралдарды таба аламын (К2)", "#1d4fa3"], ["shan", "Жыр дүлдүлі", "Құралдың қызметін түсіндіре аламын (К3)", "#2e99e5"]];
 $("#clsN").value = clsN;
 function stepTxt(p) { return p >= 1 ? "🎉 Азаттық туы желбіреді! Ақынның үні — біздің үніміз!" : p >= .7 ? "Ту биіктеп барады…" : p >= .35 ? "Ту көтерілуде…" : p > 0 ? "Ту көтеріле бастады…" : "Бірінші болып басыңыз!"; }
 function drawRef(bump) { store.set("ref", rc); store.set("notes", notes); store.set("clsN", clsN);
@@ -422,10 +422,10 @@ function drawRef(bump) { store.set("ref", rc); store.set("notes", notes); store.
   $("#notes").innerHTML = notes.slice(-8).reverse().map(n => `<span>💬 ${n.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))}</span>`).join("");
   if (yb) yb.set(p); if (bump && p >= 1 && !drawRef.fired) { drawRef.fired = 1; confetti(160); toast("🎉 Азаттық туы желбіреді!"); } }
 /* «Азаттық туы»: әр оқушының жауабы туды бір саты көтереді (өлеңдегі «ту» — азаттық символы) */
-yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 420" class="tu-svg" aria-hidden="true"><defs><linearGradient id="tuSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5fa8"/><stop offset=".6" stop-color="#6aa6dc"/><stop offset="1" stop-color="#f6d9a0"/></linearGradient></defs>
-  <rect width="400" height="420" fill="url(#tuSky)"/><path d="M0 330 L70 270 L130 300 L200 240 L260 290 L330 250 L400 290 L400 420 L0 420Z" fill="#403832"/><path d="M0 360 C120 340 260 370 400 350 L400 420 L0 420Z" fill="#c98d3e"/>
-  <rect x="196" y="40" width="8" height="340" rx="3" fill="#c9955a"/><circle cx="200" cy="36" r="8" fill="#f2c14e"/>
-  <g id="tuFlag"><path id="tuCloth" d="M204 0 C250 -10 290 20 340 6 L340 80 C290 94 250 64 204 74Z" fill="#b8301e"/><text x="270" y="46" text-anchor="middle" font-family="PT Serif,serif" font-weight="700" font-size="16" fill="#fff3d6">АЗАТТЫҚ</text></g></svg>`;
+yb = (() => { const h = $("#yurtBuild"); h.innerHTML = `<svg viewBox="0 0 400 420" class="tu-svg" aria-hidden="true"><defs><linearGradient id="tuSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5fa8"/><stop offset=".6" stop-color="#6aa6dc"/><stop offset="1" stop-color="#bfd3e7"/></linearGradient></defs>
+  <rect width="400" height="420" fill="url(#tuSky)"/><path d="M0 330 L70 270 L130 300 L200 240 L260 290 L330 250 L400 290 L400 420 L0 420Z" fill="#16345c"/><path d="M0 360 C120 340 260 370 400 350 L400 420 L0 420Z" fill="#ffc531"/>
+  <rect x="196" y="40" width="8" height="340" rx="3" fill="#738fb0"/><circle cx="200" cy="36" r="8" fill="#ffce52"/>
+  <g id="tuFlag"><path id="tuCloth" d="M204 0 C250 -10 290 20 340 6 L340 80 C290 94 250 64 204 74Z" fill="#2e99e5"/><text x="270" y="46" text-anchor="middle" font-family="PT Serif,serif" font-weight="700" font-size="16" fill="#ecf2f8">АЗАТТЫҚ</text></g></svg>`;
   let p = 0, t0 = performance.now(); const fl = h.querySelector("#tuFlag"), cl = h.querySelector("#tuCloth");
   const tick = now => { const w = Math.sin((now - t0) / 300) * 8; cl.setAttribute("d", `M204 0 C250 ${-10 + w} 290 ${20 - w} 340 6 L340 80 C290 ${94 - w} 250 ${64 + w} 204 74Z`); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   return { set(v) { p = v; fl.style.transition = "transform 1s cubic-bezier(.3,1.2,.5,1)"; fl.setAttribute("transform", `translate(0 ${300 - 260 * p})`); } }; })();
@@ -442,7 +442,7 @@ let MK = store.get("marks", {});
 function addMark(n, k, d = 1) { if (!n) return; const c = CR.find(x => x[0] === k); if (!c) return; const r = MK[n] = MK[n] || {}; r[k] = Math.max(0, Math.min(c[2], (r[k] || 0) + d)); store.set("marks", MK); drawMarks(); if (d > 0) toast(`📊 ${n}: +${d} (${c[1]})`); }
 const tot = n => CR.reduce((s, c) => s + ((MK[n] || {})[c[0]] || 0), 0);
 function drawMarks() { const box = $("#marksBody"); if (!box) return; const L = roster();
-  const lists = GRP ? G.map(g => [g, GRP[g.id]]) : [[{ id: "all", name: "Сынып", color: "#685b50" }, L]];
+  const lists = GRP ? G.map(g => [g, GRP[g.id]]) : [[{ id: "all", name: "Сынып", color: "#2e568a" }, L]];
   box.innerHTML = lists.map(([g, ns]) => { const avg = ns.length ? ns.reduce((s, n) => s + tot(n), 0) / ns.length : 0;
     return `<div class="mk-g" style="--c:${g.color}"><div class="mk-h"><b>${g.name}${g.id !== "all" ? " тобы" : ""}</b><span>Орташа: <em>${avg.toFixed(1)}</em> / 10</span></div>
     <table><tr><th>Оқушы</th>${CR.map(c => `<th title="${c[3]}">${c[1]}<small>0–${c[2]}</small></th>`).join("")}<th>Балл</th></tr>
@@ -460,7 +460,7 @@ drawMarks();
 
 /* 6б. Нәтиже: «Алтын асық» — кері байланыстан бұрын оқушылар баллы мен топтардың туы */
 (() => { const box = $("#ratingBox"); if (!box) return; let all = false, shown = false;
-  const ASYQ = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="aqG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#706257"/></linearGradient>
+  const ASYQ = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="aqG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7e3f0"/><stop offset=".5" stop-color="#ffce52"/><stop offset="1" stop-color="#325d95"/></linearGradient>
     <symbol id="aq" viewBox="0 0 24 18"><path d="M3.5 9C3.5 3.6 8 2.6 10 5.2Q12 7 14 5.2C16 2.6 20.5 3.6 20.5 9S16 15.4 14 12.8Q12 11 10 12.8C8 15.4 3.5 14.4 3.5 9Z"/><ellipse cx="12" cy="9" rx="1.8" ry="1.3" class="h"/></symbol></defs></svg>`;
   const medal = t => t >= 9 ? ["gold", "Жыр дүлдүлі"] : t >= 7 ? ["silver", "Жыршы"] : t >= 5 ? ["bronze", "Шәкірт"] : ["", ""];
   function draw() { const L = roster(), rows = L.map(n => ({ n, t: tot(n), g: groupOf(n) })).sort((a, b) => b.t - a.t || a.n.localeCompare(b.n, "kk")),
@@ -473,7 +473,7 @@ drawMarks();
       <div class="rt-right"><div class="rt-head"><h3>Жыр дүлдүлі: жеке нәтиже <small>(10 балл = 10 асық)</small></h3>
         <div class="rt-btns"><button class="btn gold" id="rtShow">🥁 ${shown ? "Қайта жариялау" : "Нәтижені жариялау"}</button><button class="btn glass" id="rtAll">${all ? "Үздік 10" : "Барлығы (" + rows.length + ")"}</button></div></div>
         ${rows.length ? `<ol class="rt-list${shown ? " on" : ""}">${list.map((r, i) => { const k = rk(r.t), m = medal(r.t);
-          return `<li class="rt-row r${Math.min(k, 4)} ${m[0]}" style="--d:${(list.length - i) * 110}ms;--c:${r.g ? GC[r.g] : "#685b50"}"><span class="rt-rk">${k <= 3 && r.t ? ["🥇", "🥈", "🥉"][k - 1] : k}</span>
+          return `<li class="rt-row r${Math.min(k, 4)} ${m[0]}" style="--d:${(list.length - i) * 110}ms;--c:${r.g ? GC[r.g] : "#2e568a"}"><span class="rt-rk">${k <= 3 && r.t ? ["🥇", "🥈", "🥉"][k - 1] : k}</span>
             <span class="rt-nm"><b>${esc(r.n)}</b><small>${r.g ? GN[r.g] : ""}${m[1] ? " · " + m[1] : ""}</small></span>
             <span class="rt-aq">${Array.from({ length: 10 }, (_, j) => `<svg class="${j < r.t ? "on" : ""}" style="--j:${j}"><use href="#aq"/></svg>`).join("")}</span><b class="rt-t">${r.t}</b></li>`; }).join("")}</ol>`
           : `<p class="rt-empty">Сынып тізімін енгізіп, топтарға бөліңіз — баллдар «📊 Бағалау» журналынан алынады.</p>`}

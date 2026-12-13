@@ -5,72 +5,72 @@
    Панельдер — ескі қағаз (жарлық парағы), тақырыптар — қызыл сия,
    жыр жолдары — алтын. zhyr.css-тен кейін жүктеледі.
    =================================================================== */
-:root{--by-night:#25201c;--by-ink:#231f1b;--by-red:#8e1c12;--by-red2:#b8301e;--by-gold:#e0a526;--by-gold2:#f6d36b;--by-paper:#f4e8cc;--by-sepia:#66594f;
-  --panel:linear-gradient(180deg,#f8eed6 0%,#efe0bd 100%);--ink:#231f1b;--ink2:#3e3630;--muted:#62564c}
+:root{--by-night:#0c1e35;--by-ink:#0c1c32;--by-red:#187dc5;--by-red2:#2e99e5;--by-gold:#ffc430;--by-gold2:#ffce52;--by-paper:#dde8f2;--by-sepia:#2d5488;
+  --panel:linear-gradient(180deg,#e7eff6 0%,#cfdeed 100%);--ink:#0c1c32;--ink2:#153259;--muted:#2c5182}
 body{color:var(--by-ink);background:var(--by-night)}
-.bg,body.on-home .bg{background:#25201c url("media/zhetysu.jpg") center 65%/cover no-repeat!important}
-.bg::after{background:linear-gradient(180deg,rgba(37,32,28,.78) 0%,rgba(37,32,28,.62) 50%,rgba(37,32,28,.85) 100%)!important}
-body.on-home .bg::after{background:linear-gradient(90deg,rgba(37,32,28,.92) 0%,rgba(37,32,28,.7) 45%,rgba(37,32,28,.25) 75%)!important}
+.bg,body.on-home .bg{background:#0c1e35 url("media/zhetysu.jpg") center 65%/cover no-repeat!important}
+.bg::after{background:linear-gradient(180deg,rgba(12,30,53,.78) 0%,rgba(12,30,53,.62) 50%,rgba(12,30,53,.85) 100%)!important}
+body.on-home .bg::after{background:linear-gradient(90deg,rgba(12,30,53,.92) 0%,rgba(12,30,53,.7) 45%,rgba(12,30,53,.25) 75%)!important}
 /* қағаз панельдер */
-.glass{background:var(--panel)!important;color:var(--by-ink);box-shadow:inset 0 0 0 1.5px rgba(102,89,79,.55),inset 0 0 0 6px rgba(248,238,214,.9),inset 0 0 0 7.5px rgba(142,28,18,.35),0 22px 44px -20px rgba(0,0,0,.75)!important}
+.glass{background:var(--panel)!important;color:var(--by-ink);box-shadow:inset 0 0 0 1.5px rgba(45,84,136,.55),inset 0 0 0 6px rgba(231,239,246,.9),inset 0 0 0 7.5px rgba(24,125,197,.35),0 22px 44px -20px rgba(0,0,0,.75)!important}
 .glass h2,.glass h3,.sub,h3.sub{color:var(--by-red)!important}
 .muted,.small{color:var(--muted)!important}
 /* жоғарғы жолақ: түнгі көк, алтын */
-.topbar{background:rgba(37,32,28,.94)!important;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)!important}
-.topbar::after{background:repeating-linear-gradient(90deg,#8e1c12 0 16px,#e0a526 16px 20px,#473e37 20px 30px,#e0a526 30px 34px)!important}
-.brand-text b{color:var(--by-gold2)!important}.brand-text small{color:#cdbf9f!important}
-.ph{background:rgba(255,255,255,.06)!important;border:1px solid rgba(224,165,38,.5)!important;color:#f3e6c8!important}
-.ph .mn{color:#cdbf9f!important}
-.ph.on,.ph.cur{background:linear-gradient(180deg,#f6d36b,#c9952e)!important;color:#1a1714!important}
-.clock,.icon-btn,.side-toggle{background:rgba(255,255,255,.06)!important;border:1px solid rgba(224,165,38,.55)!important;color:var(--by-gold2)!important}
-.clock b,.clock i{color:var(--by-gold2)!important}.clock small{color:#cdbf9f!important}
-#marksBtn{background:linear-gradient(180deg,#f6d36b,#c9952e)!important;color:#1a1714!important}
-.side{background:#f6ecd4!important;border:1.5px solid var(--by-sepia)!important}
-.si.on{background:#efd9a8!important}.side h4{color:var(--by-red)!important}
+.topbar{background:rgba(12,30,53,.94)!important;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)!important}
+.topbar::after{background:repeating-linear-gradient(90deg,#187dc5 0 16px,#ffc430 16px 20px,#183a66 20px 30px,#ffc430 30px 34px)!important}
+.brand-text b{color:var(--by-gold2)!important}.brand-text small{color:#a2b5ca!important}
+.ph{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,196,48,.5)!important;color:#dae5f1!important}
+.ph .mn{color:#a2b5ca!important}
+.ph.on,.ph.cur{background:linear-gradient(180deg,#ffce52,#ffc021)!important;color:#091525!important}
+.clock,.icon-btn,.side-toggle{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,196,48,.55)!important;color:var(--by-gold2)!important}
+.clock b,.clock i{color:var(--by-gold2)!important}.clock small{color:#a2b5ca!important}
+#marksBtn{background:linear-gradient(180deg,#ffce52,#ffc021)!important;color:#091525!important}
+.side{background:#e4edf5!important;border:1.5px solid var(--by-sepia)!important}
+.si.on{background:#bfd3e7!important}.side h4{color:var(--by-red)!important}
 /* кезең тақырыбы: жарлық парағының жолағы, оң жағында қызыл мөр */
-.stage .stage-head.glass,.stage .stage-head{background:linear-gradient(180deg,#f8eed6,#efe0bd)!important;box-shadow:inset 0 0 0 1.5px rgba(102,89,79,.55),inset 0 -5px 0 var(--by-red),0 16px 34px -16px rgba(0,0,0,.7)!important;position:relative}
-.stage .stage-head::after{content:"";position:absolute;right:26px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#d94a3a,#9a1c12 60%,#5a0a06);box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 5px rgba(255,255,255,.08)}
+.stage .stage-head.glass,.stage .stage-head{background:linear-gradient(180deg,#e7eff6,#cfdeed)!important;box-shadow:inset 0 0 0 1.5px rgba(45,84,136,.55),inset 0 -5px 0 var(--by-red),0 16px 34px -16px rgba(0,0,0,.7)!important;position:relative}
+.stage .stage-head::after{content:"";position:absolute;right:26px;top:50%;width:58px;height:58px;margin-top:-29px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#53abea,#1a84d0 60%,#11598c);box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 5px rgba(255,255,255,.08)}
 .stage .stage-head::after{display:none}
 .big-badge{display:block!important}
 .big-badge .ico3d.big{filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
 .stage-head h2,.stage-head h2 *{color:var(--by-red)!important;-webkit-text-fill-color:var(--by-red)!important}
-.stage .stage-head .ph2,.stage .stage-head.hd2 h2 .ph2{color:#473e37!important;-webkit-text-fill-color:#473e37!important}
-.hd2 .meta span{background:#fbf3df!important;color:var(--ink2)!important;border:1px solid rgba(102,89,79,.55)!important}
+.stage .stage-head .ph2,.stage .stage-head.hd2 h2 .ph2{color:#183a66!important;-webkit-text-fill-color:#183a66!important}
+.hd2 .meta span{background:#f0f5f9!important;color:var(--ink2)!important;border:1px solid rgba(45,84,136,.55)!important}
 .hd2 .meta b{color:var(--by-red)!important}
 .say{color:var(--ink2)!important}
 /* оқушы қадамдары */
-.stu,.stage.active>.stu{background:linear-gradient(180deg,#f8eed6,#efe0bd)!important;border:1.5px solid rgba(102,89,79,.6)!important;color:var(--by-ink)}
+.stu,.stage.active>.stu{background:linear-gradient(180deg,#e7eff6,#cfdeed)!important;border:1.5px solid rgba(45,84,136,.6)!important;color:var(--by-ink)}
 .stu .q{color:var(--by-red)!important}
-.stu .step{background:#fbf3df!important;border:1px solid rgba(102,89,79,.35)!important;color:var(--by-ink)!important}
+.stu .step{background:#f0f5f9!important;border:1px solid rgba(45,84,136,.35)!important;color:var(--by-ink)!important}
 .stu .step i{background:var(--by-red)!important;color:#fff!important}
-.stu .pts{border:1px solid var(--by-sepia)!important;color:var(--by-red)!important;background:#fff8ea!important}
+.stu .pts{border:1px solid var(--by-sepia)!important;color:var(--by-red)!important;background:#f6f9fb!important}
 /* батырмалар: қызыл мөр, алтын, түнгі көк */
-.btn.primary{background:linear-gradient(180deg,#c43a2a,#8e1c12)!important;box-shadow:0 4px 0 #5a0a06,inset 0 1px 0 rgba(255,255,255,.3)!important;color:#fff!important}
-.btn.glass{background:linear-gradient(180deg,#63574d,#473e37)!important;box-shadow:0 4px 0 #191614,inset 0 1px 0 rgba(255,255,255,.3)!important;color:#fff!important}
-.btn.gold{background:linear-gradient(180deg,#fbe3a6,#e0a526)!important;box-shadow:0 4px 0 #584d44!important;color:#1a1714!important}
-.pager{background:rgba(248,238,214,.97)!important;border:1.5px solid var(--by-sepia)!important}
-.timer{background:radial-gradient(circle at 38% 32%,#d94a3a,#9a1c12 60%,#5a0a06)!important;box-shadow:0 0 0 3px #e0a526,0 12px 26px -8px rgba(0,0,0,.6)!important}
-.stabs button{background:#fbf3df!important;color:var(--ink2)!important;border:1px solid rgba(102,89,79,.5)!important}
-.stabs button.on{background:linear-gradient(180deg,#c43a2a,#8e1c12)!important;color:#fff!important}
-.stabs button b{background:var(--by-red)!important;color:#fff!important}.stabs button.on b{background:#fff3d6!important;color:var(--by-red)!important}
+.btn.primary{background:linear-gradient(180deg,#43a3e8,#187dc5)!important;box-shadow:0 4px 0 #11598c,inset 0 1px 0 rgba(255,255,255,.3)!important;color:#fff!important}
+.btn.glass{background:linear-gradient(180deg,#2c5284,#183a66)!important;box-shadow:0 4px 0 #091524,inset 0 1px 0 rgba(255,255,255,.3)!important;color:#fff!important}
+.btn.gold{background:linear-gradient(180deg,#c7d8ea,#ffc430)!important;box-shadow:0 4px 0 #274975!important;color:#091525!important}
+.pager{background:rgba(231,239,246,.97)!important;border:1.5px solid var(--by-sepia)!important}
+.timer{background:radial-gradient(circle at 38% 32%,#53abea,#1a84d0 60%,#11598c)!important;box-shadow:0 0 0 3px #ffc430,0 12px 26px -8px rgba(0,0,0,.6)!important}
+.stabs button{background:#f0f5f9!important;color:var(--ink2)!important;border:1px solid rgba(45,84,136,.5)!important}
+.stabs button.on{background:linear-gradient(180deg,#43a3e8,#187dc5)!important;color:#fff!important}
+.stabs button b{background:var(--by-red)!important;color:#fff!important}.stabs button.on b{background:#ecf2f8!important;color:var(--by-red)!important}
 /* басты бет: жарлық пен жыр */
-.eyebrow{background:rgba(37,32,28,.7)!important;color:var(--by-gold2)!important;border:1px solid rgba(224,165,38,.7)!important}
-.mega .l1{color:#ead9ad!important;-webkit-text-fill-color:#ead9ad!important}
-.mega .l2,.mega .l2s{background:linear-gradient(180deg,#fff3c4 0%,#f6d36b 40%,#d4a73a 70%,#706257 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 4px 0 rgba(25,22,19,.8))!important}
+.eyebrow{background:rgba(12,30,53,.7)!important;color:var(--by-gold2)!important;border:1px solid rgba(255,196,48,.7)!important}
+.mega .l1{color:#bfd3e7!important;-webkit-text-fill-color:#bfd3e7!important}
+.mega .l2,.mega .l2s{background:linear-gradient(180deg,#dfe9f3 0%,#ffce52 40%,#ffc738 70%,#325d95 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 4px 0 rgba(8,20,36,.8))!important}
 .mega .l3z{-webkit-text-fill-color:#ff9a6a!important;color:#ff9a6a!important}
-.hero-sub{color:#f3e6c8!important}.hero-sub b{color:var(--by-gold2)!important}
-.teacher{color:#cdbf9f!important}
-.meta-chips span{background:rgba(37,32,28,.65)!important;color:#f3e6c8!important;border:1px solid rgba(224,165,38,.6)!important}
+.hero-sub{color:#dae5f1!important}.hero-sub b{color:var(--by-gold2)!important}
+.teacher{color:#a2b5ca!important}
+.meta-chips span{background:rgba(12,30,53,.65)!important;color:#dae5f1!important;border:1px solid rgba(255,196,48,.6)!important}
 .zh-hero{background:transparent!important;box-shadow:none!important}
 .by-scene{position:absolute;inset:0}
-.by-decree{position:absolute;left:3%;top:5%;width:66%;padding:30px 30px 34px;background:linear-gradient(90deg,#d8c39a,#f3e6c8 14%,#f8eed6 50%,#f3e6c8 86%,#d8c39a);border-radius:8px;transform:rotate(-5deg);box-shadow:0 30px 60px rgba(0,0,0,.6);color:#231f1b;text-align:center;animation:byIn 1s ease both}
-.by-decree::before,.by-decree::after{content:"";position:absolute;left:-14px;right:-14px;height:24px;border-radius:12px;background:linear-gradient(180deg,#66594f,#c9955a 50%,#494039)}
+.by-decree{position:absolute;left:3%;top:5%;width:66%;padding:30px 30px 34px;background:linear-gradient(90deg,#a5b8cd,#dae5f1 14%,#e7eff6 50%,#dae5f1 86%,#a5b8cd);border-radius:8px;transform:rotate(-5deg);box-shadow:0 30px 60px rgba(0,0,0,.6);color:#0c1c32;text-align:center;animation:byIn 1s ease both}
+.by-decree::before,.by-decree::after{content:"";position:absolute;left:-14px;right:-14px;height:24px;border-radius:12px;background:linear-gradient(180deg,#2d5488,#738fb0 50%,#193c69)}
 .by-decree::before{top:-10px}.by-decree::after{bottom:-10px}
-.by-decree h4{font:700 clamp(28px,2.6vw,46px) var(--serif);letter-spacing:.12em;color:#5a1a10;margin:0}
-.by-decree small{display:block;font:800 13px var(--display);letter-spacing:.2em;color:#5d5147;margin:4px 0 12px;text-transform:uppercase}
+.by-decree h4{font:700 clamp(28px,2.6vw,46px) var(--serif);letter-spacing:.12em;color:#125e95;margin:0}
+.by-decree small{display:block;font:800 13px var(--display);letter-spacing:.2em;color:#294d7b;margin:4px 0 12px;text-transform:uppercase}
 .by-decree p{font:700 clamp(15px,1.25vw,22px)/1.4 var(--serif);margin:0}
-.by-seal{position:absolute;right:-18px;bottom:-26px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#d94a3a,#9a1c12 60%,#5a0a06);display:grid;place-items:center;font:800 12px/1.2 var(--display);color:#ffd8c8;transform:rotate(14deg);box-shadow:0 8px 20px rgba(0,0,0,.5);animation:bySeal .6s .9s cubic-bezier(.3,1.6,.5,1) both}
-.by-verse{position:absolute;left:18%;right:4%;bottom:6%;padding:24px 28px;border-radius:18px;background:rgba(37,32,28,.86);box-shadow:inset 0 0 0 1.5px rgba(224,165,38,.75),0 24px 50px rgba(0,0,0,.6);font:italic 400 clamp(16px,1.35vw,24px)/1.5 var(--serif);color:#f6d36b}
+.by-seal{position:absolute;right:-18px;bottom:-26px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#53abea,#1a84d0 60%,#11598c);display:grid;place-items:center;font:800 12px/1.2 var(--display);color:#e2ebf4;transform:rotate(14deg);box-shadow:0 8px 20px rgba(0,0,0,.5);animation:bySeal .6s .9s cubic-bezier(.3,1.6,.5,1) both}
+.by-verse{position:absolute;left:18%;right:4%;bottom:6%;padding:24px 28px;border-radius:18px;background:rgba(12,30,53,.86);box-shadow:inset 0 0 0 1.5px rgba(255,196,48,.75),0 24px 50px rgba(0,0,0,.6);font:italic 400 clamp(16px,1.35vw,24px)/1.5 var(--serif);color:#ffce52}
 .by-verse small{display:block;font:800 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#ff9a6a;margin-bottom:6px;font-style:normal}
 .by-verse p{margin:0;opacity:0;animation:zhIn .9s ease forwards}
 .by-verse p:nth-child(2){animation-delay:1.4s}.by-verse p:nth-child(3){animation-delay:1.8s}.by-verse p:nth-child(4){animation-delay:2.2s}.by-verse p:nth-child(5){animation-delay:2.6s}
@@ -79,42 +79,42 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(37,32,28,.92) 0%,r
 @keyframes byIn{from{opacity:0;transform:rotate(-12deg) translateY(-30px)}to{opacity:1;transform:rotate(-5deg)}}
 @keyframes bySeal{from{opacity:0;transform:rotate(14deg) scale(2.4)}to{opacity:1;transform:rotate(14deg) scale(1)}}
 /* мәнерлеп оқу, өлең парағы */
-.poem{background:linear-gradient(180deg,#f8eed6,#efe0bd)!important}
+.poem{background:linear-gradient(180deg,#e7eff6,#cfdeed)!important}
 .pm-head{border-bottom-color:var(--by-red)!important}.pm-head b{color:var(--by-red)!important}
-.pm-st{background:#fffaf0!important;border-color:rgba(102,89,79,.4)!important}
+.pm-st{background:#f6f9fb!important;border-color:rgba(45,84,136,.4)!important}
 .pm-st i{color:var(--by-red)!important}
-.pm-st.on{border-color:var(--by-red)!important;box-shadow:0 0 0 3px rgba(142,28,18,.2)!important}
-.gl{color:#8e1c12!important;text-decoration-color:#e0a526!important}
+.pm-st.on{border-color:var(--by-red)!important;box-shadow:0 0 0 3px rgba(24,125,197,.2)!important}
+.gl{color:#187dc5!important;text-decoration-color:#ffc430!important}
 .gl-card b{color:var(--by-red)!important}
 .rd-now b{color:var(--by-red)!important}
-.au-c b,.dv-list button{color:var(--by-red)!important}.dv-list button.on{background:linear-gradient(180deg,#c43a2a,#8e1c12)!important;color:#fff!important;border-color:#8e1c12!important}
+.au-c b,.dv-list button{color:var(--by-red)!important}.dv-list button.on{background:linear-gradient(180deg,#43a3e8,#187dc5)!important;color:#fff!important;border-color:#187dc5!important}
 .dv-card h3{color:var(--by-red)!important}.dv-ex q{border-left-color:var(--by-red)!important}
-.au-c q{color:#473e37!important}
+.au-c q{color:#183a66!important}
 /* бейне */
-.vplayer{background:#25201c!important}
-.vt{background:#fbf3df!important}.vt b{color:var(--c)!important;filter:brightness(.8)}.vt p{margin:4px 0 0;font-size:17px;color:var(--by-ink)}
+.vplayer{background:#0c1e35!important}
+.vt{background:#f0f5f9!important}.vt b{color:var(--c)!important;filter:brightness(.8)}.vt p{margin:4px 0 0;font-size:17px;color:var(--by-ink)}
 /* АЙТЫС сахнасы */
-.ay-stage{position:relative;border-radius:22px;overflow:hidden;min-height:330px;height:100%;background:radial-gradient(ellipse at 50% 0%,#3b3f7a 0%,#28231e 55%,#25201c 100%);box-shadow:inset 0 0 0 2px #e0a526}
-.ay-sky{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#fff6d8,transparent),radial-gradient(2px 2px at 30% 12%,#fff6d8,transparent),radial-gradient(1.5px 1.5px at 55% 25%,#fff6d8,transparent),radial-gradient(2px 2px at 75% 15%,#fff6d8,transparent),radial-gradient(1.5px 1.5px at 90% 30%,#fff6d8,transparent);opacity:.7}
-.ay-light{position:absolute;left:50%;top:-20%;width:70%;height:120%;margin-left:-35%;background:radial-gradient(ellipse at 50% 0%,rgba(255,220,140,.25),transparent 60%)}
-.ay-title{position:absolute;left:0;right:0;top:10px;text-align:center;font:700 26px var(--serif);letter-spacing:.4em;color:#f6d36b}
+.ay-stage{position:relative;border-radius:22px;overflow:hidden;min-height:330px;height:100%;background:radial-gradient(ellipse at 50% 0%,#3b3f7a 0%,#0d2039 55%,#0c1e35 100%);box-shadow:inset 0 0 0 2px #ffc430}
+.ay-sky{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 10% 20%,#eef3f8,transparent),radial-gradient(2px 2px at 30% 12%,#eef3f8,transparent),radial-gradient(1.5px 1.5px at 55% 25%,#eef3f8,transparent),radial-gradient(2px 2px at 75% 15%,#eef3f8,transparent),radial-gradient(1.5px 1.5px at 90% 30%,#eef3f8,transparent);opacity:.7}
+.ay-light{position:absolute;left:50%;top:-20%;width:70%;height:120%;margin-left:-35%;background:radial-gradient(ellipse at 50% 0%,rgba(183,205,228,.25),transparent 60%)}
+.ay-title{position:absolute;left:0;right:0;top:10px;text-align:center;font:700 26px var(--serif);letter-spacing:.4em;color:#ffce52}
 .ay-row{position:absolute;left:0;right:0;bottom:0;top:44px;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;padding:0 10px 10px}
 .ay-akyn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 10px;border-radius:16px;transition:.3s}
-.ay-akyn b{font:800 18px var(--display);color:#fff3d6}.ay-akyn span{font:700 13px var(--display);color:#cdbf9f}
+.ay-akyn b{font:800 18px var(--display);color:#ecf2f8}.ay-akyn span{font:700 13px var(--display);color:#a2b5ca}
 .ay-akyn.act{background:radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%);box-shadow:inset 0 0 0 2px var(--c)}
 .ay-dmb{width:84px;height:150px}
 .ay-akyn.hit .ay-dmb{animation:ayHit .5s ease 2}
 @keyframes ayHit{25%{transform:rotate(-6deg) scale(1.08)}75%{transform:rotate(6deg) scale(1.08)}}
 .ay-notes{display:flex;flex-direction:column-reverse;gap:3px;min-height:20px}
 .ay-notes i{display:block;width:70px;height:7px;border-radius:4px;background:rgba(255,255,255,.12)}
-.ay-notes i.on{background:linear-gradient(90deg,#f6d36b,#e0a526);box-shadow:0 0 10px rgba(246,211,107,.7);animation:ayN .5s ease both}
+.ay-notes i.on{background:linear-gradient(90deg,#ffce52,#ffc430);box-shadow:0 0 10px rgba(255,206,82,.7);animation:ayN .5s ease both}
 @keyframes ayN{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .relay .sq{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 /* «Сөз зергері» */
-#courtBox{background:linear-gradient(180deg,rgba(37,32,28,.25),rgba(37,32,28,.05) 25%,rgba(37,32,28,.2) 55%,rgba(37,32,28,.92) 75%),url(media/zhetysu.jpg) center 70%/cover no-repeat!important}
+#courtBox{background:linear-gradient(180deg,rgba(12,30,53,.25),rgba(12,30,53,.05) 25%,rgba(12,30,53,.2) 55%,rgba(12,30,53,.92) 75%),url(media/ai/riders.jpg) center 60%/cover no-repeat!important}
 /* топ жұлдыздары */
 .gchip{box-shadow:0 6px 16px -6px rgba(0,0,0,.6)!important}
-.vtasks h3.sub{color:#f6d36b!important}
+.vtasks h3.sub{color:#ffce52!important}
 .ay-dmb{width:120px!important;height:210px!important}
 .ay-notes i{width:96px!important;height:9px!important}
 .tu-svg{width:100%;height:100%;display:block}
@@ -127,7 +127,7 @@ body.on-home .bg::after{background:linear-gradient(90deg,rgba(37,32,28,.92) 0%,r
 .si .ico3d,.stu .ico3d{filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
 /* 1916: ескі кинотаспа дәні мен виньетка — сол заманның әсері */
 body::before{content:"";position:fixed;inset:-50%;z-index:2;pointer-events:none;background:url(media/grain.png);opacity:.55;animation:byGrain .9s steps(6) infinite}
-body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(20,18,16,.45) 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(7,17,29,.45) 100%)}
 @keyframes byGrain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 body.lite::before{display:none}
 /* жылтыр: батырмалар мен панельдерге жарқыл */
@@ -138,23 +138,23 @@ body.lite::before{display:none}
 .pv,.au-c,.pm-st,.vt{box-shadow:0 8px 18px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.8)!important}
 /* азаттық көгі: соңғы кезеңдер мен азаттық идеясы */
 :root{--by-blue:#1f5fa8}
-#st-reflect .stage-head{box-shadow:inset 0 0 0 1.5px rgba(102,89,79,.55),inset 0 -5px 0 var(--by-blue),0 16px 34px -16px rgba(0,0,0,.7)!important}
+#st-reflect .stage-head{box-shadow:inset 0 0 0 1.5px rgba(45,84,136,.55),inset 0 -5px 0 var(--by-blue),0 16px 34px -16px rgba(0,0,0,.7)!important}
 #st-reflect .stage-head h2,#st-reflect .stage-head h2 *{color:var(--by-blue)!important;-webkit-text-fill-color:var(--by-blue)!important}
 .au-c q{color:#1f5fa8!important}
 
 /* ── Кинолента: ескі сызықтар, жыпылық, перфорация + глянц ── */
 .film-fx{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.film-fx i{position:absolute;top:-5%;bottom:-5%;width:1.5px;background:linear-gradient(180deg,transparent,rgba(255,250,235,.55) 18%,rgba(255,250,235,.25) 50%,rgba(255,250,235,.6) 82%,transparent);opacity:0;mix-blend-mode:screen}
+.film-fx i{position:absolute;top:-5%;bottom:-5%;width:1.5px;background:linear-gradient(180deg,transparent,rgba(246,249,251,.55) 18%,rgba(246,249,251,.25) 50%,rgba(246,249,251,.6) 82%,transparent);opacity:0;mix-blend-mode:screen}
 .film-fx .s1{left:18%;animation:fxS1 3.7s steps(1) infinite}
-.film-fx .s2{left:63%;width:1px;background:linear-gradient(180deg,transparent,rgba(20,16,12,.55) 30%,rgba(20,16,12,.3) 70%,transparent);mix-blend-mode:multiply;animation:fxS2 5.3s steps(1) infinite}
+.film-fx .s2{left:63%;width:1px;background:linear-gradient(180deg,transparent,rgba(6,15,26,.55) 30%,rgba(6,15,26,.3) 70%,transparent);mix-blend-mode:multiply;animation:fxS2 5.3s steps(1) infinite}
 .film-fx .s3{left:84%;animation:fxS3 2.9s steps(1) infinite}
 @keyframes fxS1{0%,100%{opacity:0}8%{opacity:.8;transform:translateX(0)}14%{opacity:.5;transform:translateX(6px)}20%{opacity:0}52%{opacity:.7;transform:translateX(-90px)}58%{opacity:0}}
 @keyframes fxS2{0%,100%{opacity:0}30%{opacity:.9;transform:translateX(0)}44%{opacity:.6;transform:translateX(-4px)}50%{opacity:0}80%{opacity:.8;transform:translateX(120px)}86%{opacity:0}}
 @keyframes fxS3{0%,100%{opacity:0}40%{opacity:.7}46%{opacity:0}70%{opacity:.6;transform:translateX(-300px)}74%{opacity:0}}
-.film-fx .fl{position:absolute;inset:0;background:rgba(255,244,220,.05);animation:fxFl .24s steps(2) infinite}
+.film-fx .fl{position:absolute;inset:0;background:rgba(241,245,250,.05);animation:fxFl .24s steps(2) infinite}
 @keyframes fxFl{0%{opacity:.2}50%{opacity:1}100%{opacity:.5}}
-.film-fx .pf{position:absolute;top:0;bottom:0;width:16px;opacity:.5;background:linear-gradient(180deg,rgba(18,15,13,.85) 0 2px,transparent 2px 16px,rgba(18,15,13,.85) 16px 20px) 0 0/100% 20px,radial-gradient(transparent,transparent);
-  -webkit-mask:repeating-linear-gradient(180deg,#000 0 6px,transparent 6px 20px);mask:repeating-linear-gradient(180deg,#000 0 6px,transparent 6px 20px);background:rgba(239,224,189,.18);animation:fxPf 1.2s linear infinite}
+.film-fx .pf{position:absolute;top:0;bottom:0;width:16px;opacity:.5;background:linear-gradient(180deg,rgba(6,14,25,.85) 0 2px,transparent 2px 16px,rgba(6,14,25,.85) 16px 20px) 0 0/100% 20px,radial-gradient(transparent,transparent);
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 6px,transparent 6px 20px);mask:repeating-linear-gradient(180deg,#000 0 6px,transparent 6px 20px);background:rgba(207,222,237,.18);animation:fxPf 1.2s linear infinite}
 .film-fx .pf.l{left:3px}.film-fx .pf.r{right:3px}
 @keyframes fxPf{to{-webkit-mask-position:0 20px;mask-position:0 20px}}
 @media (prefers-reduced-motion:reduce){.film-fx i,.film-fx .fl,.film-fx .pf{animation:none}.film-fx i{opacity:0}}
@@ -162,3 +162,42 @@ body.lite::before{display:none}
 /* глянц: панель мен батырмадағы жылтыр жолақ */
 .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 42%,transparent 50%) -150% 0/250% 100% no-repeat;animation:fxGloss 9s ease-in-out infinite}
 @keyframes fxGloss{0%,70%{background-position:-150% 0}100%{background-position:150% 0}}
+
+/* ── Gemini 3D суреттері: әр кезеңнің өз фоны ── */
+.bg,body.on-home .bg{background-image:url("media/ai/hero.jpg")!important;background-position:center 55%!important;background-size:cover!important;transition:background-image .6s}
+body[data-st="card"] .bg{background-image:url("media/ai/decree.jpg")!important}
+body[data-st="hw"] .bg{background-image:url("media/ai/aul.jpg")!important}
+body[data-st="video"] .bg{background-image:url("media/ai/riders.jpg")!important}
+body[data-st="read"] .bg{background-image:url("media/ai/book.jpg")!important}
+body[data-st="new"] .bg{background-image:url("media/ai/puzzle.jpg")!important}
+body[data-st="court"] .bg{background-image:url("media/ai/ring.jpg")!important}
+body[data-st="quiz"] .bg{background-image:url("media/ai/aitys.jpg")!important}
+body[data-st="rating"] .bg{background-image:url("media/ai/trophy.jpg")!important}
+body[data-st="reflect"] .bg{background-image:url("media/ai/flag.jpg")!important}
+.bg::after{background:linear-gradient(180deg,rgba(8,22,44,.62) 0%,rgba(8,22,44,.45) 50%,rgba(8,22,44,.7) 100%)!important}
+body.on-home .bg::after{background:linear-gradient(90deg,rgba(8,22,44,.88) 0%,rgba(8,22,44,.55) 40%,rgba(8,22,44,0) 72%)!important}
+#heroDombra{display:none!important}
+.ay-stage{background:linear-gradient(180deg,rgba(8,22,44,.55),rgba(8,22,44,.88)),url(media/ai/aitys.jpg) center 40%/cover!important}
+/* Жарлық — Gemini суретіндегі шиыршықтың өз бетіне жазылады */
+.by-decree{background:url(media/ai/decree.jpg) center/cover no-repeat!important;aspect-ratio:1456/830;padding:0!important;border-radius:18px!important;transform:rotate(0)!important;box-shadow:0 30px 60px rgba(0,0,0,.45)!important;-webkit-mask:radial-gradient(ellipse 72% 72% at 50% 50%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 72% 72% at 50% 50%,#000 60%,transparent 100%);width:78%!important;left:0!important;top:0!important}
+.by-decree::before,.by-decree::after{display:none!important}
+.by-decree .dtx{position:absolute;left:47.4%;top:50%;width:40%;transform:translate(-50%,-50%) rotate(-9.5deg);text-align:center}
+.by-decree h4{color:#8c1d16!important;font-size:clamp(20px,2vw,34px)!important}
+.by-decree small{color:#6b4a2a!important;margin:2px 0 6px!important}
+.by-decree p{color:#3a2412!important;font-size:clamp(11px,.95vw,16px)!important;padding:0!important;line-height:1.3!important}
+.by-seal{display:none!important}
+.by-decree h4{font-size:clamp(14px,1.45vw,26px)!important}
+.by-decree small{font-size:clamp(8px,.6vw,11px)!important}
+.by-decree p{font-size:clamp(8px,.72vw,12.5px)!important}
+/* Gemini суреттері тапсырма ішінде */
+#readSide::before{content:"";display:block;aspect-ratio:16/7;margin:-4px 0 12px;border-radius:14px;background:url(media/ai/book.jpg) center 60%/cover;box-shadow:0 8px 20px rgba(8,22,44,.35)}
+.rt-left{background:linear-gradient(180deg,rgba(8,22,44,.25),rgba(8,22,44,.75)),url(media/ai/trophy.jpg) center 40%/cover!important;border-radius:16px;color:#fff}
+.rt-left .rt-head,.rt-left h3,.rt-left p{color:#fff!important}
+
+.by-decree{width:100%!important;left:-6%!important;top:-6%!important}
+.by-decree{box-shadow:none!important;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)!important;mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)!important;border-radius:0!important}
+.by-decree .dtx{width:34%!important}
+.by-decree h4{font-size:clamp(18px,1.9vw,34px)!important}
+.by-decree small{font-size:clamp(9px,.7vw,12px)!important}
+.by-decree p{font-size:clamp(10px,.98vw,16px)!important;line-height:1.25!important}
+#heroArt::before,#heroArt::after,#heroArt .zh-img{display:none!important}#heroArt{overflow:visible!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
