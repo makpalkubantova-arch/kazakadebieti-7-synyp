@@ -1,0 +1,80 @@
+/* ===================================================================
+   КӨШ-ҚОН · «Жарқын тақта» тақырыбы (Геоэкология ашық сабағының үлгісімен)
+   Түстер: көк байрақ (#00AFCA), күн алтыны (#FEC50C), түнгі көк (#0B2E59),
+   қызғылт сары (#F78C14). Анық карточкалар, батыл тақырып, түсті панельдер.
+   =================================================================== */
+:root{--kz:#00AFCA;--kz2:#0091C8;--gold:#FEC50C;--gold2:#F7A600;--navy:#0B2E59;--navy2:#123F78;--or:#F78C14;--paper:#FFFFFF}
+/* фон — ашық аспан, күн мен ою сақталады */
+.bg{background:linear-gradient(170deg,#E9F9FF 0%,#C9EEFB 38%,#9EDDF4 70%,#7FD0EE 100%)!important}
+.blob{opacity:.55!important}
+/* жоғарғы жолақ — анық ақ, астында байрақ-алтын сызық */
+.topbar{background:rgba(255,255,255,.96)!important;backdrop-filter:none!important;border-bottom:0!important;box-shadow:0 10px 30px -18px rgba(11,46,89,.55)!important;position:sticky}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;background:linear-gradient(90deg,var(--kz),var(--kz) 60%,var(--gold) 60%,var(--gold));pointer-events:none}
+.brand-text b,.brand b{color:var(--navy)!important}
+/* кезең тақырыбы — геожарыстағыдай ақ карточка, сол жақта қалың байрақ жолағы */
+.stage-head{background:var(--paper)!important;color:var(--navy)!important;border-radius:26px!important;padding:22px 200px 22px 34px!important;box-shadow:0 22px 46px -28px rgba(11,46,89,.55),inset 0 0 0 2px rgba(0,175,202,.18)!important;border:0!important}
+.stage-head::before{content:""!important;position:absolute;left:0;top:0;bottom:0;width:12px;background:linear-gradient(180deg,var(--gold),var(--kz))!important;opacity:1!important;mix-blend-mode:normal!important;inset:0 auto 0 0!important}
+.stage-head::after{display:none!important}
+.stage-head h2{color:var(--navy)!important;text-shadow:none!important;font-weight:900}
+.stage-head h2::after{display:none!important}
+.stage-head .lead{color:#34507A!important}.stage-head .lead b{color:var(--or)!important}
+.stage-head .kicker,.kicker{background:var(--navy)!important;color:var(--gold)!important;border:0!important;box-shadow:0 6px 14px -8px var(--navy)}
+.meta-chips span,.meta-chips>*{background:#EEF8FC!important;color:var(--navy)!important;border:0!important}
+/* «Сен не істейсің?» — геожарыстағыдай түсті тұтас панель */
+.stu{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%)!important;color:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 18px 36px -22px rgba(11,46,89,.9)!important}
+.stu *{color:inherit}
+.stu b,.stu strong{color:var(--gold)!important}
+.stu i,.stu .n,.stu .num{background:var(--gold)!important;color:var(--navy)!important}
+.stu>div>div,.stu .st-s>div,.stu li{background:rgba(255,255,255,.12)!important;border-color:transparent!important}
+/* карточкалар — мөлдір шыны емес, анық ақ */
+.glass{background:rgba(255,255,255,.97)!important;backdrop-filter:none!important;border:0!important;box-shadow:0 20px 44px -28px rgba(11,46,89,.6),inset 0 0 0 1px rgba(11,46,89,.06)!important}
+.card.glass,.glass.card{border-top:6px solid var(--kz)!important}
+.card h3{color:var(--navy)}
+/* батырмалар */
+.btn{box-shadow:0 12px 24px -14px rgba(11,46,89,.6)}
+.btn.primary,.btn.go,.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2))!important;color:var(--navy)!important}
+.btn.glass{background:#fff!important;color:var(--navy)!important;box-shadow:inset 0 0 0 2px rgba(0,175,202,.35)!important}
+/* спикер, топ, т.б. қойындылар — батыл түсті чиптер */
+.tab{background:#fff!important;border:0!important;box-shadow:0 10px 22px -16px rgba(11,46,89,.7),inset 0 0 0 2px rgba(0,175,202,.25)!important}
+.tab.on,.tab.active,.tab[aria-selected=true]{background:linear-gradient(135deg,var(--kz),var(--kz2))!important;color:#fff!important}
+.phase-chip{box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+/* таймер — анық */
+.timer,.clock{background:var(--navy)!important;color:#fff!important}
+.clock *{color:#fff}
+.stu .q{color:var(--gold)!important}
+.stu .step{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.stu .step i{background:var(--gold)!important;color:var(--navy)!important}
+.stu .ar{color:var(--gold)!important}
+/* ---------- алтын қыран-құстар: ашық фонда ұшып жүреді ---------- */
+.bg-eagle{opacity:.42!important}
+.bg-eagle path{fill:url(#gGold),#E0A400}
+.bird{position:absolute;width:190px;height:auto!important;aspect-ratio:400/140;max-height:none;opacity:0;fill:#F2B500;animation:flyX linear infinite}
+.bird use{fill:#F2B500}
+.bird.bd1{top:12vh;width:170px;animation-duration:38s;animation-delay:-4s}
+.bird.bd2{top:30vh;width:110px;animation-duration:46s;animation-delay:-20s}
+.bird.bd3{top:58vh;width:140px;animation-duration:42s;animation-delay:-12s}
+.bird.bd4{top:78vh;width:120px;animation-duration:50s;animation-delay:-32s}
+.bird.bd5{top:88vh;width:90px;animation-duration:36s;animation-delay:-26s}
+.bird.bd6{top:45vh;width:80px;animation-duration:54s;animation-delay:-8s}
+.bird.bd7{top:20vh;width:95px;animation-duration:48s;animation-delay:-40s}
+@keyframes flyX{0%{left:-14vw;transform:translateY(0) scaleY(1);opacity:0}6%{opacity:.95}25%{transform:translateY(-18px) scaleY(.85)}50%{transform:translateY(6px) scaleY(1)}75%{transform:translateY(-12px) scaleY(.9)}94%{opacity:.95}100%{left:108vw;transform:translateY(0) scaleY(1);opacity:0}}
+@media (max-width:640px){.bird{display:none}}
+@media print{.bird{display:none}}
+@media (prefers-reduced-motion:reduce){.bird{animation:none;display:none}}
+
+.bird.bd1{width:220px}.bird.bd3{width:180px}.bird.bd4{width:160px}.bird.bd2{width:140px}
+.bird use{fill:#FFC400}
+/* шақырту бетіндегі көк аспанда — құстар карточканың артында ұшады */
+.inv-birds{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.inv-birds .bird use{fill:#FFD84D}
+
+/* Постер: тек тапсырма картасы (промпт пен тексеру алынды) */
+#st-prompt article[hidden]{display:none!important}
+body.fitted #pgA > :nth-child(1){grid-column:1/3!important}
+body.fitted #pgB > :nth-child(2){grid-column:3!important}
+#grpTask h3{font-size:30px!important;line-height:1.15}
+#grpTask .task-list li{font-size:20px;line-height:1.4}
+#grpTask .out-shape{font-size:18px}
+.hwgp{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.hwgp button{border:0;border-radius:14px;padding:10px 14px;color:#fff;font:800 16px var(--display);opacity:.55;cursor:pointer}
+.hwgp button.on{opacity:1;outline:3px solid #FFD24A;transform:scale(1.03)}

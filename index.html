@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жамбыл «Зілді бұйрық» · 7 «А» сынып</title>
+<meta name="description" content="Қазақ әдебиеті, 7 «А» сынып: Жамбыл Жабаев «Зілді бұйрық» — автор бейнесі мен көркемдегіш құралдар. Интерактивті сабақ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme-geo.css">
+<link rel="stylesheet" href="lesson.css">
+<link rel="stylesheet" href="nomad.css">
+<link rel="stylesheet" href="zhyr.css">
+<style>body.lite .bg .blob,body.lite .bg .bubbles,body.lite .bg .sheen,body.lite .bg .bird{display:none}body.lite .bg *{animation:none!important}#liteBtn.on{box-shadow:0 0 0 2px #ffd76a inset}</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span>
+  <span class="sheen"></span>
+  <div class="bubbles"></div>
+  <div class="flag-band"></div>
+  <svg class="bg-sun" viewBox="-110 -110 220 220" id="bgSun"></svg>
+  <svg class="bg-eagle" viewBox="0 0 400 140"><path id="eaglePath"/></svg>
+  <svg class="bird bd1" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+  <svg class="bird bd2" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+  <svg class="bird bd3" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+  <svg class="bird bd4" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+  <svg class="bird bd5" viewBox="0 0 400 140"><use href="#eaglePath"/></svg>
+</div>
+
+<header class="topbar">
+  <button class="icon-btn side-toggle" id="sideToggle" title="Сабақ барысы">☰</button>
+  <a class="brand" href="#home" data-go="home">
+    <span class="brand-mark">✦</span>
+    <span class="brand-text"><b>Ақынның үні</b><small>Қазақ әдебиеті · 7 «А» сынып</small></span>
+  </a>
+  <div class="phasebar" id="phasebar"></div>
+  <div class="clock" id="clock" title="Сабақтың 45 минуттық сағаты">
+    <button id="clkPlay" title="Сабақты бастау">▶</button>
+    <div class="clk-in"><b id="clkTime">00:00</b><small id="clkPlan">45 мин · бастау үшін ▶</small></div>
+    <div class="clk-bar"><i id="clkBar"></i></div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="marksBtn" title="Бағалау журналы (10 балл)">📊 Бағалау</button>
+    <a class="icon-btn" id="wsBtn" href="worksheets.html" target="_blank" title="Жұмыс парақтары мен ҚМЖ">📄</a>
+    <button class="icon-btn" id="liteBtn" title="Жеңіл режим: әлсіз компьютерге (анимация мен 3D сахнасыз). Қайта бассаңыз, толық режимге оралады">🍃</button>
+    <button class="icon-btn" id="resetBtn" title="Балдарды тазалау (сынып тізімі мен топтар сақталады)">🧹</button>
+    <button class="icon-btn" id="fsBtn" title="Толық экран">⛶</button>
+  </div>
+</header>
+<div class="side-scrim" id="sideScrim"></div>
+<aside class="side glass" id="side"><div class="side-in" id="sideList"></div></aside>
+
+<div class="timer" id="timer" hidden>
+  <svg viewBox="0 0 120 120"><circle class="t-bg" cx="60" cy="60" r="52"/><circle class="t-fg" id="tRing" cx="60" cy="60" r="52"/></svg>
+  <div class="t-time" id="tTime">00:00</div>
+  <div class="t-ctl"><button id="tPlay" title="Бастау">▶</button><button id="tReset" title="Қайта">↺</button><button id="tPlus" title="+1 минут">+1</button></div>
+</div>
+
+<main id="stages">
+
+<!-- БАСТЫ БЕТ -->
+<section class="stage" id="st-home">
+  <div class="hero-globe hero-art zh-hero" id="heroArt" aria-label="Жыр парағы">
+    <div class="zh-scroll">
+      <div class="zh-img"></div>
+      <div class="zh-verse"><small>Жамбыл Жабаев · 1916</small>
+        <p>«Верныйден» жандаралдар бұйрық қылды,</p><p>Құйрығы бұйрығының тіпті зілді.</p><p>«Отыз бір – он тоғызды алад» деген</p><p>Суық хабар халықты бұлқындырды.</p></div>
+      <svg class="zh-dombra" viewBox="0 0 200 260" id="heroDombra" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="eyebrow">Қазақ әдебиеті · 7 «А» сынып · Дінмұхамед Қонаев атындағы №9 ІТ-мектеп-лицейі</div>
+    <h1 class="mega"><span class="l1">Жамбыл Жабаев</span><span class="l2 l2s">«ЗІЛДІ БҰЙРЫҚ»</span><span class="l3 l3z">автор бейнесі мен көркемдегіш құралдар</span></h1>
+    <p class="hero-sub">1916 жыл · Жетісу · <b>ақынның үні — халықтың үні</b></p>
+    <div class="meta-chips"><span>🎓 7 «А» сынып</span><span>⏱ 45 минут</span><span>📖 Оқулық</span><span>🎼 Мәнерлеп оқу · сөздік</span></div>
+    <div class="hero-cta">
+      <button class="btn primary big" data-go="card">Сабақты бастау →</button>
+      <button class="btn glass big" data-go="read">📖 Өлеңді оқу</button>
+    </div>
+    <p class="teacher">Курманбекова Жансулу Ахимхановна · 18.12.2026</p>
+  </div>
+</section>
+
+<!-- 1. БІР ЖОЛ — БІР СЕЗІМ -->
+<section class="stage" id="st-card">
+  <div class="stage-head"><h2>Бір жол — бір сезім: топқа бөлу</h2></div>
+  <div class="grid two">
+    <div class="glass pad">
+      <h3 class="sub">🎲 Кездейсоқ топқа бөлу: «Іле», «Шу», «Қарғалы»</h3>
+      <p class="muted">Топтар — Жетісу өзендерінің атымен (Қарғалы өзені өлеңде аталады). Сынып тізімін бір рет енгізіңіз — ол осы компьютерде сақталады.</p>
+      <div class="row gap wrap"><button class="btn gold" id="grpGo">🎲 Кездейсоқ бөлу</button><button class="btn glass" id="namesBtn">📝 Сынып тізімі</button></div>
+      <div class="gcols" id="gcols"></div>
+    </div>
+    <div class="glass pad">
+      <h3 class="sub">🎼 «Бір жол — бір сезім»</h3>
+      <p class="muted">Әр топ өз карточкасын ашып, өлең жолын мәнерлеп оқиды да, ондағы сезімді бір сөзбен атайды.</p>
+      <div class="prov" id="prov"></div>
+    </div>
+  </div>
+  <div class="goals glass pad">
+    <div><small>📌 Сабақтың тақырыбы</small><b>Жамбыл Жабаев «Зілді бұйрық»: өлеңдегі автор бейнесі мен көркемдегіш құралдар</b></div>
+    <div><small>🎯 Оқу мақсаты</small><p><b>7.2.2.1</b> — эпикалық, поэзиялық, драмалық шығармадағы автор бейнесін анықтау.</p><p><b>7.2.3.1</b> — шығармадағы көркемдегіш құралдардың (символ, синекдоха, қайталау түрлері: эпифора, анафора, аллитерация, ассонанс, риторикалық сұрақ) қолданысын талдау.</p></div>
+    <div><small>✅ Сабақ мақсаты</small><ol class="goal-ol"><li>өлеңдегі автор бейнесін мәтіндік дәлелдер арқылы анықтау;</li><li>өлеңнен символ, синекдоха, қайталау түрлерін және риторикалық сұрақты табу;</li><li>көркемдегіш құралдардың өлеңдегі қызметін талдау.</li></ol></div>
+    <div><small>📏 Бағалау критерийі</small><p><b>К1.</b> Өлеңдегі автор бейнесін мәтіндік дәлелдер арқылы анықтайды.<br><b>К2.</b> Көркемдегіш құралдарды табады.<br><b>К3.</b> Көркемдегіш құралдардың өлеңдегі қызметін талдайды.</p><small>🧠 Ойлау дағдылары</small><p>Білу · түсіну · қолдану · талдау</p><small>💎 Құндылық</small><p>Тәуелсіздік, ұлттық бірлік, тарихи жады</p></div>
+  </div>
+</section>
+
+<!-- 2. ҮЙ ТАПСЫРМАСЫ -->
+<section class="stage" id="st-hw">
+  <div class="stage-head"><h2>Үй тапсырмасын тексеру: Жамбыл және 1916 жыл</h2></div>
+  <div class="hwq-road" id="hwRoad"></div>
+  <div class="hwq glass" id="hwBox"></div>
+</section>
+
+<!-- 3. МӘНЕРЛЕП ОҚУ -->
+<section class="stage" id="st-read">
+  <div class="stage-head"><h2>Мәнерлеп оқу және сөздік</h2></div>
+  <div class="rd2"><div class="poem glass" id="poemBox"></div><div class="glass pad rd-side" id="readSide"></div></div>
+</section>
+
+<!-- 4. ДЖИГСО -->
+<section class="stage" id="st-new">
+  <div class="stage-head"><h2>Автор бейнесі мен көркемдегіш құралдар</h2></div>
+  <div class="poster glass pad" id="posterBox"></div>
+  <div class="glass pad" id="authorBox"></div>
+  <div class="glass pad" id="devBox"></div>
+</section>
+
+<!-- 5. СӨЗ ЗЕРГЕРІ -->
+<section class="stage" id="st-court">
+  <div class="stage-head"><h2>Сөз зергері: құралды тап</h2></div>
+  <div class="court glass" id="courtBox"></div>
+</section>
+
+<!-- 6. КӨКПАР -->
+<section class="stage" id="st-quiz">
+  <div class="stage-head"><h2>Бекіту: «Көкпар»</h2></div>
+  <div class="relay glass" id="relayBox"></div>
+</section>
+
+<!-- 7. НӘТИЖЕ -->
+<section class="stage" id="st-rating">
+  <div class="stage-head"><h2>Нәтиже: «Алтын асық»</h2></div>
+  <div class="rating glass" id="ratingBox"></div>
+</section>
+
+<!-- 8. РЕФЛЕКСИЯ -->
+<section class="stage" id="st-reflect">
+  <div class="stage-head"><h2>Кері байланыс: «Киіз үй тігеміз»</h2></div>
+  <div class="ref2">
+    <div class="glass yb">
+      <div class="yb-host" id="yurtBuild"></div>
+      <div class="yb-bar"><div class="yb-fill" id="ybFill"></div><span id="ybTxt">0 / 20</span></div>
+      <div class="yb-step" id="ybStep">Кереге жайылуда…</div>
+    </div>
+    <div class="glass pad">
+      <p class="lead2">Әр оқушы өз деңгейін таңдайды. Сынып болып киіз үйді бірге тігеміз: кереге → уық → шаңырақ → киіз.</p>
+      <div class="rlist" id="rlist"></div>
+      <div class="note-in"><input id="noteIn" maxlength="90" placeholder="Бір сөйлеммен ойыңды жаз (міндетті емес)…"><button class="btn gold" id="noteBtn">Жіберу</button></div>
+      <div class="notes" id="notes"></div>
+      <div class="ref-meta"><label>Оқушы саны <input id="clsN" type="number" min="5" max="40" value="20"></label><button class="btn glass" id="rres">↺ Қайта бастау</button></div>
+      <p class="say2">🗣️ Күрделі сұрақ: Неліктен Жамбылдың бұл өлеңін «халықтың үні» деп атауға болады?</p>
+      <p class="say2">🏠 Үйге: өлеңді мәнерлеп оқу және деңгейіңді таңда. <b>А:</b> өлеңнен 3 көркемдегіш құралды тауып, кестеге жаз. <b>В:</b> «Ақын бейнесі» тақырыбында 5–7 сөйлемнен тұратын шағын эссе жаз (дәлел жолдарымен). <b>С:</b> 1916 жыл туралы өз өлеңіңді (1–2 шумақ) жазып, онда анафора не риторикалық сұрақты қолдан.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="gbar" id="gbar"></div>
+<button class="pick-fab" id="pickFab" title="Тақтаға кездейсоқ шақыру">🎲 Тақтаға шақыру</button>
+<button class="pick-fab marks-fab" id="marksFab" title="Оқушылар мен топтарды бағалау">📊 Бағалау</button>
+<div class="modal-x" id="pick" hidden><div class="pick-in glass"><button class="xbtn" id="pickClose">✕</button>
+  <h3>Шаңырақ кімді таңдайды?</h3><div class="wheel-wrap"><div class="wheel" id="wheel"></div><div class="wheel-ptr">▼</div></div>
+  <div class="pick-turn" id="pickTurn"></div><div class="pick-name" id="pickName">—</div><div class="row gap center"><button class="btn gold" id="pickSpin">🎲 Айналдыру</button></div></div></div>
+<div class="modal-x" id="names" hidden><div class="pick-in glass names-in"><button class="xbtn" id="namesClose">✕</button>
+  <h3>📝 Сынып тізімі</h3>
+  <p class="muted">Әр оқушыны жаңа жолға жазыңыз немесе тізімді Excel, Word кестесінен көшіріп қойыңыз (нөмірлері өзі алынып тасталады). Тізім осы компьютердің браузерінде сақталады, интернетке жіберілмейді.</p>
+  <div class="nm-wrap"><textarea id="namesTa" rows="12" placeholder="Әлиева Әлия&#10;Нұрланов Нұрлан&#10;Айгерім Сейітова&#10;…"></textarea><div class="nm-side"><b id="namesCnt">0</b><small>оқушы</small></div></div>
+  <label class="nm-lead"><span>⭐ Үздік оқушылар <small>(кездейсоқ бөлгенде әр топқа біреуден түседі)</small></span><input id="leadIn" placeholder="Мысалы: Әлия, Нұрлан, Айгерім"></label>
+  <div class="row gap wrap center nm-tools">
+    <label class="btn glass sm" title="Excel (.xlsx), .csv немесе .txt файлы">📂 Файлдан жүктеу<input type="file" id="namesFile" accept=".xlsx,.xls,.csv,.txt" hidden></label>
+    <button class="btn glass sm" id="namesExport" title="Тізімді .txt файлына сақтау">💾 Файлға сақтау</button>
+    <button class="btn glass sm" id="namesLink" title="Тізімі бар сілтеме: тақтадағы компьютерде ашсаңыз, тізім өзі түседі">🔗 Тақтаға сілтеме</button>
+  </div>
+  <div class="row gap center"><button class="btn gold" id="namesSave">✅ Сақтау</button><button class="btn primary" id="namesSaveSplit">🎲 Сақтап, топқа бөлу</button></div>
+  <p class="nm-info" id="namesInfo"></p></div></div>
+<div class="modal-x" id="marks" hidden><div class="marks-in glass"><button class="xbtn" id="marksClose">✕</button>
+  <div class="mk-top"><h3>📊 Бағалау журналы · 10 балдық жүйе</h3><span class="mk-all">Сынып орташасы: <b id="marksAll">0</b> / 10</span><button class="btn gold" id="marksCsv">⬇ Excel-ге (CSV)</button></div>
+  <p class="muted mk-hint">Ұяшықты басқан сайын балл өзгереді: 0 → 1 → 2 → 0. Тақтада дұрыс жауап бергенде балл өзі қосылады. Оқушының бағасы — 5 тапсырманың қосындысы (әрқайсысы 2 балл).</p>
+  <div class="mk-grid" id="marksBody"></div></div></div>
+<nav class="pager">
+  <button class="pg-btn" id="prevBtn" aria-label="Алдыңғы">←</button>
+  <span id="pgLabel"></span>
+  <button class="pg-btn" id="nextBtn" aria-label="Келесі">→</button>
+</nav>
+<div class="toast" id="toast"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="vendor/three.min.js"></script>
+<script src="data.js"></script>
+<script src="yurt-art.js"></script>
+<script src="scene3d.js"></script>
+<script src="lesson.js"></script>
+</body>
+</html>
