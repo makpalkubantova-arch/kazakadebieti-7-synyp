@@ -72,7 +72,7 @@ $("#sideToggle").onclick = () => document.body.classList.toggle("side-open");
 $("#sideScrim").onclick = () => document.body.classList.remove("side-open");
 
 /* кезең басы: әдіс, түрі, мұғалім сөзі, «Сен не істейсің?» */
-const SIMG = {card:["puzzle","Үш топ — бір мозаика"],hw:["decree","1916 · Жарлық"],video:["riders","Жетісу, 1916"],read:["book","Жыр — ақынның үні"],new:["hero","Ақын — халықтың үні"],court:["ring","Сөз зергері"],quiz:["aitys","Айтыс — сөз сайысы"],rating:["trophy","Жыр дүлдүлі"],reflect:["flag","Азаттық туы"]};
+const SIMG = {card:["puzzle","Үш топ — бір мозаика"],hw:["decree","1916 · Жарлық"],video:["riders","Жетісу, 1916"],read:["book","Жыр — ақынның үні"],new:["hero","Ақын — халықтың үні"],court:["ring","Сөз зергері"],quiz:["aitys","Айтыс — сөз сайысы"],rating:["trophy","Жыр дүлдүлі"],reflect:["flag","Азаттық туы"],fix:["book","Жұмыс парағы"]};
 ST.forEach(s => {
   const m = DATA.meta[s.id], sec = $("#st-" + s.id); if (!sec) return; const hd = sec.querySelector(".stage-head"); if (!hd) return;
   hd.insertAdjacentHTML("beforeend", `<div class="big-badge" aria-hidden="true">${icon(s.ico, "ico3d big")}</div>`);
@@ -86,11 +86,7 @@ ST.forEach(s => {
 
 /* бір экран = бір кезең (GitHub-тағы ашық сабақтардағыдай): қадамдар сол жақта, тапсырма ортада, ұзын кезеңдер қойындыларға бөлінеді */
 (() => { const TABS = {
-    card: [["Топқа бөлу", ".grid.two"], ["Құпия сөз", "#wordBox"], ["Сабақ мақсаты", ".goals"]],
-    read: [["📖 Мәнерлеп оқу", ".rd2"], ["🎙 Подкаст студиясы", "#podBox"], ["Жоғалған шумақ · қосымша", "#lostBox"]],
-    court: [["🏇 Тұлпар жарысы", "#gemTulpar"], ["⚖️ Әдеби сот · қосымша", "#trialBox"], ["Құпия хат · қосымша", "#cipherBox"], ["Сөз зергері · қосымша", "#courtBox"]],
-    quiz: [["🎲 Жыр Лудосы", "#gemLudo"], ["Жыр жолы · қосымша", "#boardBox"], ["Бәйге 3D · қосымша", "#raceBox"], ["Миллионер · қосымша", "#milBox"], ["Айтыс · қосымша", "#relayBox"]],
-    new: [["🎙 1-миссия · Ақын жүрегі", "#m1Box"], ["💎 2-миссия · Сөз рентгені", "#m2Box"], ["🕊 3-миссия · Уақыт капсуласы", "#m3Box"], ["📱 Telegram · қосымша", "#tgBox"], ["📺 Жаңалықтар · қосымша", "#newsBox"]] };
+    card: [["🔐 Ахуал: «Құпия сөз»", "#wordBox"], ["🎲 Топқа бөлу", ".grid.two"], ["🎯 Сабақ мақсаты", ".goals"]] };
   $$(".stage").forEach(sec => { if (sec.id === "st-home") return; const main = document.createElement("div"); main.className = "stage-main";
     [...sec.children].filter(c => !c.matches(".stage-head,.stu")).forEach(c => main.appendChild(c)); sec.appendChild(main);
     const st = sec.querySelector(".stu"); if (st) { st.querySelectorAll(".ar").forEach(a => a.remove()); const q = st.querySelector(".q"); if (q) q.textContent = "Қалай орындаймыз?"; }

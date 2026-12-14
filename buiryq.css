@@ -593,3 +593,27 @@ body.on-home .mz{display:none}
 @media (max-width:1100px){.gem{grid-template-columns:1fr}}
 .stage-main > .tab-off{display:none!important}
 #courtBox.tab-off{display:none!important}
+/* 45 минуттық құрылым: сабақтан шығарылған бөліктер */
+#st-read,#m1Box,#m2Box,#m3Box,#tgBox,#newsBox,#podBox,#posterBox,#authorBox,#devBox,#trialBox,#cipherBox,#courtBox,#milBox,#relayBox,#lostBox,#st-court .ct-top,#st-court .ct-road{display:none!important}
+#st-card .grid.two > .glass:nth-child(2){display:none}#st-card .grid.two{grid-template-columns:1fr!important}
+/* Постер және экскурсия */
+.gl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.gl-steps{display:flex;gap:6px}.gl-steps button{border:0;border-radius:12px;padding:10px 14px;background:#e6eef8;font:800 14px var(--display,Montserrat);color:#0b2545;cursor:pointer}.gl-steps button.on{background:#0b2545;color:#ffc83d}
+.gl-t{display:flex;align-items:center;gap:8px}.gl-t b{font:900 34px var(--display,Montserrat);color:#0b2545;min-width:118px;text-align:right}
+.gl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gl-c{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:inset 0 6px 0 var(--c),0 8px 22px -14px rgba(0,0,0,.35)}
+.gl-top{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.gl-top b{color:var(--c);font:900 15px var(--display,Montserrat);filter:brightness(.85)}.gl-top span{font:700 11.5px var(--display,Montserrat);color:#5b7396}
+.gl-c h3{margin:6px 0 8px;font:800 20px var(--display,Montserrat);color:#0b2545}
+.gl-c ol{margin:0 0 10px;padding-left:20px;font:600 14.5px/1.5 var(--display,Montserrat);color:#163660}
+.gl-say{padding:8px 10px;border-radius:12px;background:#fff8e1;font-size:13.5px;line-height:1.45;color:#3a2a00}
+.gl-d{margin-top:8px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#24456f}
+.gl-c.big{padding:18px 22px}.gl-c.big h3{font-size:26px}.gl-c.big ol{font-size:17px}.gl-c.big .gl-say{font-size:16px}
+.gl-tour{display:flex;flex-direction:column;gap:12px}
+.gl-who{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.gl-who button{border:0;border-radius:12px;padding:8px 16px;background:var(--c);color:#fff;font:800 15px var(--display,Montserrat);cursor:pointer;opacity:.45}.gl-who button.on{opacity:1;outline:3px solid #ffc83d}.gl-who small{color:#5b7396}
+.gl-r{display:flex;gap:10px}.gl-r button{flex:1;border:0;border-radius:14px;padding:10px;background:#e6eef8;font:800 15px var(--display,Montserrat);color:#0b2545;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}.gl-r i{font-style:normal;font-size:22px}.gl-r b{background:#0b2545;color:#ffc83d;border-radius:99px;padding:2px 10px}
+@media (max-width:1100px){.gl-g{grid-template-columns:1fr}}
+/* ═══ ТАЗА ЭКРАН: артық безендіру жоқ ═══ */
+.film-fx,.mz,.stu-img,.ai-strip,.pz-strip{display:none!important}
+.bg,body.on-home .bg,body[data-st] .bg{background:#0f2747!important;background-image:none!important}
+body:not(.on-home) .bg:after,body:not(.on-home) .bg:before{display:none!important}
+.stage-head .big-badge{display:none!important}

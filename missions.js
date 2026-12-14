@@ -183,3 +183,51 @@
     sv(); draw(); });
   draw();
 })();
+
+/* ═════ 3 топ — 3 тапсырма: постер және «Музей экскурсиясы» ═════ */
+(function () {
+  const box = document.querySelector("#galBox"); if (!box) return;
+  const G = DATA.groups;
+  const T = {
+    uly: { ttl: "🎙 «Ақынның портреті»", goal: "7.2.2.1 · автор бейнесі",
+      steps: ["Постердің ортасына Жамбылдың бейнесін салыңдар.", "Айналасына ақынның 3 қырын жазыңдар: оқиғаның куәгері, халықтың жанашыры, әділетсіздікке қарсы (т.б.).", "Әр қырына өлеңнен бір дәлел жол келтіріңдер."],
+      say: "«Біздің ойымызша, Жамбыл бұл өлеңде … ретінде көрінеді, себебі өлеңде «…» деген жол бар.»",
+      d: ["ақынның 3 қырын анықтайды", "әр қырына өлеңнен дәлел келтіреді", "постерді түсінікті қорғайды"] },
+    orta: { ttl: "💎 «Сөз рентгені»", goal: "7.2.3.1 · көркемдегіш құралдар",
+      steps: ["Өлеңнен 4 көркемдегіш құрал табыңдар (анафора, эпифора, синекдоха, теңеу, символ, риторикалық сұрақ…).", "Кесте жасаңдар: өлең жолы → құралдың аты → не үшін қолданылған?", "Құралды жасап тұрған сөздің астын түрлі түспен сызыңдар."],
+      say: "«Бұл жолда … бар. Ақын оны … үшін қолданған: ол … көрсетеді.»",
+      d: ["4 құралды дұрыс табады", "әр құралдың қызметін түсіндіреді", "постерді түсінікті қорғайды"] },
+    kishi: { ttl: "🕊 «Ақынның үні — халықтың үні»", goal: "7.2.2.1 + 7.2.3.1",
+      steps: ["Өлеңнің сюжетін 4 баспалдақпен көрсетіңдер: жарлық → халықтың қарсылығы → қуғын → көтеріліс.", "Әр баспалдақта ақынның сезімін жазыңдар (қайғырады, ашынады, алаңдайды…).", "Әр баспалдаққа бір көркемдегіш құралы бар жол келтіріңдер."],
+      say: "«Оқиғаның басында ақын …, ал соңында … Мұны «…» деген жолдағы … дәлелдейді.»",
+      d: ["сюжетті ретімен көрсетеді", "ақынның сезімін дәлелмен ашады", "құралды тауып, постерді қорғайды"] }
+  };
+  const R = [["⭐", "Дәлелді"], ["💡", "Жаңа ой"], ["❓", "Сұрақ қойды"]];
+  const ld = () => { try { return JSON.parse(localStorage.getItem("dq_m_gal")) || null; } catch (e) { return null; } };
+  let S = ld() || { mode: "work", cur: 0, r: {} };
+  const sv = () => { try { localStorage.setItem("dq_m_gal", JSON.stringify(S)); } catch (e) {} };
+  let left = 0, iv = 0, run = false;
+  const fmt = t => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+  const setT = t => { clearInterval(iv); run = false; left = t; const el = box.querySelector(".gl-t b"); if (el) el.textContent = fmt(left); };
+  const card = (g, big) => { const t = T[g.id]; return `<div class="gl-c${big ? " big" : ""}" style="--c:${g.color}"><div class="gl-top"><b>${g.name} тобы</b><span>${t.goal}</span></div><h3>${t.ttl}</h3>
+    <ol>${t.steps.map(x => `<li>${x}</li>`).join("")}</ol><div class="gl-say">🗣 <b>Қорғау үлгісі:</b> ${t.say}</div>
+    <div class="gl-d"><b>Дескриптор:</b> ${t.d.map(x => `<span>✔ ${x}</span>`).join("")}</div></div>`; };
+  function draw() {
+    const work = S.mode === "work", g = G[S.cur];
+    box.innerHTML = `<div class="gl-bar"><div class="gl-steps"><button data-gm="work" class="${work ? "on" : ""}">1. Постер жасау · 6 мин</button><button data-gm="tour" class="${work ? "" : "on"}">2. «Музей экскурсиясы» · әр топ 2 мин</button></div>
+      <div class="gl-t"><b>${fmt(work ? 360 : 120)}</b><button class="btn gold sm" id="glPlay">▶</button><button class="btn glass sm" id="glRe">↺</button></div></div>
+      ${work ? `<div class="gl-g">${G.map(x => card(x)).join("")}</div>`
+      : `<div class="gl-tour"><div class="gl-who">${G.map((x, i) => `<button data-gc="${i}" class="${i === S.cur ? "on" : ""}" style="--c:${x.color}">${x.name}</button>`).join("")}<small>Экскурсоводтар постерді 2 минутта таныстырады, қалғандары сұрақ қояды</small></div>
+        ${card(g, true)}<div class="gl-r">${R.map((r, i) => `<button data-gr="${i}"><i>${r[0]}</i>${r[1]}<b>${(S.r[g.id] || [0, 0, 0])[i]}</b></button>`).join("")}</div>
+        <div class="row gap"><button class="btn gold" id="glNext">${S.cur < G.length - 1 ? "Келесі топ →" : "🏁 Экскурсия аяқталды"}</button></div></div>`}`;
+    setT(work ? 360 : 120);
+  }
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.gm) { S.mode = b.dataset.gm; sv(); draw(); }
+    else if (b.dataset.gc) { S.cur = +b.dataset.gc; sv(); draw(); }
+    else if (b.dataset.gr) { const g = G[S.cur].id; S.r[g] = S.r[g] || [0, 0, 0]; S.r[g][+b.dataset.gr]++; sv(); draw(); }
+    else if (b.id === "glNext") { if (S.cur < G.length - 1) { S.cur++; sv(); draw(); } else { const best = G.map(x => [x.id, (S.r[x.id] || []).reduce((a, c) => a + c, 0)]).sort((a, c) => c[1] - a[1])[0]; if (best && best[1] && typeof window.add === "function") window.add(best[0], 2); if (typeof window.confetti === "function") window.confetti(120); if (typeof window.toast === "function") window.toast("🖼 Экскурсия аяқталды!"); } }
+    else if (b.id === "glPlay") { if (run) { clearInterval(iv); run = false; b.textContent = "▶"; return; } run = true; b.textContent = "⏸"; iv = setInterval(() => { left = Math.max(0, left - 1); const el = box.querySelector(".gl-t b"); if (el) el.textContent = fmt(left); if (!left) { clearInterval(iv); run = false; b.textContent = "▶"; if (typeof window.toast === "function") window.toast("⏰ Уақыт бітті!"); } }, 1000); }
+    else if (b.id === "glRe") draw(); });
+  draw();
+})();

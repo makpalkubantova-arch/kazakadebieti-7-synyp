@@ -185,7 +185,7 @@
       if (k < 0) { grid += `<div class="bt void"></div>`; continue; }
       const sp = SPEC[k], here = G.filter(x => S.pos[x.id] === k);
       grid += `<div class="bt${here.length ? " hit" : ""}${k === 0 ? " start" : ""}${k === N - 1 ? " fin" : ""}${sp ? " " + sp : ""}" data-n="${k}"><small>${k === 0 ? "СТАРТ" : k === N - 1 ? "🏁" : k}</small>${sp ? `<em>${SPN[sp][0]}</em>` : ""}<div class="pw">${here.map(x => pawn(x.id)).join("")}</div></div>`; }
-    box.innerHTML = `<div class="g-head"><h3>🎲 «Жыр жолы»: үстел ойыны</h3><p>Топтар кезекпен кубик лақтырады. Фишка тоқтаған жерде сұрақ шығады: дұрыс — орнында қалып, тобына ⭐; қате — 2 қадам артқа. 🎁 — алға, 📜 — артқа, 🪕 — қосымша жұлдыз. Мәреге бірінші жеткен топ — <b>Жыр дүлдүлі!</b></p></div>
+    box.innerHTML = `<div class="g-head"><h3>🎲 «Жыр Лудосы»: бекіту ойыны</h3><p>Топтар кезекпен кубик лақтырады. Фишка тоқтаған жерде сұрақ шығады: дұрыс — орнында қалып, тобына ⭐; қате — 2 қадам артқа. 🎁 — алға, 📜 — артқа, 🪕 — қосымша жұлдыз. Мәреге бірінші жеткен топ — <b>Жыр дүлдүлі!</b></p></div>
     <div class="bd-wrap"><div class="bd-stage"><div class="bd-board">${grid}<span class="bd-deco" style="left:14%;top:30%">⛰</span><span class="bd-deco" style="left:44%;top:30%">🏕</span><span class="bd-deco" style="left:30%;top:68%">🐎</span><span class="bd-deco" style="left:62%;top:68%">🪕</span><span class="bd-deco" style="left:78%;top:30%">🌲</span></div></div>
      <div class="bd-side">
       <div class="bd-turn" style="--c:${GC[g.id]}">${S.win ? `🏆 <b>${GN[S.win]}</b> тобы жеңді!` : `${pawn(g.id)}<span>Кезек:<b>${GN[g.id]}</b></span>`}</div>
