@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1215b">
-<link rel="stylesheet" href="theme-geo.css?v=1215b">
-<link rel="stylesheet" href="lesson.css?v=1215b">
-<link rel="stylesheet" href="nomad.css?v=1215b">
-<link rel="stylesheet" href="zhyr.css?v=1215b">
-<link rel="stylesheet" href="buiryq.css?v=1215b">
+<link rel="stylesheet" href="style.css?v=1215c">
+<link rel="stylesheet" href="theme-geo.css?v=1215c">
+<link rel="stylesheet" href="lesson.css?v=1215c">
+<link rel="stylesheet" href="nomad.css?v=1215c">
+<link rel="stylesheet" href="zhyr.css?v=1215c">
+<link rel="stylesheet" href="buiryq.css?v=1215c">
 <style>body.lite .bg .blob,body.lite .bg .bubbles,body.lite .bg .sheen,body.lite .bg .bird{display:none}body.lite .bg *{animation:none!important}#liteBtn.on{box-shadow:0 0 0 2px #ffd76a inset}</style>
 </head>
 <body>
@@ -155,7 +155,7 @@
 <!-- 5. СӨЗ ЗЕРГЕРІ -->
 <section class="stage" id="st-court">
   <div class="stage-head"><h2>Көркемдегіш құралдар: «Тұлпар жарысы»</h2></div>
-  <div class="gframe" id="gfTulpar"><iframe src="games/tulpar.html" title="Тұлпар жарысы" allow="fullscreen; autoplay" loading="lazy"></iframe><button class="btn glass sm gf-fs" data-fs="gfTulpar">⛶ Толық экран</button></div>
+  <div class="gframe" id="gfTulpar"><iframe src="games/tulpar.html?v=2" title="Тұлпар жарысы" allow="fullscreen; autoplay" loading="lazy"></iframe><button class="btn glass sm gf-fs" data-fs="gfTulpar">⛶ Толық экран</button></div>
   <div class="glass game rc-host" id="raceBox"></div>
   <div class="glass pad game" id="trialBox"></div>
   <div class="glass pad game" id="cipherBox"></div>
@@ -165,7 +165,7 @@
 <!-- 6. АЙТЫС -->
 <section class="stage" id="st-quiz">
   <div class="stage-head"><h2>Бекіту: «Жыр Лудосы»</h2></div>
-  <div class="gframe" id="gfLudo"><iframe src="games/ludo.html" title="Жыр Лудосы" allow="fullscreen; autoplay" loading="lazy"></iframe><button class="btn glass sm gf-fs" data-fs="gfLudo">⛶ Толық экран</button></div>
+  <div class="gframe" id="gfLudo"><iframe src="games/ludo.html?v=2" title="Жыр Лудосы" allow="fullscreen; autoplay" loading="lazy"></iframe><button class="btn glass sm gf-fs" data-fs="gfLudo">⛶ Толық экран</button></div>
   <div class="glass pad game" id="boardBox"></div>
   <div class="glass pad game" id="milBox"></div>
   <div class="relay glass" id="relayBox"></div>
@@ -244,13 +244,13 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <div class="modal-x" id="qrBig" hidden><div class="qr-big glass"><button class="xbtn" id="qrBigX">✕</button><h3>🤝 Әріптестер, пікіріңізді қалдырыңыз!</h3><img src="media/qr-feedback.png" alt="QR"><p>«Екі жұлдыз, бір тілек» — телефон камерасымен сканерлеңіз</p></div></div>
-<script src="data.js?v=1215b"></script>
-<script src="lesson.js?v=1215b"></script>
+<script src="data.js?v=1215c"></script>
+<script src="lesson.js?v=1215c"></script>
 <script src="play.js?v=p2"></script>
 <script src="games.js?v=g6"></script>
 <script src="bayge.js?v=b3"></script>
 <script src="innov.js?v=i1"></script>
 <script src="missions.js?v=m5"></script>
-<script>document.addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;const f=document.querySelector("#"+b.dataset.fs+" iframe");if(document.fullscreenElement)document.exitFullscreen();else if(f&&f.requestFullscreen)f.requestFullscreen();});</script>
+<script>window.addEventListener("message",e=>{const d=e.data;if(e.origin!==location.origin||!d||d.type!=="dq-star"||!["uly","orta","kishi"].includes(d.g))return;if(typeof window.add==="function")window.add(d.g,Math.min(5,d.n|0));});document.addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;const f=document.querySelector("#"+b.dataset.fs+" iframe");if(document.fullscreenElement)document.exitFullscreen();else if(f&&f.requestFullscreen)f.requestFullscreen();});</script>
 </body>
 </html>

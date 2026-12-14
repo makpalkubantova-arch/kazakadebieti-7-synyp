@@ -2476,5 +2476,14 @@ window.onload = function () {
     animateLoop();
 };
 </script>
+<script>
+/* Сайтқа көпір: топ жұлдыз алса, сабақ сайтының ұпай тақтасына қосылады */
+(function(){ if (window.parent === window) return;
+  var MAP = { ile: "uly", shu: "orta", qargaly: "kishi", kargaly: "kishi" }, last = null;
+  function snap(){ try { if (typeof gameState === "undefined") return null; var t = gameState.teams;
+    return Array.isArray(t) ? { ile: t[0].stars, shu: t[1].stars, kargaly: t[2].stars } : { ile: t.ile.stars, shu: t.shu.stars, qargaly: t.qargaly.stars }; } catch (e) { return null; } }
+  setInterval(function(){ var s = snap(); if (!s) return; if (last) for (var k in s) { var d = s[k] - (last[k] || 0); if (d > 0) window.parent.postMessage({ type: "dq-star", g: MAP[k], n: d }, "*"); } last = s; }, 600);
+})();
+</script>
 </body>
 </html>
