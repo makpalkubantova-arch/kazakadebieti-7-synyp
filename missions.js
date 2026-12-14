@@ -21,7 +21,7 @@
   /* ═════ 1-миссия: «Ақынның жүрек соғысы» ═════ */
   (() => {
     const box = $("#m1Box"); if (!box) return;
-    const ST = [1, 5, 8, 11, 22, 24].filter(i => DATA.poem[i]);
+    const ST = [1, 5, 8, 24].filter(i => DATA.poem[i]);
     const V = [["😢", "қайғырады", "#4f8dff", 0.9, 1], ["😠", "ашынады", "#ff5a4e", 1.0, 4], ["😨", "алаңдайды", "#b06bff", 0.7, 1], ["📣", "үндейді", "#ffc83d", 0.8, 2], ["🤝", "«біз» дейді", "#2ec4a6", 0.6, 3], ["👁", "куә болады", "#9fb3c8", 0.5, 0]];
     let S = ld("m1", { i: 0, pts: [], v: null, w: null, g: "" });
     function wave() { const c = $("#m1Cv"); if (!c) return; const x = c.getContext("2d"), W = c.width, H = c.height; x.clearRect(0, 0, W, H);
@@ -71,7 +71,7 @@
     const fnOpts = c => { const right = D[C[c][0]][3], others = DATA.devices.filter(d => d[0] !== C[c][0]).map(d => d[3]); const o = [right, others[(c * 3 + 1) % others.length], others[(c * 5 + 4) % others.length]]; const sh = (c % 3); return o.slice(sh).concat(o.slice(0, sh)); };
     function draw() { const c = S.c, T = targets(c), found = T.every(t => S.hit.includes(t)), opts = fnOpts(c), right = D[C[c][0]][3], nOk = Object.keys(S.ok).length;
       box.innerHTML = `<div class="g-head"><h3>💎 2-миссия · «Сөз рентгені»</h3><p>Өлең жолдарын рентгенге саламыз! Тапсырманы оқып, құралды жасырып тұрған сөздерді басыңдар — олар неонмен жанады. Сосын бұл құрал өлеңде <b>не үшін</b> тұрғанын таңдаңдар.</p></div>${mapBar(1)}
-      <div class="m2"><div class="m2-list">${C.map((x, k) => `<button data-mc="${k}" class="${k === c ? "on" : ""}${S.ok[k] ? " ok" : ""}">${S.ok[k] ? "✔" : "🔎"} ${x[0]}</button>`).join("")}<div class="m2-cnt">${nOk}/${C.length} құрал ашылды</div></div>
+      <div class="m2"><div class="m2-list">${C.map((x, k) => `<button data-mc="${k}" class="${k === c ? "on" : ""}${S.ok[k] ? " ok" : ""}">${S.ok[k] ? "✔" : "🔎"} ${x[0]}</button>`).join("")}<div class="m2-cnt">${nOk}/4 құрал ашылды${nOk >= 4 ? " ✔" : ""}<br><small>(8 құралдың кез келген 4-еуі жеткілікті)</small></div></div>
        <div class="m2-xr${found ? " found" : ""}"><div class="m2-scan"></div><div class="m2-tag">РЕНТГЕН · ${esc(C[c][0]).toUpperCase()}</div><div class="m2-task">🎯 ${C[c][3]} <i>(${S.hit.length}/${T.length})</i></div>
         <div class="m2-lines">${C[c][1].map((l, li) => `<p>${l.split(/\s+/).map((w, wi) => `<span data-mx="${li}:${wi}" class="${S.hit.includes(li + ":" + wi) ? "hit" : ""}">${esc(w)}</span>`).join(" ")}</p>`).join("")}</div>
         ${found ? `<div class="m2-fn"><b>Бұл ${esc(C[c][0].toLowerCase())} өлеңде не үшін тұр?</b>${opts.map((o, k) => `<button data-mf="${k}" class="${S.fn != null ? (o === right ? "ok" : (k === S.fn ? "no" : "")) : ""}" ${S.fn != null ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>` : ""}
@@ -81,7 +81,7 @@
       if (t.dataset.mx) { if (S.hit.includes(t.dataset.mx)) return; if (targets(c).includes(t.dataset.mx)) { S.hit.push(t.dataset.mx); beep(1200, .07); if (targets(c).every(x => S.hit.includes(x))) { boom(30); beep(1500, .15); } } else { S.miss++; beep(180, .15, .15); t.classList.add("bad"); setTimeout(() => t.classList.remove("bad"), 400); return; } }
       else if (t.dataset.mc) { S.c = +t.dataset.mc; S.hit = []; S.fn = null; }
       else if (t.dataset.mg2) S.g = t.dataset.mg2;
-      else if (t.dataset.mf) { S.fn = +t.dataset.mf; if (fnOpts(c)[S.fn] === D[C[c][0]][3]) { S.ok[c] = 1; star(S.g, 1); boom(60); toast("💎 " + C[c][0] + " ашылды!"); if (Object.keys(S.ok).length >= 5) finish(1); } else toast("Қайта ойланыңдар — мағынасын түсіндірейік"); }
+      else if (t.dataset.mf) { S.fn = +t.dataset.mf; if (fnOpts(c)[S.fn] === D[C[c][0]][3]) { S.ok[c] = 1; star(S.g, 1); boom(60); toast("💎 " + C[c][0] + " ашылды!"); if (Object.keys(S.ok).length >= 4) finish(1); } else toast("Қайта ойланыңдар — мағынасын түсіндірейік"); }
       sv("m2", S); draw(); });
     draw();
   })();
@@ -140,9 +140,7 @@
   const G = DATA.groups;
   const STOPS = [
     { t: 49.0, q: "Жетісудан қанша адам тыл жұмысына алынуы тиіс еді?", o: ["87 мың", "400 мың", "19 мың"], a: 0 },
-    { t: 81.0, q: "Өлеңде нақты жер аттары (Верный, Қарғалы, Самсы, Шиен) аталуы нені дәлелдейді?", o: ["Ақынның оқиғаның куәгері болғанын", "Ақынның саяхатшы болғанын", "Өлеңнің ертегі екенін"], a: 0 },
     { t: 106.0, q: "«Аттандық» деген сөз ақын туралы не айтады?", o: ["Ақын өзін халықпен бірге санайды", "Ақын жарлықты қолдайды", "Ақын оқиғаға бейтарап қарайды"], a: 0 },
-    { t: 120.6, q: "«Жаттап алды, хаттап алды, саптап алды» — бұл қандай қайталау?", o: ["Анафора", "Эпифора", "Аллитерация"], a: 1 },
     { t: 152.4, q: "«Бала сұрап» — «бала» сөзі бүкіл елдің жастарын білдіреді. Бұл қандай құрал?", o: ["Теңеу", "Символ", "Синекдоха"], a: 2 }
   ];
   let done = {}, on = true, n = 0;
