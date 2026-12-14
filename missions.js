@@ -133,3 +133,55 @@
     draw(); });
   draw();
 })();
+
+/* ═════ «Бейне-детектив»: бейне өзі тоқтап, сұрақ қояды ═════ */
+(function () {
+  const v = document.querySelector("#vReal"), host = document.querySelector(".vplayer"); if (!v || !host) return;
+  const G = DATA.groups;
+  const STOPS = [
+    { t: 49.0, q: "Жетісудан қанша адам тыл жұмысына алынуы тиіс еді?", o: ["87 мың", "400 мың", "19 мың"], a: 0 },
+    { t: 81.0, q: "Өлеңде нақты жер аттары (Верный, Қарғалы, Самсы, Шиен) аталуы нені дәлелдейді?", o: ["Ақынның оқиғаның куәгері болғанын", "Ақынның саяхатшы болғанын", "Өлеңнің ертегі екенін"], a: 0 },
+    { t: 106.0, q: "«Аттандық» деген сөз ақын туралы не айтады?", o: ["Ақын өзін халықпен бірге санайды", "Ақын жарлықты қолдайды", "Ақын оқиғаға бейтарап қарайды"], a: 0 },
+    { t: 120.6, q: "«Жаттап алды, хаттап алды, саптап алды» — бұл қандай қайталау?", o: ["Анафора", "Эпифора", "Аллитерация"], a: 1 },
+    { t: 152.4, q: "«Бала сұрап» — «бала» сөзі бүкіл елдің жастарын білдіреді. Бұл қандай құрал?", o: ["Теңеу", "Символ", "Синекдоха"], a: 2 }
+  ];
+  let done = {}, on = true, n = 0;
+  const ov = document.createElement("div"); ov.className = "vd"; ov.hidden = true; host.appendChild(ov);
+  const tg = document.createElement("button"); tg.className = "btn glass sm vd-tg"; tg.textContent = "🕵 Бейне-детектив: қосулы"; (host.querySelector(".vctl") || host).appendChild(tg);
+  tg.onclick = () => { on = !on; tg.textContent = on ? "🕵 Бейне-детектив: қосулы" : "🕵 Бейне-детектив: өшірулі"; };
+  function show(k) { const S = STOPS[k], g = G[n % G.length]; v.pause();
+    ov.hidden = false; ov.innerHTML = `<div class="vd-c"><div class="vd-chip" style="--c:${g.color}">⏸ Бейне-детектив · ${k + 1}/${STOPS.length} · жауап береді: <b>${g.name}</b> тобы</div><h3>${S.q}</h3>
+      <div class="vd-o">${S.o.map((o, i) => `<button data-vo="${i}">${"АӘБ"[i]}. ${o}</button>`).join("")}</div><div class="vd-f"></div></div>`;
+    ov.onclick = e => { const b = e.target.closest("[data-vo],[data-vgo]"); if (!b) return;
+      if (b.dataset.vgo != null) { ov.hidden = true; n++; v.play(); return; }
+      const i = +b.dataset.vo, ok = i === S.a; ov.querySelectorAll("[data-vo]").forEach((x, j) => { x.disabled = true; x.classList.toggle("ok", j === S.a); x.classList.toggle("no", j === i && !ok); });
+      if (ok && typeof window.add === "function") window.add(g.id, 1); if (ok && typeof window.confetti === "function") window.confetti(50);
+      ov.querySelector(".vd-f").innerHTML = `<p>${ok ? "✅ Дұрыс! " + g.name + " тобына ⭐" : "❌ Дұрыс жауап: " + S.o[S.a]}</p><button class="btn gold" data-vgo>▶ Бейнені жалғастыру</button>`; };
+  }
+  v.addEventListener("timeupdate", () => { if (!on || !ov.hidden) return; if (v.currentTime < 2) done = {};
+    const k = STOPS.findIndex((S, i) => !done[i] && v.currentTime >= S.t && v.currentTime < S.t + 2.5); if (k >= 0) { done[k] = 1; show(k); } });
+})();
+
+/* ═════ «Пікір барометрі» (ПОПС-тың орнына) ═════ */
+(function () {
+  const box = document.querySelector("#pbBox"); if (!box) return;
+  const G = DATA.groups, GC = {}, GN = {}; G.forEach(g => { GC[g.id] = g.color; GN[g.id] = g.name; });
+  const ST = ["Жамбыл бұл өлеңде оқиғаның жай баяндаушысы емес — қатысушысы.", "Сәкен Сейфуллин: «Жамбыл жырлары теңіз түбінде шашылып жатқан маржан сықылды».", "Ақынның сөзі кейде қарудан да күшті болады."];
+  const Z = [["💯", "Толық келісемін"], ["👍", "Келісемін"], ["🤔", "Ойланамын"], ["👎", "Келіспеймін"]];
+  const ld = () => { try { return JSON.parse(localStorage.getItem("dq_m_pb")) || null; } catch (e) { return null; } };
+  let S = ld() || { s: 0, g: "uly", d: [[], [], []] };
+  const sv = () => { try { localStorage.setItem("dq_m_pb", JSON.stringify(S)); } catch (e) {} };
+  const draw = nw => { const D = S.d[S.s];
+    box.innerHTML = `<div class="pb"><div class="pb-h">🌡 <b>«Пікір барометрі»</b> — позицияңды белгіле де, өлеңнен <b>бір жолмен</b> дәлелде</div>
+    <div class="pb-st">${ST.map((t, i) => `<button data-bs="${i}" class="${i === S.s ? "on" : ""}">${i + 1}</button>`).join("")}<p>«${ST[S.s]}»</p></div>
+    <div class="pb-who">${G.map(g => `<button data-bg="${g.id}" class="${S.g === g.id ? "on" : ""}" style="--c:${g.color}">${g.name}</button>`).join("")}<small>топты таңда да, шкаладан орын бас</small></div>
+    <div class="pb-bar">${Z.map((z, i) => `<button class="pb-z" data-bz="${i}"><i>${z[0]}</i><b>${z[1]}</b><span class="pb-dots">${D.filter(x => x.z === i).map((x, j, a) => `<em class="${nw && x === D[D.length - 1] ? "nw" : ""}" style="--c:${GC[x.g]}"></em>`).join("")}</span><small>${D.filter(x => x.z === i).length}</small></button>`).join("")}</div>
+    <p class="pb-fr">🗣 <b>Сөйлем үлгісі:</b> «Мен … деп ойлаймын, себебі өлеңде «…» деген жол бар. Бұл жол … көрсетеді.»</p>
+    <div class="row gap"><button class="btn glass sm" id="pbR">↺ Тазалау</button></div></div>`; };
+  box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.bs) S.s = +b.dataset.bs; else if (b.dataset.bg) S.g = b.dataset.bg;
+    else if (b.dataset.bz) { S.d[S.s].push({ z: +b.dataset.bz, g: S.g }); sv(); draw(true); if (typeof window.toast === "function") window.toast("🗣 Енді өлеңнен дәлел жол айт!"); return; }
+    else if (b.id === "pbR") S.d[S.s] = [];
+    sv(); draw(); });
+  draw();
+})();
