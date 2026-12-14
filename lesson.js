@@ -86,7 +86,10 @@ ST.forEach(s => {
 
 /* бір экран = бір кезең (GitHub-тағы ашық сабақтардағыдай): қадамдар сол жақта, тапсырма ортада, ұзын кезеңдер қойындыларға бөлінеді */
 (() => { const TABS = {
-    card: [["Топқа бөлу", ".grid.two"], ["Сабақ мақсаты", ".goals"]],
+    card: [["Топқа бөлу", ".grid.two"], ["Құпия сөз", "#wordBox"], ["Сабақ мақсаты", ".goals"]],
+    read: [["Мәнерлеп оқу", ".rd2"], ["Жоғалған шумақ", "#lostBox"]],
+    court: [["Құпия хат", "#cipherBox"], ["Сөз зергері", "#courtBox"]],
+    quiz: [["Жыр жолы (кубик)", "#boardBox"], ["Миллионер", "#milBox"], ["Айтыс", "#relayBox"]],
     new: [["Топтық тапсырма", "#posterBox"], ["Автор бейнесі", "#authorBox"], ["Көркемдегіш құралдар", "#devBox"]] };
   $$(".stage").forEach(sec => { if (sec.id === "st-home") return; const main = document.createElement("div"); main.className = "stage-main";
     [...sec.children].filter(c => !c.matches(".stage-head,.stu")).forEach(c => main.appendChild(c)); sec.appendChild(main);
@@ -284,10 +287,11 @@ drawProv();
 /* 2. Үй тапсырмасы */
 const HW = store.get("hw", { i: 0, res: {}, show: false, who: null });
 window.addEventListener("picked", e => { if (cur === ST.findIndex(s => s.id === "hw") && e.detail.g) { HW.who = e.detail.g; HW.name = e.detail.name; hwDraw(); } });
+window.hwDraw = () => hwDraw();
 function hwDraw() {
   const Q = DATA.hwQ, i = HW.i, q = Q[i], r = HW.res[i];
   $("#hwRoad").innerHTML = Q.map((_, k) => { const x = HW.res[k]; return `<button data-k="${k}" class="${k === i ? "on" : ""} ${x ? (x.ok ? "ok" : "no") : ""}">${x ? (x.ok ? "✓" : "✗") : k + 1}</button>`; }).join("");
-  $("#hwBox").innerHTML = `<div><div class="n">${i + 1}-СҰРАҚ · ${Q.length}-ТЕН</div><div class="q">${q.q}</div>${HW.show || r ? `<div class="ans">${q.a}</div>` : `<div class="hw-vis"><div class="hw-img" style="background-image:url(media/ai/${q.img || "hero"}.jpg)"><span>🔍 Суретке қара — жауаптың ізі осында</span></div><div class="hw-keys"><small>🗝 Сыр сандық: кілт сөзді аш</small>${(q.keys || []).map((k, j) => `<button class="hw-key${(HW.open || []).includes(j) ? " op" : ""}" data-key="${j}"><i>${j + 1}</i><b>${k}</b></button>`).join("")}</div></div>`}</div>
+  $("#hwBox").innerHTML = `<div><div class="n">${i + 1}-СҰРАҚ · ${Q.length}-ТЕН</div><div class="q">${q.q}</div>${HW.show || r ? `<div class="ans">${q.a}</div>` : `<div class="hw-vis">${window.QMAP ? QMAP(i, HW.res) : ""}<div class="hw-keys"><small>🗝 Сыр сандық: кілт сөзді аш</small>${(q.keys || []).map((k, j) => `<button class="hw-key${(HW.open || []).includes(j) ? " op" : ""}" data-key="${j}"><i>${j + 1}</i><b>${k}</b></button>`).join("")}</div></div>`}</div>
     <div class="who"><button class="btn gold" id="hwPick">🎲 Тақтаға шақыру</button>${HW.name && !r ? `<div class="hwname">${esc(HW.name)}</div>` : ""}${r ? `<small>Жауап берген</small><b style="color:${GC[r.g]}">${r.n ? esc(r.n) + " · " : ""}${GN[r.g]}</b>` : `<small>Қай топ жауап берді?</small><div class="hwgp">${G.map(g => `<button data-g="${g.id}" class="${HW.who === g.id ? "on" : ""}" style="background:${g.color}">${PZ(g.id)}${g.name}</button>`).join("")}</div>`}
     ${HW.show || r ? "" : `<button class="btn glass" id="hwShow">👁 Жауапты көрсету</button>`}
     ${r ? `<div class="hwres">${r.ok ? "✅ Дұрыс! Тобына ⭐" : "❌ Толықтыру керек"}</div>` : `<div class="mk"><button class="btn gold" id="hwOk">✅ Дұрыс</button><button class="btn glass" id="hwNo">❌ Қате</button></div>`}
@@ -296,6 +300,7 @@ function hwDraw() {
 }
 $("#hwRoad").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; HW.i = +b.dataset.k; HW.who = null; HW.open = []; HW.show = !!HW.res[HW.i]; hwDraw(); });
 $("#hwBox").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+  if (b.classList.contains("qm-st")) { HW.i = +b.dataset.k; HW.who = null; HW.open = []; HW.show = false; HW.name = null; store.set("hw", HW); hwDraw(); return; }
   if (b.dataset.key != null) { HW.open = HW.open || []; const j = +b.dataset.key; if (!HW.open.includes(j)) HW.open.push(j); b.classList.add("op"); store.set("hw", HW); return; }
   if (b.dataset.g) { HW.who = b.dataset.g; hwDraw(); return; }
   if (b.id === "hwShow") { HW.show = true; hwDraw(); }
