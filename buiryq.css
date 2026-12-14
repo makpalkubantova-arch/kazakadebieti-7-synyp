@@ -581,3 +581,14 @@ body.on-home .mz{display:none}
 .pb-dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px}.pb-dots em{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .pb-dots em.nw{animation:pbIn .6s cubic-bezier(.3,1.6,.5,1)}@keyframes pbIn{from{transform:translateY(-60px) scale(.3)}}
 .pb-fr{margin:10px 0 6px;font-size:13px;color:#24456f}
+/* Gemini ойындары */
+.gem{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto 1fr;gap:12px 18px}
+.gem-h{grid-column:1/-1}.gem-h h3{margin:4px 0;font:800 24px var(--display,Montserrat);color:#0b2545}.gem-h p{margin:0;color:#24456f}
+.gem-tag{display:inline-block;padding:4px 10px;border-radius:99px;background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);color:#fff;font:800 11.5px var(--display,Montserrat)}
+.gem-pv{position:relative;display:block;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #ffc83d,0 18px 34px -14px rgba(0,0,0,.5)}
+.gem-pv img{display:block;width:100%;transition:transform .5s}.gem-pv:hover img{transform:scale(1.04)}
+.gem-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:rgba(255,200,61,.95);color:#0b2545;display:grid;place-items:center;font-size:36px;box-shadow:0 0 0 10px rgba(255,200,61,.3);animation:liveP 1.6s infinite}
+.gem-side{display:flex;flex-direction:column;gap:10px}.gem-go{font-size:20px;padding:16px 18px;text-align:center;text-decoration:none}
+.gem-side ol{margin:0;padding-left:20px;font:600 14.5px/1.5 var(--display,Montserrat);color:#0b2545}.gem-side small{color:#5b7396}
+@media (max-width:1100px){.gem{grid-template-columns:1fr}}
+.stage-main > .tab-off{display:none!important}

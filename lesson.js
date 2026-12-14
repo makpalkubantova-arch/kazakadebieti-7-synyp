@@ -88,8 +88,8 @@ ST.forEach(s => {
 (() => { const TABS = {
     card: [["Топқа бөлу", ".grid.two"], ["Құпия сөз", "#wordBox"], ["Сабақ мақсаты", ".goals"]],
     read: [["📖 Мәнерлеп оқу", ".rd2"], ["🎙 Подкаст студиясы", "#podBox"], ["Жоғалған шумақ · қосымша", "#lostBox"]],
-    court: [["⚖️ Әдеби сот", "#trialBox"], ["Құпия хат · қосымша", "#cipherBox"], ["Сөз зергері · қосымша", "#courtBox"]],
-    quiz: [["🎲 Жыр жолы", "#boardBox"], ["🏇 Бәйге 3D", "#raceBox"], ["Миллионер · қосымша", "#milBox"], ["Айтыс · қосымша", "#relayBox"]],
+    court: [["🏇 Тұлпар жарысы", "#gemTulpar"], ["⚖️ Әдеби сот · қосымша", "#trialBox"], ["Құпия хат · қосымша", "#cipherBox"], ["Сөз зергері · қосымша", "#courtBox"]],
+    quiz: [["🎲 Жыр Лудосы", "#gemLudo"], ["Жыр жолы · қосымша", "#boardBox"], ["Бәйге 3D · қосымша", "#raceBox"], ["Миллионер · қосымша", "#milBox"], ["Айтыс · қосымша", "#relayBox"]],
     new: [["🎙 1-миссия · Ақын жүрегі", "#m1Box"], ["💎 2-миссия · Сөз рентгені", "#m2Box"], ["🕊 3-миссия · Уақыт капсуласы", "#m3Box"], ["📱 Telegram · қосымша", "#tgBox"], ["📺 Жаңалықтар · қосымша", "#newsBox"]] };
   $$(".stage").forEach(sec => { if (sec.id === "st-home") return; const main = document.createElement("div"); main.className = "stage-main";
     [...sec.children].filter(c => !c.matches(".stage-head,.stu")).forEach(c => main.appendChild(c)); sec.appendChild(main);
