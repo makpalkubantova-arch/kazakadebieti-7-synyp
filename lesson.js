@@ -88,9 +88,9 @@ ST.forEach(s => {
 (() => { const TABS = {
     card: [["Топқа бөлу", ".grid.two"], ["Құпия сөз", "#wordBox"], ["Сабақ мақсаты", ".goals"]],
     read: [["Мәнерлеп оқу", ".rd2"], ["Жоғалған шумақ", "#lostBox"]],
-    court: [["Құпия хат", "#cipherBox"], ["Сөз зергері", "#courtBox"]],
+    court: [["Әдеби сот", "#trialBox"], ["Құпия хат", "#cipherBox"], ["Сөз зергері", "#courtBox"]],
     quiz: [["Бәйге 3D", "#raceBox"], ["Жыр жолы (кубик)", "#boardBox"], ["Миллионер", "#milBox"], ["Айтыс", "#relayBox"]],
-    new: [["Топтық тапсырма", "#posterBox"], ["Автор бейнесі", "#authorBox"], ["Көркемдегіш құралдар", "#devBox"]] };
+    new: [["Telegram-арна · Іле", "#tgBox"], ["Подкаст · Шу", "#podBox"], ["Жаңалықтар · Қарғалы", "#newsBox"], ["Автор бейнесі", "#authorBox"], ["Құралдар", "#devBox"]] };
   $$(".stage").forEach(sec => { if (sec.id === "st-home") return; const main = document.createElement("div"); main.className = "stage-main";
     [...sec.children].filter(c => !c.matches(".stage-head,.stu")).forEach(c => main.appendChild(c)); sec.appendChild(main);
     const st = sec.querySelector(".stu"); if (st) { st.querySelectorAll(".ar").forEach(a => a.remove()); const q = st.querySelector(".q"); if (q) q.textContent = "Қалай орындаймыз?"; }

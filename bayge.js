@@ -10,10 +10,7 @@
   const STEPS = 8, STEP = 7, START_Z = 0;
   /* сұрақтар */
   const QS = [];
-  DATA.quiz.forEach(q => QS.push({ t: "📘 Тест", q: q[0], o: q[1], a: q[2] }));
-  DATA.court.forEach(c => QS.push({ t: "💎 Сөз зергері", q: c.q, o: c.o, a: c.a, e: c.e }));
-  const Bn = DATA.relay.bins, bi = Object.fromEntries(Bn.map((b, k) => [b[0], k]));
-  DATA.relay.facts.forEach(f => QS.push({ t: "🧺 Қай топқа жатады?", q: f[0], o: Bn.map(b => b[2]), a: bi[f[1]] }));
+    DATA.play.race.forEach(q => QS.push(q));
   /* репликалар */
   const CHEER = ["Алға, {g}!", "Жыр — халықтың үні!", "Азаттық — бабалар арманы!", "Біз жетеміз!", "Мәре жақын!", "Жарайсың, {n}!", "«Адал кісі — ел бастар»!", "Бірлік бар жерде тірлік бар!"];
   const SAD = ["Келесіде табамыз!", "Ойланайық…", "Бас тартпаймыз!", "Қайта көреміз!"];

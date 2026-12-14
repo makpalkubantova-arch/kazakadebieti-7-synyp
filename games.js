@@ -170,10 +170,7 @@
   const SPN = { box: ["🎁", "Сыр сандық: +2 қадам алға!"], dec: ["📜", "Патша жарлығы: 2 қадам артқа!"], dom: ["🪕", "Домбыра үні: тобыңа +1 ⭐"] };
   /* сұрақтар қоры */
   const QS = [];
-  DATA.quiz.forEach(q => QS.push({ t: "📘 Тест", q: q[0], o: q[1], a: q[2] }));
-  DATA.court.forEach(c => QS.push({ t: "💎 Сөз зергері", q: c.q, o: c.o, a: c.a, e: c.e }));
-  const B = DATA.relay.bins, bi = Object.fromEntries(B.map((b, k) => [b[0], k]));
-  DATA.relay.facts.forEach(f => QS.push({ t: "🧺 Қай себетке?", q: f[0] + " — бұл не?", o: B.map(b => b[2]), a: bi[f[1]] }));
+  DATA.play.board.forEach(q => QS.push(q));
   let S = st("board", null);
   const fresh = () => ({ pos: Object.fromEntries(G.map(g => [g.id, 0])), turn: 0, die: 1, q: null, used: [], msg: "Іле тобынан бастаймыз — кубикті лақтырыңдар!", win: null, rolling: false });
   if (!S || !S.pos) S = fresh();
