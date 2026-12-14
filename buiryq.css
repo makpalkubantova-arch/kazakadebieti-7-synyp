@@ -592,3 +592,4 @@ body.on-home .mz{display:none}
 .gem-side ol{margin:0;padding-left:20px;font:600 14.5px/1.5 var(--display,Montserrat);color:#0b2545}.gem-side small{color:#5b7396}
 @media (max-width:1100px){.gem{grid-template-columns:1fr}}
 .stage-main > .tab-off{display:none!important}
+#courtBox.tab-off{display:none!important}
