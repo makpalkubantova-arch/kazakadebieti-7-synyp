@@ -497,3 +497,65 @@ body.on-home .mz{display:none}
 .tr-gavel{font-size:64px;animation:gav .6s ease-in 2}@keyframes gav{50%{transform:rotate(-45deg) translateY(-10px)}}
 .tr-verdict b{display:block;font:900 30px var(--display,Montserrat);color:#8c1d16;letter-spacing:4px}.tr-verdict p{font-size:17px;color:#0b2545}.tr-verdict small{display:block;color:#1f5fa8;margin-bottom:12px}
 @media (max-width:1100px){.tg,.pd,.nw,.tr{grid-template-columns:1fr}}
+#st-new #authorBox,#st-new #devBox{display:none!important}
+/* Мақсат картасы */
+.mm-map{display:flex;align-items:center;gap:0;margin:4px 0 14px}
+.mm-node{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:#e6eef8;color:#0b2545;flex:none}
+.mm-node i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;font-style:normal;font-size:17px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.mm-node b{font:800 11px var(--display,Montserrat);color:#1f8fe0;display:block}.mm-node span{font:800 14px var(--display,Montserrat)}.mm-node small{margin-left:4px;font-size:11px;color:#5b6f8a}
+.mm-node>b,.mm-node>span{display:inline}.mm-node{flex-wrap:nowrap}
+.mm-node.cur{background:#0b2545;color:#fff;box-shadow:0 0 0 3px #ffc83d}.mm-node.cur small{color:#ffc83d}
+.mm-node.ok i{background:#18a058;color:#fff}
+.mm-map em{flex:1;height:4px;min-width:20px;background:repeating-linear-gradient(90deg,#c7d6ea 0 8px,transparent 8px 14px)}.mm-map em.ok{background:#18a058}
+/* 1-миссия */
+.m1{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.m1-mon{border-radius:20px;background:radial-gradient(circle at 30% 0,#0f2a3a,#050d14);padding:12px;box-shadow:inset 0 0 0 2px #17394d,0 18px 30px -14px rgba(0,0,0,.5)}
+.m1-top{display:flex;justify-content:space-between;font:800 12px var(--display,Montserrat);color:#2ec4a6;letter-spacing:1px}
+.m1-mon canvas{width:100%;height:auto;display:block}
+.m1-st{margin-top:6px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);color:#e8f4ff;font:italic 17px/1.6 "PT Serif"}.m1-st small{font:800 11px var(--display,Montserrat);color:#ffc83d;font-style:normal}.m1-st p{margin:0}
+.m1-st span{cursor:pointer;border-radius:6px;padding:0 2px;transition:.15s}.m1-st span:hover{background:rgba(255,200,61,.25)}.m1-st span.on{background:#ffc83d;color:#0b2545;box-shadow:0 0 14px #ffc83d}
+.m1-side{display:flex;flex-direction:column;gap:7px}.m1-side h4{margin:2px 0;font:800 14px var(--display,Montserrat);color:#0b2545}
+.m1-v{display:grid;grid-template-columns:1fr 1fr;gap:6px}.m1-v button{border:0;border-radius:12px;padding:9px 8px;background:#fff;box-shadow:inset 0 0 0 2px var(--c);font:800 13px var(--display,Montserrat);color:#0b2545;cursor:pointer}.m1-v button.on{background:var(--c);color:#fff}
+.m1-ev{font-weight:700;color:#1f5fa8;font-size:13px}
+.m1-por{position:relative;margin-top:6px;border-radius:18px;overflow:hidden;min-height:180px;background:#0b2545}
+.m1-img{position:absolute;inset:0;background:url(media/ai/zhambyl.jpg) 62% 30%/cover;filter:grayscale(calc(1 - var(--p))) brightness(calc(.45 + var(--p)*.6));transition:filter 1s}
+.m1-tr{position:relative;display:flex;flex-wrap:wrap;gap:5px;padding:10px}.m1-tr span{padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.45);color:rgba(255,255,255,.35);font:800 11.5px var(--display,Montserrat);transition:.4s}
+.m1-tr span.on{background:#ffc83d;color:#0b2545;box-shadow:0 0 16px rgba(255,200,61,.8);animation:trIn .6s cubic-bezier(.3,1.6,.5,1)}@keyframes trIn{from{transform:scale(.3)}}
+.m1-sum{position:relative;margin:70px 10px 10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.93);font-size:14px}.m1-por .btn{position:relative;margin:0 10px 10px}
+/* 2-миссия */
+.m2{display:grid;grid-template-columns:210px 1fr;gap:14px}
+.m2-list{display:flex;flex-direction:column;gap:5px}.m2-list button{border:0;text-align:left;border-radius:12px;padding:8px 11px;background:#e6eef8;font:800 13px var(--display,Montserrat);color:#0b2545;cursor:pointer}.m2-list button.on{background:#0b2545;color:#7ff0ff}.m2-list button.ok{box-shadow:inset 4px 0 0 #18a058}
+.m2-cnt{margin-top:4px;font-weight:800;color:#1f5fa8;font-size:13px}
+.m2-xr{position:relative;overflow:hidden;border-radius:20px;padding:16px 18px;background:radial-gradient(circle at 50% 40%,#0c2f45,#02080f);color:#9fe8ff;box-shadow:inset 0 0 40px rgba(0,200,255,.25),0 0 0 2px #0e4560}
+.m2-xr:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(127,240,255,.05) 0 1px,transparent 1px 4px);pointer-events:none}
+.m2-scan{position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(180deg,transparent,rgba(127,240,255,.22),transparent);animation:scan 3s linear infinite;pointer-events:none}@keyframes scan{to{top:100%}}
+.m2-tag{font:800 11px var(--display,Montserrat);letter-spacing:2px;color:#7ff0ff}.m2-task{margin:4px 0 10px;font:800 15px var(--display,Montserrat);color:#fff}.m2-task i{color:#ffc83d;font-style:normal}
+.m2-lines{font:italic 700 24px/1.7 "PT Serif"}.m2-lines p{margin:0}
+.m2-lines span{cursor:pointer;padding:0 3px;border-radius:6px;color:rgba(159,232,255,.55);transition:.2s}.m2-lines span:hover{color:#fff}
+.m2-lines span.hit{color:#fff;background:rgba(255,200,61,.25);text-shadow:0 0 10px #ffc83d,0 0 22px #ffc83d;animation:hit .5s}@keyframes hit{50%{transform:scale(1.25)}}
+.m2-lines span.bad{color:#ff6b5e;animation:shake .3s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.m2-xr.found{box-shadow:inset 0 0 50px rgba(255,200,61,.3),0 0 0 2px #ffc83d}
+.m2-fn{position:relative;margin-top:12px;display:flex;flex-direction:column;gap:6px}.m2-fn b{color:#fff}.m2-fn button{border:0;text-align:left;border-radius:12px;padding:9px 12px;background:rgba(255,255,255,.1);color:#e8f6ff;font:600 13.5px var(--display,Montserrat);cursor:pointer}.m2-fn button.ok{background:#18a058;color:#fff}.m2-fn button.no{background:#c0392b;color:#fff}
+.m2-xr .tg-who small{color:#7ff0ff}
+/* 3-миссия */
+.m3{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.m3-sky{position:relative;min-height:400px;border-radius:20px;overflow:hidden;background:#050c1c}
+.m3-bg{position:absolute;inset:0;background:url(media/ai/hill.jpg) center bottom/cover;filter:brightness(.35) saturate(.7) hue-rotate(10deg)}
+.m3-bg:after{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#fff,transparent),radial-gradient(1px 1px at 85% 45%,#fff,transparent),radial-gradient(1px 1px at 10% 70%,#fff,transparent),linear-gradient(180deg,rgba(5,12,28,.9),transparent 70%)}
+.m3-star{position:absolute;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;padding:0}
+.m3-star i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px var(--c),0 0 30px 8px var(--c);animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{transform:scale(.7);opacity:.7}}
+.m3-star.nw{animation:fly 1.6s cubic-bezier(.2,.8,.3,1)}@keyframes fly{from{left:50%;top:110%;transform:translate(-50%,-50%) scale(2.5)}}
+.m3-star span{display:none;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:230px;padding:10px;border-radius:12px;background:rgba(255,255,255,.96);color:#0b2545;font:600 13px/1.4 var(--display,Montserrat);text-align:left;z-index:5}
+.m3-star.open span,.m3-star:hover span{display:block}.m3-star span b{display:block;color:#1f5fa8;font-size:11.5px}.m3-star span em{display:block;margin-top:4px;color:#e86a1f;font-style:normal;font-size:11.5px;font-weight:800}
+.m3-cnt{position:absolute;left:12px;bottom:10px;color:#ffc83d;font:800 14px var(--display,Montserrat)}
+.m3-form{display:flex;flex-direction:column;gap:6px}.m3-form label{font:800 13px var(--display,Montserrat);color:#0b2545;margin-top:4px}
+.m3-ch{display:flex;flex-wrap:wrap;gap:5px}.m3-ch button{border:0;border-radius:99px;padding:6px 11px;background:#e6eef8;font:700 12.5px var(--display,Montserrat);color:#1f5fa8;cursor:pointer}.m3-ch button.on{background:#0b2545;color:#ffc83d}
+.m3-form textarea{border:2px solid #c7d6ea;border-radius:12px;padding:10px;font:600 14px var(--display,Montserrat);min-height:70px}
+@media (max-width:1100px){.m1,.m2,.m3{grid-template-columns:1fr}}
+.tt-h{margin:8px 0 6px;font:800 13px var(--display,Montserrat);color:#1f8fe0;letter-spacing:.05em}
+.tt{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.tt-c{display:flex;align-items:center;gap:10px;border:0;text-align:left;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px #c7d6ea;cursor:pointer;font:600 14px var(--display,Montserrat);color:#0b2545;flex-wrap:wrap;transition:.25s}
+.tt-c b{flex:none;width:28px;height:28px;border-radius:9px;background:#0b2545;color:#ffc83d;display:grid;place-items:center}.tt-c span{flex:1}
+.tt-c em{width:100%;font-style:normal;font-weight:800;font-size:13px}
+.tt-c.ok{box-shadow:inset 0 0 0 2px #18a058}.tt-c.ok em{color:#18a058}
+.tt-c.no{background:#fff1ef;box-shadow:inset 0 0 0 3px #e0473a;animation:hit .5s}.tt-c.no em{color:#c0392b}

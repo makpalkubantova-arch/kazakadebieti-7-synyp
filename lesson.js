@@ -87,10 +87,10 @@ ST.forEach(s => {
 /* бір экран = бір кезең (GitHub-тағы ашық сабақтардағыдай): қадамдар сол жақта, тапсырма ортада, ұзын кезеңдер қойындыларға бөлінеді */
 (() => { const TABS = {
     card: [["Топқа бөлу", ".grid.two"], ["Құпия сөз", "#wordBox"], ["Сабақ мақсаты", ".goals"]],
-    read: [["Мәнерлеп оқу", ".rd2"], ["Жоғалған шумақ", "#lostBox"]],
-    court: [["Әдеби сот", "#trialBox"], ["Құпия хат", "#cipherBox"], ["Сөз зергері", "#courtBox"]],
-    quiz: [["Бәйге 3D", "#raceBox"], ["Жыр жолы (кубик)", "#boardBox"], ["Миллионер", "#milBox"], ["Айтыс", "#relayBox"]],
-    new: [["Telegram-арна · Іле", "#tgBox"], ["Подкаст · Шу", "#podBox"], ["Жаңалықтар · Қарғалы", "#newsBox"], ["Автор бейнесі", "#authorBox"], ["Құралдар", "#devBox"]] };
+    read: [["📖 Мәнерлеп оқу", ".rd2"], ["🎙 Подкаст студиясы", "#podBox"], ["Жоғалған шумақ · қосымша", "#lostBox"]],
+    court: [["⚖️ Әдеби сот", "#trialBox"], ["Құпия хат · қосымша", "#cipherBox"], ["Сөз зергері · қосымша", "#courtBox"]],
+    quiz: [["🎲 Жыр жолы", "#boardBox"], ["🏇 Бәйге 3D", "#raceBox"], ["Миллионер · қосымша", "#milBox"], ["Айтыс · қосымша", "#relayBox"]],
+    new: [["🎙 1-миссия · Ақын жүрегі", "#m1Box"], ["💎 2-миссия · Сөз рентгені", "#m2Box"], ["🕊 3-миссия · Уақыт капсуласы", "#m3Box"], ["📱 Telegram · қосымша", "#tgBox"], ["📺 Жаңалықтар · қосымша", "#newsBox"]] };
   $$(".stage").forEach(sec => { if (sec.id === "st-home") return; const main = document.createElement("div"); main.className = "stage-main";
     [...sec.children].filter(c => !c.matches(".stage-head,.stu")).forEach(c => main.appendChild(c)); sec.appendChild(main);
     const st = sec.querySelector(".stu"); if (st) { st.querySelectorAll(".ar").forEach(a => a.remove()); const q = st.querySelector(".q"); if (q) q.textContent = "Қалай орындаймыз?"; }
@@ -154,7 +154,7 @@ function PZ(gid, cls = "") { const c = GC[gid] || "#1f8fe0", u = "pz" + gid + Ma
   <path d="${PZD}" transform="translate(3 6)" fill="rgba(4,12,28,.45)"/><path d="${PZD}" fill="url(#${u}b)" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="${PZD}" fill="url(#${u}a)"/>
   <g fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"><path d="M53 86V70M53 70C53 54 39 50 36 58C34 65 43 67 45 61M53 70C53 54 67 50 70 58C72 65 63 67 61 61"/></g>
   <path d="M20 34Q30 30 40 33" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`; }
-window.PZ = PZ;
+window.PZ = PZ; window.add = (k, n) => add(k, n); window.toast = toast; window.confetti = confetti;
 /* топтардың жұлдыздары */
 let score = store.get("score", { uly: 0, orta: 0, kishi: 0 });
 function drawScore() { store.set("score", score);
