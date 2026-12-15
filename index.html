@@ -17,6 +17,21 @@
 <style>body.lite .bg .blob,body.lite .bg .bubbles,body.lite .bg .sheen,body.lite .bg .bird{display:none}body.lite .bg *{animation:none!important}#liteBtn.on{box-shadow:0 0 0 2px #ffd76a inset}</style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#1d3b66,#081a33);font-family:Montserrat,Arial,sans-serif">
+<form id="gateF" style="width:min(420px,90vw);background:rgba(255,255,255,.07);border:2px solid #ffc83d;border-radius:22px;padding:28px 26px;text-align:center;color:#fff">
+<div style="font-size:44px">🔐</div><div style="font:700 26px 'PT Serif',Georgia,serif;color:#ffe08a;margin:6px 0 4px">Жамбыл «Зілді бұйрық»</div>
+<div style="font-size:14px;opacity:.85;margin-bottom:16px">Сабаққа кіру үшін құпия сөзді енгізіңіз</div>
+<input id="gateP" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Құпия сөз" style="width:100%;box-sizing:border-box;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:#0b2140;color:#fff;text-align:center">
+<button style="margin-top:12px;width:100%;font:800 18px Montserrat,Arial,sans-serif;padding:12px;border:0;border-radius:12px;background:linear-gradient(180deg,#ffe08a,#ffc83d);color:#0b2545;cursor:pointer">Кіру</button>
+<div id="gateE" style="min-height:20px;margin-top:8px;color:#ff9b9b;font-weight:700;font-size:14px"></div></form></div>
+<script>(function(){var H="1597b68bbed5ecc90c0fb9758f9c896fba8539687b909aec3c42907deaec13fa",g=document.getElementById("gate");
+function ok(){g.remove();}
+try{if(localStorage.getItem("dq_gate")===H){ok();return;}}catch(e){}
+async function sha(t){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
+document.getElementById("gateF").addEventListener("submit",async function(e){e.preventDefault();var v=document.getElementById("gateP").value.trim().toLowerCase();
+if(await sha(v)===H){try{localStorage.setItem("dq_gate",H)}catch(e){}ok();}else{document.getElementById("gateE").textContent="Құпия сөз қате. Қайта енгізіңіз.";document.getElementById("gateP").select();}});
+setTimeout(function(){var i=document.getElementById("gateP");if(i)i.focus()},100);})();</script>
+
 <div class="film-fx" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><b class="fl"></b><u class="pf l"></u><u class="pf r"></u></div>
 <div class="bg" aria-hidden="true">
   <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span>
