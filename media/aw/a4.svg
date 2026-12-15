@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-125 -125 250 250"><defs><radialGradient id="sw3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f08bb8"/><stop offset=".55" stop-color="#c2417a"/><stop offset="1" stop-color="#5e0f33"/></radialGradient>
+<path id="saw3" d="M-74 0A74 74 0 0 1 74 0"/></defs>
+<polygon points="108.0,0.0 115.1,20.3 101.5,36.9 86.3,49.8 82.7,69.4 74.0,88.2 54.0,93.5 35.0,96.3 18.8,106.4 0.0,111.6 -18.8,106.4 -36.5,100.2 -54.0,93.5 -68.8,82.0 -82.7,69.4 -96.3,55.6 -101.5,36.9 -101.2,17.8 -108.0,0.0 -113.2,-20.0 -101.5,-36.9 -86.4,-49.9 -82.7,-69.4 -75.1,-89.5 -54.0,-93.5 -33.9,-93.1 -18.8,-106.4 -0.0,-116.5 18.8,-106.4 34.4,-94.5 54.0,-93.5 73.2,-87.2 82.7,-69.4 90.1,-52.0 101.5,-36.9 108.0,-19.0" fill="url(#sw3)" stroke="#5e0f33" stroke-width="3" stroke-linejoin="round"/>
+<circle r="86" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="3"/><circle r="60" fill="rgba(0,0,0,.14)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+<text font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="11" fill="#fff" letter-spacing="3"><textPath href="#saw3" startOffset="50%" text-anchor="middle">ПОСТЕР · 9–21′</textPath></text>
+<text y="8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="17.68" fill="#fff" stroke="#5e0f33" stroke-width="3" paint-order="stroke">Экскурсовод</text>
+<text y="30" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="9" fill="#fff" letter-spacing="2">АЛТЫН ҮН</text>
+<path d="M-30 50Q0 62 30 50" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M-80 -70Q-50 -100 -10 -104" stroke="#fff" stroke-opacity=".4" stroke-width="7" fill="none" stroke-linecap="round"/></svg>

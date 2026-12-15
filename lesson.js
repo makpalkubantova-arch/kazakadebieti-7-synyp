@@ -577,8 +577,42 @@ drawMarks();
   draw();
 })();
 
+/* 6в. Марапаттар экранда: кім үздік */
+(() => { const st = $("#st-rating"); if (!st) return;
+  const AW = [["Жыр дүлдүлі", "сабақтың жеңімпазы", "#c9940a"], ["Тұлпар", "«Тұлпар жарысы»", "#1d4fa3"], ["Жыр шебері", "«Жыр Лудосы»", "#1f9aa8"],
+    ["Экскурсовод", "постерді жарқын қорғады", "#c2417a"], ["Сөз зергері", "құралды тауып, түсіндірді (7.2.3.1)", "#2f8a3c"], ["Ақын жүрегі", "ақын бейнесін дәлелдеді (7.2.2.1)", "#6b3fb5"]];
+  const KEY = [null, "court", "court", "poster", "view", "hw"];
+  let S = store.get("awards", { who: [], open: [] });
+  const ov = document.createElement("div"); ov.className = "aw-ov"; ov.hidden = true; st.appendChild(ov);
+  const fab = document.createElement("button"); fab.className = "btn gold aw-fab"; fab.textContent = "🏅 Марапаттар: кім үздік?"; st.querySelector(".stage-head").appendChild(fab);
+  const mk = (n, k) => (MK[n] || {})[k] || 0;
+  function suggest() { const L = roster(), used = new Set(), out = [];
+    AW.forEach((a, i) => { const k = KEY[i], sc = n => k ? mk(n, k) * 100 + tot(n) : tot(n);
+      const best = L.filter(n => !used.has(n)).sort((x, y) => sc(y) - sc(x))[0] || ""; used.add(best); out.push(best); });
+    return out; }
+  function draw() { const L = roster(), sug = suggest();
+    ov.innerHTML = `<div class="aw-in"><div class="aw-top"><h3>🏅 Марапаттар: бүгінгі үздіктер</h3><div class="row gap">
+      <button class="btn gold" id="awNext">🥁 Келесі марапат</button><button class="btn glass" id="awAll">Барлығын ашу</button><button class="btn glass" id="awAuto">↺ Журнал бойынша қайта ұсыну</button><button class="btn glass" id="awX">✕</button></div></div>
+      <div class="aw-grid">${AW.map((a, i) => { const who = S.who[i] || sug[i], g = groupOf(who), on = S.open[i];
+        return `<div class="aw-c${on ? " on" : ""}" style="--c:${a[2]}"><div class="aw-img"><img src="media/aw/a${i + 1}.svg" alt="${a[0]}"></div>
+          <b class="aw-t">${a[0]}</b><small>${a[1]}</small>
+          <div class="aw-who">${on ? `<span class="aw-nm">${esc(who || "—")}</span>${g ? `<em style="--g:${GC[g]}">${GN[g]} тобы</em>` : ""}` : `<span class="aw-q">?</span>`}</div>
+          ${on ? `<select data-aw="${i}"><option value="">— оқушыны таңдау —</option>${L.map(n => `<option${n === who ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>` : `<button class="btn glass sm" data-awo="${i}">Ашу</button>`}</div>`; }).join("")}</div>
+      <p class="muted small">Үздіктер «📊 Бағалау» журналынан алынады. Ашылғаннан кейін оқушыны тізімнен өзгертуге болады.</p></div>`; }
+  const sv = () => store.set("awards", S);
+  const openOne = i => { S.open[i] = 1; if (!S.who[i]) S.who[i] = suggest()[i]; sv(); draw(); confetti(90); };
+  fab.onclick = () => { draw(); ov.hidden = false; };
+  ov.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) { if (e.target === ov) ov.hidden = true; return; }
+    if (b.id === "awX") ov.hidden = true;
+    else if (b.id === "awNext") { const i = AW.findIndex((_, j) => !S.open[j]); if (i > -1) openOne(i); }
+    else if (b.id === "awAll") { const s = suggest(); AW.forEach((_, i) => { S.open[i] = 1; if (!S.who[i]) S.who[i] = s[i]; }); sv(); draw(); confetti(200); }
+    else if (b.id === "awAuto") { S = { who: [], open: [] }; sv(); draw(); }
+    else if (b.dataset.awo) openOne(+b.dataset.awo); });
+  ov.addEventListener("change", e => { const s = e.target.closest("select[data-aw]"); if (!s) return; S.who[+s.dataset.aw] = s.value; sv(); draw(); });
+})();
+
 /* барлығын тазалау */
-$("#resetBtn").onclick = () => { if ($("#resetBtn").dataset.arm) { ["score", "hw", "prov", "ref", "notes", "clk", "called", "marks", "turn"].forEach(k => store.set(k, null)); store.set("resetDone", 1); location.reload(); return; }
+$("#resetBtn").onclick = () => { if ($("#resetBtn").dataset.arm) { ["score", "hw", "prov", "ref", "notes", "clk", "called", "marks", "turn", "awards"].forEach(k => store.set(k, null)); store.set("resetDone", 1); location.reload(); return; }
   $("#resetBtn").dataset.arm = 1; toast("🧹 Тағы бір рет басыңыз: балдар мен жұлдыздар тазаланады, сынып тізімі мен топтар сақталады"); setTimeout(() => delete $("#resetBtn").dataset.arm, 3000); };
 
 const LITE = store.get("lite", false); document.body.classList.toggle("lite", LITE);
