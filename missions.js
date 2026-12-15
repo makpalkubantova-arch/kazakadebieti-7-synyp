@@ -214,13 +214,13 @@
     <div class="gl-d"><b>Дескриптор:</b> ${t.d.map(x => `<span>✔ ${x}</span>`).join("")}</div></div>`; };
   function draw() {
     const work = S.mode === "work", g = G[S.cur];
-    box.innerHTML = `<div class="gl-bar"><div class="gl-steps"><button data-gm="work" class="${work ? "on" : ""}">1. Постер жасау · 6 мин</button><button data-gm="tour" class="${work ? "" : "on"}">2. «Музей экскурсиясы» · әр топ 2 мин</button></div>
-      <div class="gl-t"><b>${fmt(work ? 360 : 120)}</b><button class="btn gold sm" id="glPlay">▶</button><button class="btn glass sm" id="glRe">↺</button></div></div>
+    box.innerHTML = `<div class="gl-bar"><div class="gl-steps"><button data-gm="work" class="${work ? "on" : ""}">1. Постер жасау · 4 мин</button><button data-gm="tour" class="${work ? "" : "on"}">2. «Музей экскурсиясы» · әр топ 2 мин</button></div>
+      <div class="gl-t"><b>${fmt(work ? 240 : 120)}</b><button class="btn gold sm" id="glPlay">▶</button><button class="btn glass sm" id="glRe">↺</button></div></div>
       ${work ? `<div class="gl-g">${G.map(x => card(x)).join("")}</div>`
       : `<div class="gl-tour"><div class="gl-who">${G.map((x, i) => `<button data-gc="${i}" class="${i === S.cur ? "on" : ""}" style="--c:${x.color}">${x.name}</button>`).join("")}<small>Экскурсоводтар постерді 2 минутта таныстырады, қалғандары сұрақ қояды</small></div>
         ${card(g, true)}<div class="gl-r">${R.map((r, i) => `<button data-gr="${i}"><i>${r[0]}</i>${r[1]}<b>${(S.r[g.id] || [0, 0, 0])[i]}</b></button>`).join("")}</div>
         <div class="row gap"><button class="btn gold" id="glNext">${S.cur < G.length - 1 ? "Келесі топ →" : "🏁 Экскурсия аяқталды"}</button></div></div>`}`;
-    setT(work ? 360 : 120);
+    setT(work ? 240 : 120);
   }
   box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.gm) { S.mode = b.dataset.gm; sv(); draw(); }
