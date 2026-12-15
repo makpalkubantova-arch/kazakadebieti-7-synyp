@@ -715,6 +715,12 @@
             z-index: 45;
         }
     </style>
+<style id="cd-style">
+#cd-ring{position:fixed;right:22px;top:110px;z-index:9999;width:118px;height:118px;border-radius:50%;display:none;place-items:center;background:radial-gradient(circle at 50% 40%,#13355f,#0b2545);box-shadow:0 0 0 6px #ffc83d,0 14px 30px rgba(0,0,0,.5);font-family:Montserrat,sans-serif;color:#fff;text-align:center}
+#cd-ring.on{display:grid}#cd-ring b{display:block;font-size:52px;font-weight:900;line-height:1}#cd-ring small{display:block;font-size:12px;font-weight:800;color:#ffc83d;letter-spacing:.06em}
+#cd-ring.low{box-shadow:0 0 0 6px #ff5a4e,0 14px 30px rgba(0,0,0,.5);animation:cdp .5s infinite alternate}#cd-ring.low b{color:#ffb3ad}
+#cd-ring.out b{font-size:20px}@keyframes cdp{to{transform:scale(1.08)}}
+</style>
 </head>
 <body>
 
@@ -3178,6 +3184,51 @@
   function snap(){ try { if (typeof gameState === "undefined") return null; var t = gameState.teams;
     return Array.isArray(t) ? { ile: t[0].stars, shu: t[1].stars, kargaly: t[2].stars } : { ile: t.ile.stars, shu: t.shu.stars, qargaly: t.qargaly.stars }; } catch (e) { return null; } }
   setInterval(function(){ var s = snap(); if (!s) return; if (last) for (var k in s) { var d = s[k] - (last[k] || 0); if (d > 0) window.parent.postMessage({ type: "dq-star", g: MAP[k], n: d }, "*"); } last = s; }, 600);
+})();
+</script>
+<script>
+/* Жауап беру уақыты: таймер және қақпаның жылдамдығы */
+(function(){
+
+  var ring = document.createElement("div"); ring.id = "cd-ring"; ring.innerHTML = "<div><b>15</b><small>СЕКУНД</small></div>"; document.body.appendChild(ring);
+  var cdT0 = 0, cdDur = 0, cdOn = false, cdDone = null;
+  function cdShow(sec, onDone){ cdT0 = performance.now(); cdDur = sec * 1000; cdOn = true; cdDone = onDone; ring.className = "on"; tick(); }
+  function cdStop(){ cdOn = false; ring.className = ""; }
+  function tick(){ if (!cdOn) return; var left = Math.max(0, cdDur - (performance.now() - cdT0)), s = Math.ceil(left / 1000);
+    ring.querySelector("b").textContent = s; ring.className = "on" + (s <= 5 ? " low" : "");
+    if (left <= 0) { cdOn = false; ring.className = "on out"; ring.querySelector("b").textContent = "Уақыт бітті!"; ring.querySelector("small").textContent = ""; setTimeout(function(){ if (!cdOn) ring.className = ""; ring.querySelector("small").textContent = "СЕКУНД"; }, 1800); if (cdDone) cdDone(); return; }
+    requestAnimationFrame(tick); }
+
+  var SEC = 15;
+  var _begin = beginQuestionRound;
+  beginQuestionRound = function(){ _begin.apply(this, arguments);
+    try { if (gameState.phase !== "RACING" || !gatesGroup) return;
+      var h = horses[TEAM_KEYS[gameState.turnTeamIdx]];
+      var from = gatesGroup.position.z, dist = (h.group.position.z - 0.8) - (GATE_Z + from), t0 = performance.now();
+      gateRunSpeed = 0;
+      cdShow(SEC, null);
+      (function move(){ if (gameState.phase !== "RACING" || !gatesGroup) return;
+        var k = Math.min(1, (performance.now() - t0) / (SEC * 1000));
+        gatesGroup.position.z = from + dist * k + (k >= 1 ? 0.05 : 0);
+        if (k < 1) requestAnimationFrame(move); })();
+    } catch (e) {} };
+  var _eval = evaluateGateCollision;
+  evaluateGateCollision = function(){ cdStop(); return _eval.apply(this, arguments); };
+})();
+</script>
+<script>
+/* Әділ кезек: екі ойында да алдымен әлі жауап бермеген оқушылар шығады */
+(function(){
+  function spoke(){ try { return JSON.parse(localStorage.getItem("dq_spoke")) || []; } catch (e) { return []; } }
+  function addSpoke(n){ try { var a = spoke(); if (n && a.indexOf(n) < 0) { a.push(n); localStorage.setItem("dq_spoke", JSON.stringify(a)); } } catch (e) {} }
+  function preferNew(students, used, nameOf){ var sp = spoke(), fresh = [];
+    for (var i = 0; i < students.length; i++) if (used.indexOf(i) < 0 && sp.indexOf(nameOf(students[i])) < 0) fresh.push(i);
+    if (!fresh.length) return used;
+    var u = used.slice(); for (var j = 0; j < students.length; j++) if (fresh.indexOf(j) < 0 && u.indexOf(j) < 0) u.push(j); return u; }
+  var _sg = startGame; startGame = function(){ try { localStorage.removeItem("dq_spoke"); } catch (e) {} return _sg.apply(this, arguments); };
+  var _lot = startTurnLottery; startTurnLottery = function(){
+    try { var t = gameState.teams[TEAM_KEYS[gameState.turnTeamIdx]]; if (t.usedIndices.length >= t.students.length) t.usedIndices = []; t.usedIndices = preferNew(t.students, t.usedIndices, function(x){ return x.name; }); } catch (e) {}
+    var r = _lot.apply(this, arguments); try { addSpoke(gameState.currentStudent && gameState.currentStudent.name); } catch (e) {} return r; };
 })();
 </script>
 </body>

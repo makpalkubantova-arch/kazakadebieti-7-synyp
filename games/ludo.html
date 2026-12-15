@@ -139,6 +139,12 @@
             user-select: text;
         }
     </style>
+<style id="cd-style">
+#cd-ring{position:fixed;right:22px;top:110px;z-index:9999;width:118px;height:118px;border-radius:50%;display:none;place-items:center;background:radial-gradient(circle at 50% 40%,#13355f,#0b2545);box-shadow:0 0 0 6px #ffc83d,0 14px 30px rgba(0,0,0,.5);font-family:Montserrat,sans-serif;color:#fff;text-align:center}
+#cd-ring.on{display:grid}#cd-ring b{display:block;font-size:52px;font-weight:900;line-height:1}#cd-ring small{display:block;font-size:12px;font-weight:800;color:#ffc83d;letter-spacing:.06em}
+#cd-ring.low{box-shadow:0 0 0 6px #ff5a4e,0 14px 30px rgba(0,0,0,.5);animation:cdp .5s infinite alternate}#cd-ring.low b{color:#ffb3ad}
+#cd-ring.out b{font-size:20px}@keyframes cdp{to{transform:scale(1.08)}}
+</style>
 </head>
 <body>
 
@@ -2483,6 +2489,46 @@ window.onload = function () {
   function snap(){ try { if (typeof gameState === "undefined") return null; var t = gameState.teams;
     return Array.isArray(t) ? { ile: t[0].stars, shu: t[1].stars, kargaly: t[2].stars } : { ile: t.ile.stars, shu: t.shu.stars, qargaly: t.qargaly.stars }; } catch (e) { return null; } }
   setInterval(function(){ var s = snap(); if (!s) return; if (last) for (var k in s) { var d = s[k] - (last[k] || 0); if (d > 0) window.parent.postMessage({ type: "dq-star", g: MAP[k], n: d }, "*"); } last = s; }, 600);
+})();
+</script>
+<script>
+/* Жауап беру уақыты: таңдау — 15 с, ауызша — 30 с */
+(function(){
+
+  var ring = document.createElement("div"); ring.id = "cd-ring"; ring.innerHTML = "<div><b>15</b><small>СЕКУНД</small></div>"; document.body.appendChild(ring);
+  var cdT0 = 0, cdDur = 0, cdOn = false, cdDone = null;
+  function cdShow(sec, onDone){ cdT0 = performance.now(); cdDur = sec * 1000; cdOn = true; cdDone = onDone; ring.className = "on"; tick(); }
+  function cdStop(){ cdOn = false; ring.className = ""; }
+  function tick(){ if (!cdOn) return; var left = Math.max(0, cdDur - (performance.now() - cdT0)), s = Math.ceil(left / 1000);
+    ring.querySelector("b").textContent = s; ring.className = "on" + (s <= 5 ? " low" : "");
+    if (left <= 0) { cdOn = false; ring.className = "on out"; ring.querySelector("b").textContent = "Уақыт бітті!"; ring.querySelector("small").textContent = ""; setTimeout(function(){ if (!cdOn) ring.className = ""; ring.querySelector("small").textContent = "СЕКУНД"; }, 1800); if (cdDone) cdDone(); return; }
+    requestAnimationFrame(tick); }
+
+  var _open = openTaskCard;
+  openTaskCard = function(){ _open.apply(this, arguments);
+    var t = gameState.activeTask;
+    if (t && t.type === "choice") cdShow(15, function(){
+      if (gameState.phase !== "TASK_MODAL") return;
+      var correct = t.options[t.correctIndex];
+      document.querySelectorAll(".opt-btn").forEach(function(b){ b.disabled = true; if (b.textContent.indexOf(correct) >= 0) b.classList.add("bg-emerald-600/80", "border-emerald-300"); });
+      resolveTask(false, correct); });
+    else cdShow(30, null); };
+  var _res = resolveTask;
+  resolveTask = function(){ cdStop(); return _res.apply(this, arguments); };
+})();
+</script>
+<script>
+/* Әділ кезек: «Тұлпар жарысында» жауап бермегендер Лудода бірінші шығады */
+(function(){
+  function spoke(){ try { return JSON.parse(localStorage.getItem("dq_spoke")) || []; } catch (e) { return []; } }
+  function addSpoke(n){ try { var a = spoke(); if (n && a.indexOf(n) < 0) { a.push(n); localStorage.setItem("dq_spoke", JSON.stringify(a)); } } catch (e) {} }
+  function preferNew(students, used, nameOf){ var sp = spoke(), fresh = [];
+    for (var i = 0; i < students.length; i++) if (used.indexOf(i) < 0 && sp.indexOf(nameOf(students[i])) < 0) fresh.push(i);
+    if (!fresh.length) return used;
+    var u = used.slice(); for (var j = 0; j < students.length; j++) if (fresh.indexOf(j) < 0 && u.indexOf(j) < 0) u.push(j); return u; }
+  var _lot = runStudentLottery; runStudentLottery = function(){
+    try { var t = gameState.teams[gameState.currentTeamIdx]; if (t.usedStudentIndices.length >= t.students.length) t.usedStudentIndices = []; t.usedStudentIndices = preferNew(t.students, t.usedStudentIndices, function(x){ return x; }); } catch (e) {}
+    var r = _lot.apply(this, arguments); try { addSpoke(gameState.currentStudentName); } catch (e) {} return r; };
 })();
 </script>
 </body>
